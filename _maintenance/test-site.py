@@ -205,7 +205,7 @@ class SiteTests(unittest.TestCase):
                          (ROOT / 'assets/code/assistant-ia/LICENCE-MIT.txt').read_bytes())
         depot = 'https://github.com/Quanthevaris/quanthevaris.github.io'
         for name in ('index.html', 'guides.html', 'assistant-ia.html', 'esquive-en-pixels.html',
-                     'jeux.html', 'fission-arena.html', 'contact.html', 'confidentialite.html',
+                     'jeux.html', 'fission-arena.html', 'sleep-my-little-one.html', 'contact.html', 'confidentialite.html',
                      'mentions-legales.html', '404.html'):
             with self.subTest(page=name):
                 self.assertIn(f'<a href="{depot}">Code source du site sur GitHub</a>',
@@ -219,7 +219,7 @@ class SiteTests(unittest.TestCase):
 
     def test_telechargement_des_licences_pages_principales(self):
         for name in ('index.html', 'guides.html', 'assistant-ia.html', 'esquive-en-pixels.html',
-                     'jeux.html', 'fission-arena.html', 'contact.html', 'confidentialite.html',
+                     'jeux.html', 'fission-arena.html', 'sleep-my-little-one.html', 'contact.html', 'confidentialite.html',
                      'mentions-legales.html', '404.html'):
             for attrs, target in re.findall(r'<a\s+([^>]*href="([^"]*(?:LICENCE|LICENSE)[^"]*)"[^>]*)>',
                                             self.texts[name], re.I):
@@ -271,6 +271,37 @@ class SiteTests(unittest.TestCase):
             for nom in ('fabriquer_exe.py', 'construire_exe.bat', 'fission-arena.ico', 'LIRE-MOI.txt'):
                 self.assertEqual(archive.read('FISSION_ARENA-kit/' + nom),
                                  (ROOT / '_exe' / nom).read_bytes(), nom)
+
+    def test_coherence_licence_sleep_my_little_one(self):
+        """Le deuxième jeu a sa licence distincte, sur le modèle de FISSION ARENA."""
+        jeu = (ROOT / 'assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE.txt').read_text()
+        for extrait in ("SLEEP, MY LITTLE ONE est un jeu gratuit, mais ce n'est pas un logiciel libre",
+                        'Copyright (c) 2026 Quanthevaris. Tous droits réservés.',
+                        'CE QUE TU PEUX FAIRE, GRATUITEMENT ET SANS AUTORISATION',
+                        "CE QUI DEMANDE L'ACCORD ÉCRIT DE L'AUTEUR",
+                        'Python Software Foundation License', 'PyInstaller', 'trois ans',
+                        "jeu d'horreur"):
+            self.assertIn(extrait, jeu)
+        # La page du jeu et les mentions légales renvoient vers la licence.
+        page = self.texts['sleep-my-little-one.html']
+        self.assertIn('/assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE.txt', page)
+        self.assertIn('/assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE.txt', self.texts['mentions-legales.html'])
+        # Le jeu n'est pas annoncé sous licence MIT.
+        self.assertIn("n'est pas sous licence MIT", page)
+        # La licence jointe au kit est identique au fichier publié.
+        self.assertEqual((ROOT / '_exe-sleep/LICENCE-JEU.txt').read_bytes(),
+                         (ROOT / 'assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE.txt').read_bytes())
+        # Le kit ZIP public contient sa licence et les fichiers du kit, à l'octet près.
+        with ZipFile(ROOT / 'assets/jeux/SLEEP_MY_LITTLE_ONE-kit.zip') as archive:
+            self.assertEqual(archive.read('SLEEP_MY_LITTLE_ONE-kit/LICENCE-SLEEP-MY-LITTLE-ONE.txt'),
+                             (ROOT / 'assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE.txt').read_bytes())
+            for nom in ('fabriquer_exe.py', 'construire_exe.bat', 'LIRE-MOI.txt'):
+                self.assertEqual(archive.read('SLEEP_MY_LITTLE_ONE-kit/' + nom),
+                                 (ROOT / '_exe-sleep' / nom).read_bytes(), nom)
+        # La page ne propose pas de lien vers un .exe ou un .py inexistant.
+        for cible in ('/assets/jeux/SLEEP_MY_LITTLE_ONE.exe', '/assets/jeux/SLEEP_MY_LITTLE_ONE.py'):
+            if cible in page:
+                self.assertTrue((ROOT / cible.lstrip('/')).is_file(), cible)
 
 
 if __name__ == '__main__':
