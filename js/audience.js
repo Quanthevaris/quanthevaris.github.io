@@ -16,6 +16,7 @@
       "/esquive-en-pixels.html",
       "/fission-arena.html",
       "/sleep-my-little-one.html",
+      "/sleep-my-little-one-2.html",
       "/contact.html",
       "/mentions-legales.html",
       "/confidentialite.html"
