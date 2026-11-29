@@ -27,7 +27,8 @@ Python 3.13 - langage de programmation et sa bibliothèque standard
     Auteurs  : Copyright (c) 2001-2024 Python Software Foundation; All Rights Reserved
     Licence  : Python Software Foundation License Version 2 - section C.1
 
-OpenSSL 3 - fonctions de calcul d'empreintes utilisées par Python
+OpenSSL 3 - fonctions de calcul d'empreintes et TLS utilisées par Python (modules hashlib et ssl)
+    Fichiers : libcrypto-3.dll, libssl-3.dll, _ssl.pyd
     Licence  : Apache License 2.0 - section C.2
 
 libffi 3.4 - utilisée par Python (module ctypes)

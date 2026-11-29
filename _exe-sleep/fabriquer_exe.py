@@ -49,8 +49,8 @@ ICONE = os.path.join(ICI, "sleep-my-little-one.ico")
 # Lanceur Python standard + bootloader PyInstaller + runtime Microsoft. Pas de pygame/SDL.
 COMPOSANTS_DECRITS = frozenset({
     "python313.dll", "_bz2.pyd", "_ctypes.pyd", "_decimal.pyd", "_hashlib.pyd", "_lzma.pyd",
-    "_queue.pyd", "_socket.pyd", "_wmi.pyd", "select.pyd", "unicodedata.pyd",
-    "libcrypto-3.dll", "libffi-8.dll",
+    "_queue.pyd", "_socket.pyd", "_ssl.pyd", "_wmi.pyd", "select.pyd", "unicodedata.pyd",
+    "libcrypto-3.dll", "libffi-8.dll", "libssl-3.dll",
     "vcruntime140.dll", "vcruntime140_1.dll", "ucrtbase.dll",
 })
 
