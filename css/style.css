@@ -778,38 +778,6 @@ figcaption {
   color: var(--cyan);
 }
 
-/* ---------- Panneau « à venir » d'un jeu sans capture ---------- */
-.game-teaser {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  min-height: 240px;
-  padding: 28px;
-  text-align: center;
-  border-radius: var(--radius);
-  border: 1px solid var(--card-border);
-  background: radial-gradient(circle at 50% 28%, rgba(30, 41, 59, 0.85), rgba(4, 16, 28, 0.96));
-}
-.game-teaser svg {
-  width: 52px;
-  height: 52px;
-  color: var(--cyan);
-  opacity: 0.85;
-}
-.game-teaser-title {
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--text-white);
-}
-.game-teaser-tag {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
-}
-
 /* ---------- Bandeau d'appel à l'action ---------- */
 .cta-band {
   position: relative;
