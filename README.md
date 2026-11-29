@@ -14,6 +14,7 @@ Une mesure d'audience agrégée GoatCounter est configurée, sans profil individ
 ├── assistant-ia.html           Page du guide « Crée ton assistant IA personnalisé — Python et Ollama »
 ├── esquive-en-pixels.html      Page du guide « Esquive en Pixels »
 ├── fission-arena.html          Page du jeu FISSION ARENA (téléchargement, notice de santé, licence)
+├── sleep-my-little-one.html    Page du jeu SLEEP, MY LITTLE ONE (à venir : avertissement de contenu, licence)
 ├── contact.html                Contact
 ├── mentions-legales.html       Mentions légales
 ├── confidentialite.html        Politique de confidentialité
@@ -29,11 +30,12 @@ Une mesure d'audience agrégée GoatCounter est configurée, sans profil individ
 ├── assets/
 │   ├── fonts/                  Inter (WOFF2, subset latin) + licence OFL
 │   ├── img/                    Favicons, images de partage (Open Graph), aperçus, captures du jeu
-│   ├── jeux/                   FISSION ARENA : .exe, code source .py, fiche du .exe, licences des tiers
+│   ├── jeux/                   Jeux : .exe, code source .py, fiches, licences (FISSION ARENA ; SLEEP, MY LITTLE ONE à venir)
 │   └── pdf/                    Guides téléchargeables
-├── _exe/                       Kit qui fabrique le .exe (non publié sur le site : dossier en « _ »)
+├── _exe/                       Kit qui fabrique le .exe de FISSION ARENA (non publié : dossier en « _ »)
+├── _exe-sleep/                 Kit qui fabrique le .exe de SLEEP, MY LITTLE ONE (non publié : dossier en « _ »)
 ├── _audience/                  Mode d'emploi, analyse de confidentialité et tests (non publié : dossier en « _ »)
-└── .github/workflows/          Fabrication et test automatiques du .exe (GitHub Actions)
+└── .github/workflows/          Fabrication et test automatiques des .exe des jeux (GitHub Actions)
 ```
 
 ## Licences
@@ -48,6 +50,12 @@ La licence MIT du code est résumée ici et détaillée dans [`LICENSE`](LICENSE
   libre, redistribution ou diffusion d'une version modifiée seulement avec l'accord de l'auteur.
   Conditions complètes : [`assets/jeux/LICENCE-FISSION-ARENA.txt`](assets/jeux/LICENCE-FISSION-ARENA.txt)
   et <https://quanthevaris.github.io/fission-arena.html#licence>.
+- **Jeu SLEEP, MY LITTLE ONE** (à venir ; `assets/jeux/SLEEP_MY_LITTLE_ONE.py`, `.exe`, nom, images, sons) :
+  © 2026 Quanthevaris, tous droits réservés. Gratuit, **pas sous licence MIT**, mêmes conditions que
+  FISSION ARENA. Conditions complètes :
+  [`assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE.txt`](assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE.txt)
+  et <https://quanthevaris.github.io/sleep-my-little-one.html#licence>. Jeu d'horreur : un avertissement
+  de contenu et la notice de santé sont publiés sur la page du jeu.
 - **Le jeu FISSION ARENA a un fichier de conditions** : `assets/jeux/LICENCE-FISSION-ARENA.txt`,
   joint au kit de fabrication. Il est publié sur la page du jeu et dans les mentions légales.
 - **Logiciels de tiers contenus dans le `.exe`** (Python, pygame, SDL…) : leurs propres licences,
@@ -91,6 +99,27 @@ Créer une page dédiée, ajouter une carte à `jeux.html`, une URL au sitemap e
    `python3 _maintenance/construire-kit-jeu.py` (le workflow vérifie sa cohérence avec `_exe/`).
 
 Le détail est dans [`_exe/README.md`](_exe/README.md).
+
+## Mettre à jour SLEEP, MY LITTLE ONE
+
+Ce jeu n'est **pas** un jeu pygame : le fichier `.py` est un lanceur qui embarque le jeu
+HTML/JavaScript, l'extrait dans `%LOCALAPPDATA%\SleepMyLittleOne`, démarre un serveur local
+sur `127.0.0.1` et ouvre le jeu dans le **navigateur par défaut**. Le `.exe` n'embarque que
+Python + PyInstaller (pas de pygame/SDL). Le jeu affiche au premier lancement un avertissement
+de contenu + la notice de santé (décret n° 96-360), mémorisé ensuite.
+
+1. Modifier `assets/jeux/SLEEP_MY_LITTLE_ONE.py` (constantes `GAME_NAME`, `VERSION`, `EDITION`),
+   puis pousser sur `main` (ou la branche de travail).
+2. GitHub Actions teste le code sans écran (`SLEEP_AUTOTEST`) et la syntaxe JS, fabrique le `.exe`
+   sous Windows, le teste, puis range le `.exe` et sa fiche dans `assets/jeux/` (commit automatique).
+   Ne jamais modifier ces deux fichiers à la main.
+3. Reporter le numéro de version et la taille du fichier dans `sleep-my-little-one.html`,
+   `index.html` et `jeux.html`.
+4. Si la fabrication signale une bibliothèque non décrite, compléter `assets/jeux/LICENCES-TIERS-SLEEP.txt`.
+5. Si `_exe-sleep/LIRE-MOI.txt` ou `LICENCE-JEU.txt` change, reconstruire le kit public :
+   `python3 _maintenance/construire-kit-sleep.py` (le workflow vérifie sa cohérence avec `_exe-sleep/`).
+
+Le détail est dans [`_exe-sleep/README.md`](_exe-sleep/README.md).
 
 ## Développement local
 
