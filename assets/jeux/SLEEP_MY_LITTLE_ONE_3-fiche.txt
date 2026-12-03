@@ -1,0 +1,8 @@
+SLEEP, MY LITTLE ONE 3 1.0 — fichier SLEEP_MY_LITTLE_ONE_3.exe
+
+Taille : en cours de fabrication automatique
+SHA-256 du programme : en cours de fabrication automatique
+SHA-256 du code source : 728451434953bf25cf510ba099ca086564aec1e0c72d3f6dc64dc96d7b2b98e8
+
+La fiche définitive (taille, empreinte SHA-256, outils et vérifications) est produite
+par GitHub Actions en même temps que le fichier .exe.

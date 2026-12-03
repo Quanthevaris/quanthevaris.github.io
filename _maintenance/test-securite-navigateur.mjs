@@ -14,7 +14,8 @@ try {
     });
   });
   for (const nom of ['index.html', 'guides.html', 'assistant-ia.html', 'esquive-en-pixels.html',
-    'fission-arena.html', 'jeux.html', 'contact.html', 'mentions-legales.html',
+    'fission-arena.html', 'jeux.html', 'sleep-my-little-one.html', 'sleep-my-little-one-2.html',
+    'sleep-my-little-one-3.html', 'sleep-my-little-one-trilogie.html', 'contact.html', 'mentions-legales.html',
     'confidentialite.html', '404.html', 'guide-assistant-ia.html']) {
     await page.goto(url + '/' + nom, {waitUntil: 'networkidle'});
     await page.evaluate(() => document.fonts.ready);
