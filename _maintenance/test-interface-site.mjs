@@ -14,7 +14,8 @@ try {
   page.on('pageerror', e => erreurs.push(e.message));
   mkdirSync(resolve(root, '.cache'), {recursive: true});
   const pages = ['index.html', 'guides.html', 'assistant-ia.html', 'esquive-en-pixels.html',
-    'jeux.html', 'fission-arena.html', 'contact.html', 'mentions-legales.html',
+    'jeux.html', 'fission-arena.html', 'sleep-my-little-one.html', 'sleep-my-little-one-2.html',
+    'sleep-my-little-one-3.html', 'sleep-my-little-one-trilogie.html', 'contact.html', 'mentions-legales.html',
     'confidentialite.html', 'guide-assistant-ia.html'];
   for (const largeur of [390, 768, 1327]) {
     await page.setViewportSize({width: largeur, height: 900});

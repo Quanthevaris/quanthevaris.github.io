@@ -12,6 +12,7 @@ on:
       - "css/**"
       - "assets/code/**"
       - "assets/pdf/**"
+      - "assets/jeux/**"
       - "_audience/**"
       - "_maintenance/**"
       - ".github/workflows/verifier-site.yml"
@@ -43,9 +44,11 @@ jobs:
           python _maintenance/test-site.py
           python _maintenance/test-sleep.py
           python _maintenance/test-sleep2.py
+          python _maintenance/test-sleep3.py
           python _maintenance/construire-kit-jeu.py --check
           python _maintenance/construire-kit-sleep.py --check
           python _maintenance/construire-kit-sleep2.py --check
+          python _maintenance/construire-kit-sleep3.py --check
           node --test _audience/test-audience.mjs
           python -m unittest discover -s assets/code/assistant-ia -v
           python _maintenance/test-livraison-ia.py
