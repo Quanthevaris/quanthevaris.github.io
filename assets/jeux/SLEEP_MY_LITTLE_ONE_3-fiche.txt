@@ -1,8 +1,25 @@
 SLEEP, MY LITTLE ONE 3 1.0 — fichier SLEEP_MY_LITTLE_ONE_3.exe
 
-Taille : en cours de fabrication automatique
-SHA-256 du programme : en cours de fabrication automatique
+Taille : 12041166 octets (12,0 Mo)
+SHA-256 du programme : 5caa0bd67dd140a2587a8c0dae633d279a426f02e24dec83d624e0a2f34c9d9f
 SHA-256 du code source : 728451434953bf25cf510ba099ca086564aec1e0c72d3f6dc64dc96d7b2b98e8
 
-La fiche définitive (taille, empreinte SHA-256, outils et vérifications) est produite
-par GitHub Actions en même temps que le fichier .exe.
+Fabriqué le 2026-12-03 à 20:22 UTC sur GitHub Actions (Windows 2025Server, AMD64)
+à partir de SLEEP_MY_LITTLE_ONE_3.py (commit 6fe6ebe8ef).
+Outils : Python 3.13.17, PyInstaller 6.22.3.
+
+Vérifications automatiques faites sur ce fichier avant sa publication :
+  - lance dans un profil vide, sans écran : le jeu est extrait et servi par le serveur local ;
+  - game.html répondu avec le statut 200, canvas de jeu présent ;
+  - avertissement de contenu et notice de santé présents au premier lancement ;
+  - aucune URL externe dans le jeu (fonctionnement hors ligne) ;
+  - port local stable : True (port 8767).
+
+Vérifier le fichier téléchargé sous Windows (PowerShell) :
+    Get-FileHash SLEEP_MY_LITTLE_ONE_3.exe -Algorithm SHA256
+Le résultat doit être identique à la ligne « SHA-256 du programme » ci-dessus.
+
+Bibliothèques contenues dans le programme (auteurs et licences : LICENCES-TIERS-SLEEP-3.txt) :
+    _bz2.pyd, _ctypes.pyd, _decimal.pyd, _hashlib.pyd, _lzma.pyd, _socket.pyd, _ssl.pyd,
+    _wmi.pyd, libcrypto-3.dll, libffi-8.dll, libssl-3.dll, python313.dll, select.pyd,
+    ucrtbase.dll, unicodedata.pyd, vcruntime140.dll, vcruntime140_1.dll
