@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dans le viseur : un jeu de sniper expliqué en 20 étapes — Carnet · Quanthevaris</title>
+<meta name="description" content="Un guide de 80 pages pour construire un jeu de tir à la lunette en Python et Pygame : la fenêtre, le décor, le viseur, la balistique, le vent, les missions, les médailles. Ouvrir le PDF et le lire en ligne.">
+<link rel="canonical" href="https://quanthevaris.github.io/carnet/dans-le-viseur-20-etapes.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Quanthevaris">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Dans le viseur : un jeu de sniper expliqué en 20 étapes — Carnet · Quanthevaris">
+<meta property="og:description" content="Un guide de 80 pages pour construire un jeu de tir à la lunette en Python et Pygame : la fenêtre, le décor, le viseur, la balistique, le vent, les missions, les médailles. Ouvrir le PDF et le lire en ligne.">
+<meta property="og:url" content="https://quanthevaris.github.io/carnet/dans-le-viseur-20-etapes.html">
+<meta property="og:image" content="https://quanthevaris.github.io/assets/img/dlv/viseur-lunette.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capture du jeu Dans le viseur : la lunette occupe l’écran, réticule au centre, cibles au loin.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dans le viseur : un jeu de sniper expliqué en 20 étapes — Carnet · Quanthevaris">
+<meta name="twitter:description" content="Un guide de 80 pages pour construire un jeu de tir à la lunette en Python et Pygame : la fenêtre, le décor, le viseur, la balistique, le vent, les missions, les médailles. Ouvrir le PDF et le lire en ligne.">
+<meta name="twitter:image" content="https://quanthevaris.github.io/assets/img/dlv/viseur-lunette.jpg">
+<meta name="theme-color" content="#060b14">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon-256.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Dans le viseur : un jeu de sniper expliqué en 20 étapes",
+  "description": "Un guide de 80 pages pour construire un jeu de tir à la lunette en Python et Pygame : la fenêtre, le décor, le viseur, la balistique, le vent, les missions, les médailles. Ouvrir le PDF et le lire en ligne.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "inLanguage": "fr",
+  "author": {
+    "@type": "Person",
+    "name": "Quanthevaris",
+    "url": "https://quanthevaris.github.io/atelier.html"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Quanthevaris",
+    "url": "https://quanthevaris.github.io/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://quanthevaris.github.io/carnet/dans-le-viseur-20-etapes.html"
+  },
+  "image": "https://quanthevaris.github.io/assets/img/dlv/viseur-lunette.jpg",
+  "articleSection": "Guide"
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/index.html" class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle class="logo-mark" cx="13" cy="16" r="8.6" fill="none" stroke="#00d2ff" stroke-width="1.8"/>
+        <path d="M18.4 21.5 27 30" stroke="#00d2ff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="13" cy="16" r="2.4" fill="#f5b544"/>
+      </svg>
+      Quanthevaris
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="nav-principal">
+        <li><a href="/index.html">Accueil</a></li>
+        <li><a href="/jeux.html">Jeux</a></li>
+        <li><a href="/guides.html">Guides</a></li>
+        <li><a href="/carnet.html" class="active" aria-current="page">Carnet</a></li>
+        <li><a href="/atelier.html">L’atelier</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principal">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<main id="contenu">
+  <article>
+    <header class="article-head">
+      <div class="container">
+        <p class="article-meta"><a href="/carnet.html" style="color:inherit">Carnet</a><span class="cat">Guide</span><time datetime="2026-12-04">4 décembre 2026</time></p>
+        <h1>Dans le viseur : un jeu de sniper expliqué en 20 étapes</h1>
+        <p class="article-lede">Un guide de 80 pages pour construire un jeu de tir à la lunette en Python et Pygame : la fenêtre, le décor, le viseur, la balistique, le vent, les missions, les médailles. Ouvrir le PDF et le lire en ligne.</p>
+      </div>
+    </header>
+    <div class="container">
+      <div class="article-grid">
+        <div class="prose">
+<p>Les guides qui font recopier un programme de six cents lignes ont un défaut
+connu : à la première erreur de frappe, le lecteur ne sait plus où il en est.
+<em>Dans le viseur</em> prend le problème par l’autre bout. Le jeu est découpé
+en vingt étapes, et chaque étape n’affiche que les blocs ajoutés à ce
+moment-là. À la fin, le programme obtenu est exactement celui du kit.</p>
+
+<h2>Ce que fait le jeu</h2>
+
+<p>On vise des cibles de nuit, sur des poteaux plantés entre des immeubles et
+une lune. Le réticule balance ; <kbd>Maj</kbd> retient le souffle pendant
+quatre secondes. La lunette zoome progressivement. Un clic droit l’ouvre, un
+clic gauche tire, et après cinq balles il faut recharger. Cinq missions,
+trois difficultés, trois médailles par mission, des records conservés en
+JSON.</p>
+
+<figure>
+  <picture>
+    <source srcset="/assets/img/dlv/viseur-mission.webp" type="image/webp">
+    <img src="/assets/img/dlv/viseur-mission.jpg" width="1280" height="720" loading="lazy" decoding="async"
+         alt="Capture du jeu : la mission « Premiers tirs », six cibles sur poteau, chrono en haut et chargeur en bas à gauche.">
+  </picture>
+  <figcaption>Première mission : six cibles fixes, pas de vent. Le chargeur et le chrono sont déjà là.</figcaption>
+</figure>
+
+<h2>La partie qui compte : la balistique</h2>
+
+<p>Le guide ne se contente pas d’écrire <code>self.y += vitesse * dt</code>. Le
+moment intéressant est l’étape 9, quand la balle cesse d’être un tir
+instantané pour devenir un projectile qui tombe et dérive. La trajectoire est
+calculée avec la formule horaire exacte — position, vitesse, moitié de
+l’accélération multipliée par le temps au carré — pour rester identique quel
+que soit le nombre d’images par seconde.</p>
+
+<p>Vient ensuite le vent, tiré au hasard dans les bornes de chaque mission, puis
+l’<em>impact prévu</em> : le point où la balle arrivera sur une cible placée à
+cette distance. C’est ce calcul qui permet l’aide à la visée du mode facile,
+sans transformer le jeu en ligne droite.</p>
+
+<h2>Ce que le guide contient</h2>
+
+<p>Les vingt étapes vont de la fenêtre et de la boucle principale au décor
+pré-rendu, puis à la lunette, au souffle, aux cibles, au tir, au vent et au
+chrono. Les étapes suivantes structurent les cinq missions, le score et les
+médailles, les menus et le HUD, le son synthétisé, la sauvegarde, les
+réglages. Huit annexes reproduisent le code complet, fichier par fichier,
+pour comparer plutôt que deviner. Un glossaire de dix-huit mots et une annexe
+de dépannage ferment le volume.</p>
+
+<figure>
+  <picture>
+    <source srcset="/assets/img/dlv/viseur-reglages.webp" type="image/webp">
+    <img src="/assets/img/dlv/viseur-reglages.jpg" width="1280" height="720" loading="lazy" decoding="async"
+         alt="Capture du jeu : l’écran des paramètres, volume de la musique et des effets, sensibilité, difficulté, plein écran.">
+  </picture>
+  <figcaption>Les paramètres, à l’étape 19 : volume, sensibilité, difficulté, plein écran.</figcaption>
+</figure>
+
+<h2>Les choix de fabrication</h2>
+
+<p>Deux décisions ont guidé le document. La première : un seul fichier PDF,
+lisible hors ligne, avec un sommaire cliquable et les signets du lecteur. La
+seconde : seize tests qui tournent sans ouvrir de fenêtre, décrits en annexe G.
+Un guide sur le code doit pouvoir prouver que le code tourne, même sur une
+machine sans écran.</p>
+
+<p>Le tout tient dans un document de 80 pages, en français, pour Python 3.11 ou
+plus récent et Pygame 2.6.1. Le jeu ne demande ni compte, ni clé, ni connexion :
+une fois Pygame installé, tout s’exécute sur la machine.</p>
+
+<div class="note"><p><strong>Ce qui est distribué, et sous quelle licence.</strong>
+Le texte et la maquette du guide sont protégés, tous droits réservés. Le code du
+jeu, lui, est sous licence MIT : tu peux le réutiliser, le modifier et le
+redistribuer en conservant la notice. La distinction est rappelée en fin de
+volume, page 78.</p></div>
+
+<h2>Lire sans télécharger</h2>
+
+<p>La fiche du guide propose un lecteur intégré, page par page, avec un
+sommaire en vignettes ; le PDF complet et les liens directs restent
+disponibles. Le lecteur est servi depuis le site, sans service externe : la
+lecture ne transmet rien à un tiers.</p>
+          <p class="signature"><span>Quanthevaris</span><span>·</span><span>4 décembre 2026</span></p>
+        </div>
+        <aside class="aside-note">
+          <h2>Le projet</h2>
+          <ul>
+            <li><a href="/dans-le-viseur.html" class="link-arrow--dim" style="font-weight:600">Dans le viseur <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><br>Le guide du jeu de sniper en 20 étapes.</li>
+          </ul>
+          <h2 style="margin-top:26px;">À lire ensuite</h2>
+          <ul>
+            <li><a href="/carnet/mirroryn-cellule-01.html">MIRRORYN, Cellule 01 : jouer avec son propre reflet</a></li><li><a href="/carnet/publier-un-executable.html">Publier un exécutable : ce qu’il faut écrire</a></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/index.html" class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle class="logo-mark" cx="13" cy="16" r="8.6" fill="none" stroke="#00d2ff" stroke-width="1.8"/>
+        <path d="M18.4 21.5 27 30" stroke="#00d2ff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="13" cy="16" r="2.4" fill="#f5b544"/>
+      </svg>
+          Quanthevaris
+        </a>
+        <p>Atelier de création numérique : jeux, guides et notes de fabrication.
+        Gratuit, sans publicité, sans compte.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-nav-titre">
+        <h2 id="footer-nav-titre">Navigation</h2>
+        <ul>
+          <li><a href="/jeux.html">Jeux</a></li>
+          <li><a href="/guides.html">Guides</a></li>
+          <li><a href="/carnet.html">Carnet</a></li>
+          <li><a href="/atelier.html">L’atelier</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-sorties-titre">
+        <h2 id="footer-sorties-titre">Dernières sorties</h2>
+        <ul>
+          <li><a href="/mirroryn.html">MIRRORYN — Cellule 01</a></li>
+          <li><a href="/dans-le-viseur.html">Dans le viseur</a></li>
+          <li><a href="/sleep-my-little-one-3.html">SLEEP, MY LITTLE ONE 3</a></li>
+          <li><a href="/fission-arena.html">FISSION ARENA</a></li>
+          <li><a href="/esquive-en-pixels.html">Esquive en Pixels</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-info-titre">
+        <h2 id="footer-info-titre">Informations</h2>
+        <ul>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/confidentialite.html">Confidentialité</a></li>
+          <li><a href="/atelier.html#methode">Comment ce site est fait</a></li>
+          <li><a href="https://github.com/Quanthevaris/quanthevaris.github.io" rel="noopener noreferrer">Code source du site</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-mark" aria-hidden="true">quanthevaris</p>
+    <div class="footer-bottom">
+      <p>Publié par GitHub Pages. &copy; <span id="year">2026</span> Quanthevaris — publication non professionnelle et gratuite.
+      Site sans cookie · <a href="/confidentialite.html#audience">Mesure d’audience agrégée expliquée</a> ·
+      <a href="https://github.com/Quanthevaris/quanthevaris.github.io">Code source du site sur GitHub</a> sous
+      <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a> ·
+      <a href="/LICENCES-TIERS.txt" download>licences des composants</a>.</p>
+      <p class="footer-build" data-build-date="2026-12-04">Édition du 4 décembre 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/script.js"></script>
+<script src="/js/audience.js"></script>
+</body>
+</html>

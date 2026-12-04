@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-5su4yqtQF6w2vUxC0siMFSR1P1OMuZueUlXquqoLen0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; worker-src 'self'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dans le viseur : un jeu de sniper en 20 étapes — guide de 80 pages · Quanthevaris</title>
+<meta name="description" content="Guide gratuit de 80 pages pour programmer un jeu de sniper en Python et Pygame en 20 étapes : lunette, balancement, balistique, vent, cinq missions et médailles. À lire en ligne ou en PDF.">
+<link rel="canonical" href="https://quanthevaris.github.io/dans-le-viseur.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quanthevaris">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Dans le viseur : un jeu de sniper en 20 étapes — guide de 80 pages · Quanthevaris">
+<meta property="og:description" content="Guide gratuit de 80 pages pour programmer un jeu de sniper en Python et Pygame en 20 étapes : lunette, balancement, balistique, vent, cinq missions et médailles. À lire en ligne ou en PDF.">
+<meta property="og:url" content="https://quanthevaris.github.io/dans-le-viseur.html">
+<meta property="og:image" content="https://quanthevaris.github.io/assets/img/og-dans-le-viseur.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dans le viseur : guide de 80 pages pour un jeu de sniper en 20 étapes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dans le viseur : un jeu de sniper en 20 étapes — guide de 80 pages · Quanthevaris">
+<meta name="twitter:description" content="Guide gratuit de 80 pages pour programmer un jeu de sniper en Python et Pygame en 20 étapes : lunette, balancement, balistique, vent, cinq missions et médailles. À lire en ligne ou en PDF.">
+<meta name="twitter:image" content="https://quanthevaris.github.io/assets/img/og-dans-le-viseur.png">
+<meta name="theme-color" content="#060b14">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon-256.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "Dans le viseur : un jeu de sniper en 20 étapes",
+  "description": "Guide pédagogique de 80 pages pour programmer un jeu de sniper en Python avec Pygame : 20 étapes, 5 missions, balistique, vent, médailles.",
+  "url": "https://quanthevaris.github.io/dans-le-viseur.html",
+  "image": "https://quanthevaris.github.io/assets/img/dlv/page-couverture.jpg",
+  "inLanguage": "fr",
+  "numberOfPages": 80,
+  "bookFormat": "https://schema.org/EBook",
+  "datePublished": "2026-12-02",
+  "author": {"@type": "Person", "name": "Quanthevaris", "url": "https://quanthevaris.github.io/atelier.html"},
+  "publisher": {"@type": "Person", "name": "Quanthevaris", "url": "https://quanthevaris.github.io/"},
+  "copyrightHolder": {"@type": "Person", "name": "Quanthevaris", "url": "https://quanthevaris.github.io/"},
+  "copyrightYear": 2026,
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+  "about": ["Python", "Pygame", "développement de jeux"],
+  "license": "https://quanthevaris.github.io/LICENCE-MIT.txt"
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/index.html" class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle class="logo-mark" cx="13" cy="16" r="8.6" fill="none" stroke="#00d2ff" stroke-width="1.8"/>
+        <path d="M18.4 21.5 27 30" stroke="#00d2ff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="13" cy="16" r="2.4" fill="#f5b544"/>
+      </svg>
+      Quanthevaris
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="nav-principal">
+        <li><a href="/index.html">Accueil</a></li>
+        <li><a href="/jeux.html">Jeux</a></li>
+        <li><a href="/guides.html" class="active" aria-current="page">Guides</a></li>
+        <li><a href="/carnet.html">Carnet</a></li>
+        <li><a href="/atelier.html">L’atelier</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principal">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<main id="contenu">
+  <section class="guide-hero">
+    <div class="container guide-hero-inner">
+      <div>
+        <p class="game-kicker"><span class="live">Nouveau</span><span>Publication pédagogique · 2 décembre 2026</span></p>
+        <h1 style="max-width:20ch;">Dans le viseur : un jeu de sniper en 20 étapes</h1>
+        <p class="hero-subtitle">Viser la cible au centre, corriger le vent et la chute, puis
+        programmer tout ça en Python. Un guide de 80 pages qui construit un jeu de tir à la
+        lunette, bloc par bloc, jusqu’au réglage final.</p>
+        <div class="btn-row">
+          <a href="/assets/pdf/dans-le-viseur-guide.pdf" class="btn btn-primary" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Télécharger le PDF</a>
+          <a href="/assets/pdf/dans-le-viseur-guide.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Ouvrir dans un onglet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <a href="#lire" class="link-arrow">Lire en ligne, page par page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+        <dl class="guide-facts">
+          <div class="fact"><dt>Format</dt><dd>PDF · 80 pages · français</dd></div>
+          <div class="fact"><dt>Édition</dt><dd>2 décembre 2026</dd></div>
+          <div class="fact"><dt>Outils</dt><dd>Python 3.11+ · Pygame 2.6.1</dd></div>
+          <div class="fact"><dt>Niveau</dt><dd>Intermédiaire — les bases aident, rien n’est supposé acquis</dd></div>
+          <div class="fact"><dt>Prix</dt><dd>Gratuit, sans compte ni email</dd></div>
+        </dl>
+      </div>
+      <figure class="cover">
+        <picture>
+          <source srcset="/assets/img/dlv/page-couverture.webp" type="image/webp">
+          <img src="/assets/img/dlv/page-couverture.jpg" width="1000" height="1415" loading="eager" fetchpriority="high" decoding="async"
+               alt="Couverture du guide : « Dans le viseur : un jeu de sniper en 20 étapes », fond bleu nuit et accents cyan.">
+        </picture>
+        <figcaption>couverture · édition du 2 décembre 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="article-grid">
+        <div>
+          <p class="eyebrow">Le jeu du guide</p>
+          <h2>Un sniper complet, sur 1280 × 720</h2>
+          <p class="lede">Le guide ne raconte pas un jeu imaginaire : il construit celui qui est
+          montré dans les captures, et le kit final contient exactement ce programme.</p>
+          <p style="margin-top:18px;">Une fenêtre de 1280 sur 720 pixels, un décor de ville
+          nocturne dessiné une seule fois, un viseur qui balance, un souffle à retenir, une
+          lunette au zoom progressif. Des balles qui tombent, un vent qui les pousse, cinq
+          missions, un chrono, un score, trois médailles et des records enregistrés en JSON.
+          Des sons synthétisés par un script, une police incluse, et seize tests qui tournent
+          sans ouvrir de fenêtre.</p>
+          <p>Rien ne demande de compte, de clé ou de connexion : une fois Pygame installé,
+          tout s’exécute sur ta machine. Le jeu n’envoie rien et ne reçoit rien.</p>
+          <p style="margin-top:20px;"><a href="/assets/pdf/dans-le-viseur-guide.pdf#page=3" class="link-arrow">Voir la présentation du jeu, page 3 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></p>
+        </div>
+        <aside class="aside-note">
+          <h2>Ce que tu obtiens</h2>
+          <ul>
+            <li>Le guide complet, 80 pages, sommaire cliquable et signets.</li>
+            <li>Une méthode : 20 étapes, chacune n’ajoutant que les blocs concernés.</li>
+            <li>Huit annexes reproduisant le code, fichier par fichier.</li>
+            <li>Un kit de démarrage vérifié sur le site (7 fichiers).</li>
+            <li>Une annexe de tests et une annexe de dépannage.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Sommaire</p>
+        <h2 class="section-title">La progression du guide</h2>
+        <p class="section-lead">Quatre phases, vingt étapes, huit annexes. Les étapes 1 à 3
+        posent la fenêtre, le décor et le regard ; les étapes 4 à 11 ajoutent la lunette, les
+        cibles, le tir et la physique ; les étapes 12 à 16 structurent missions, score et
+        écrans ; les étapes 17 à 20 ajoutent le son, la sauvegarde et les réglages.</p>
+      </div>
+      <div class="phases">
+        <div class="phase">
+          <h3>Avant de commencer</h3>
+          <ol class="annex-list">
+            <li>Ce que tu vas obtenir</li>
+            <li>Ce qu’il te faut</li>
+            <li>La méthode des 20 étapes</li>
+          </ol>
+        </div>
+        <div class="phase">
+          <h3>Voir et viser · 1–3</h3>
+          <ol class="annex-list">
+            <li>Ouvrir, dessiner, viser</li>
+            <li>La lunette et le souffle</li>
+            <li>Les cibles et la détection</li>
+          </ol>
+        </div>
+        <div class="phase">
+          <h3>Tirer et jouer · 4–7</h3>
+          <ol class="annex-list">
+            <li>Du tir instantané à la balistique</li>
+            <li>Le vent et le chrono</li>
+            <li>Cinq missions</li>
+            <li>Score, médailles, difficultés</li>
+          </ol>
+        </div>
+        <div class="phase">
+          <h3>Habiller et finir · 8–10</h3>
+          <ol class="annex-list">
+            <li>Menus, pause, bilan, HUD</li>
+            <li>Le son et la sauvegarde</li>
+            <li>Réglages et finition</li>
+            <li>Annexes A à H, glossaire, mentions</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3 style="margin-top:52px; margin-bottom:6px;">Les 20 étapes, une par une</h3>
+      <p class="mono" style="margin-bottom:18px;">chaque étape est numérotée dans le PDF</p>
+      <div class="steps-index">
+        <div class="step-item"><span>01</span>La fenêtre et la boucle</div>
+        <div class="step-item"><span>02</span>Le décor, dessiné une fois</div>
+        <div class="step-item"><span>03</span>Le regard qui suit la souris</div>
+        <div class="step-item"><span>04</span>La lunette de sniper</div>
+        <div class="step-item"><span>05</span>Le balancement et le souffle</div>
+        <div class="step-item"><span>06</span>Des cibles à l’écran</div>
+        <div class="step-item"><span>07</span>Toucher ou rater : la détection</div>
+        <div class="step-item"><span>08</span>Le chargeur</div>
+        <div class="step-item"><span>09</span>La balle qui tombe</div>
+        <div class="step-item"><span>10</span>Le vent</div>
+        <div class="step-item"><span>11</span>Le chrono et la fin de mission</div>
+        <div class="step-item"><span>12</span>Décrire les missions</div>
+        <div class="step-item"><span>13</span>Le score et les médailles</div>
+        <div class="step-item"><span>14</span>Trois difficultés</div>
+        <div class="step-item"><span>15</span>Les écrans et la pause</div>
+        <div class="step-item"><span>16</span>Le HUD</div>
+        <div class="step-item"><span>17</span>Des sons synthétisés</div>
+        <div class="step-item"><span>18</span>Records et déblocage</div>
+        <div class="step-item"><span>19</span>Les paramètres</div>
+        <div class="step-item"><span>20</span>Le décor qui ne se redessine plus</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Captures</p>
+          <h2 class="section-title">Le jeu en images</h2>
+        </div>
+        <p class="mono">captures réelles, extraites du guide</p>
+      </div>
+      <div class="gallery gallery--wide" data-galerie>
+        <button type="button" class="shot" data-full="/assets/img/dlv/viseur-mission.jpg" data-caption="Mission « Premiers tirs » : six cibles, pas de vent." data-label="mission 1" data-alt="Capture : la mission Premiers tirs, cibles sur poteau.">
+          <picture>
+            <source srcset="/assets/img/dlv/viseur-mission.webp" type="image/webp">
+            <img src="/assets/img/dlv/viseur-mission.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Capture : la mission Premiers tirs, cibles sur poteau.">
+          </picture>
+          <span class="shot-label">mission 1</span>
+        </button>
+        <button type="button" class="shot" data-full="/assets/img/dlv/viseur-lunette.jpg" data-caption="La lunette : zoom progressif, réticule et souffle." data-label="lunette" data-alt="Capture : la lunette occupe l’écran, réticule au centre.">
+          <picture>
+            <source srcset="/assets/img/dlv/viseur-lunette.webp" type="image/webp">
+            <img src="/assets/img/dlv/viseur-lunette.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Capture : la lunette occupe l’écran, réticule au centre.">
+          </picture>
+          <span class="shot-label">lunette</span>
+        </button>
+        <button type="button" class="shot" data-full="/assets/img/dlv/viseur-tir.jpg" data-caption="Le tir : traînée de la balle et impacts." data-label="balistique" data-alt="Capture : une balle en vol et ses impacts.">
+          <picture>
+            <source srcset="/assets/img/dlv/viseur-tir.webp" type="image/webp">
+            <img src="/assets/img/dlv/viseur-tir.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Capture : une balle en vol et ses impacts.">
+          </picture>
+          <span class="shot-label">balistique</span>
+        </button>
+        <button type="button" class="shot" data-full="/assets/img/dlv/viseur-missions.jpg" data-caption="L’écran des cinq missions et des records." data-label="missions" data-alt="Capture : l’écran de sélection des cinq missions.">
+          <picture>
+            <source srcset="/assets/img/dlv/viseur-missions.webp" type="image/webp">
+            <img src="/assets/img/dlv/viseur-missions.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Capture : l’écran de sélection des cinq missions.">
+          </picture>
+          <span class="shot-label">missions</span>
+        </button>
+        <button type="button" class="shot" data-full="/assets/img/dlv/viseur-pause.jpg" data-caption="La pause, entre deux tirs." data-label="pause" data-alt="Capture : l’écran de pause en pleine mission.">
+          <picture>
+            <source srcset="/assets/img/dlv/viseur-pause.webp" type="image/webp">
+            <img src="/assets/img/dlv/viseur-pause.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Capture : l’écran de pause en pleine mission.">
+          </picture>
+          <span class="shot-label">pause</span>
+        </button>
+        <button type="button" class="shot" data-full="/assets/img/dlv/viseur-bilan.jpg" data-caption="Le bilan : score, médailles, nouveau record." data-label="bilan" data-alt="Capture : le bilan de mission, score et médailles.">
+          <picture>
+            <source srcset="/assets/img/dlv/viseur-bilan.webp" type="image/webp">
+            <img src="/assets/img/dlv/viseur-bilan.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Capture : le bilan de mission, score et médailles.">
+          </picture>
+          <span class="shot-label">bilan</span>
+        </button>
+        <button type="button" class="shot" data-full="/assets/img/dlv/viseur-reglages.jpg" data-caption="Les paramètres : volume, sensibilité, difficulté." data-label="réglages" data-alt="Capture : l’écran des paramètres.">
+          <picture>
+            <source srcset="/assets/img/dlv/viseur-reglages.webp" type="image/webp">
+            <img src="/assets/img/dlv/viseur-reglages.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Capture : l’écran des paramètres.">
+          </picture>
+          <span class="shot-label">réglages</span>
+        </button>
+        <button type="button" class="shot" data-full="/assets/img/dlv/viseur-menu.jpg" data-caption="Le menu principal du jeu." data-label="menu" data-alt="Capture : l’écran-titre et le menu principal.">
+          <picture>
+            <source srcset="/assets/img/dlv/viseur-menu.webp" type="image/webp">
+            <img src="/assets/img/dlv/viseur-menu.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Capture : l’écran-titre et le menu principal.">
+          </picture>
+          <span class="shot-label">menu</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="lire">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Lire en ligne</p>
+        <h2 class="section-title">Feuilleter le guide</h2>
+        <p class="section-lead">Le lecteur affiche le PDF page par page, sans le télécharger au
+        préalable et sans service externe : le fichier est servi par ce site. Utilise les
+        flèches du clavier, le champ de page ou le sommaire en vignettes.</p>
+      </div>
+      <div class="reader" data-lecteur data-document="/assets/pdf/dans-le-viseur-guide.pdf" data-pages="80">
+        <div class="reader-bar">
+          <button type="button" class="reader-btn" data-page-precedente aria-label="Page précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>
+          <span class="reader-page">page <input type="number" min="1" max="80" value="1" data-page-courante aria-label="Numéro de page"> / <span data-pages-total>80</span></span>
+          <button type="button" class="reader-btn" data-page-suivante aria-label="Page suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+          <span class="spacer"></span>
+          <button type="button" class="reader-btn" data-plein-ecran><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3 14 10"/><path d="M3 21l7-7"/></svg> Plein écran</button>
+          <a class="reader-btn" href="/assets/pdf/dans-le-viseur-guide.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> PDF</a>
+        </div>
+        <div class="reader-stage"><canvas id="pdf-canvas" aria-label="Page du guide Dans le viseur"></canvas>
+          <noscript><p class="reader-message">Le lecteur intégré nécessite JavaScript. Le guide reste
+          lisible avec le <a href="/assets/pdf/dans-le-viseur-guide.pdf">PDF complet</a>.</p></noscript>
+        </div>
+        <div class="reader-status">
+          <span data-statut aria-live="polite">Le lecteur se prépare…</span>
+          <span>80 pages · 0,91 Mo</span>
+        </div>
+        <div class="reader-thumbs" data-vignettes aria-label="Sommaire en vignettes"></div>
+      </div>
+      <p class="mono" style="margin-top:14px;">Lecteur : PDF.js, auto-hébergé sous licence Apache 2.0. Le document n’est pas transmis à un service tiers.</p>
+
+      <h3 style="margin-top:44px; margin-bottom:14px;">Quelques pages</h3>
+      <div class="pages-strip">
+        <a href="/assets/pdf/dans-le-viseur-guide.pdf#page=1">
+          <img src="/assets/img/dlv/page-couverture.jpg" width="500" height="707" loading="lazy" decoding="async" alt="Aperçu de la page 1 : couverture.">
+          <span>p. 1 · couverture</span>
+        </a>
+        <a href="/assets/pdf/dans-le-viseur-guide.pdf#page=2">
+          <img src="/assets/img/dlv/page-sommaire.jpg" width="500" height="707" loading="lazy" decoding="async" alt="Aperçu de la page 2 : les 20 étapes.">
+          <span>p. 2 · les 20 étapes</span>
+        </a>
+        <a href="/assets/pdf/dans-le-viseur-guide.pdf#page=6">
+          <img src="/assets/img/dlv/page-etape-1.jpg" width="500" height="707" loading="lazy" decoding="async" alt="Aperçu de la page 6 : étape 1.">
+          <span>p. 6 · étape 1</span>
+        </a>
+        <a href="/assets/pdf/dans-le-viseur-guide.pdf#page=55">
+          <img src="/assets/img/dlv/page-annexe-c.jpg" width="500" height="707" loading="lazy" decoding="async" alt="Aperçu de la page 55 : annexe C.">
+          <span>p. 55 · annexe C</span>
+        </a>
+        <a href="/assets/pdf/dans-le-viseur-guide.pdf#page=77">
+          <img src="/assets/img/dlv/page-glossaire.jpg" width="500" height="707" loading="lazy" decoding="async" alt="Aperçu de la page 77 : glossaire.">
+          <span>p. 77 · glossaire</span>
+        </a>
+        <a href="/assets/pdf/dans-le-viseur-guide.pdf#page=80">
+          <img src="/assets/img/dlv/page-derniere.jpg" width="500" height="707" loading="lazy" decoding="async" alt="Aperçu de la page 80 : dernière page.">
+          <span>p. 80 · dernière page</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="article-grid">
+        <div>
+          <p class="eyebrow">Après le guide</p>
+          <h2>Ce que tu sauras faire</h2>
+          <ul class="check-list" style="margin-top:20px;">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg> Structurer un jeu Pygame en fichiers séparés : réglages, décor, viseur, cibles, balistique, missions, sauvegarde.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg> Animer un réticule qui balance, gérer un souffle limité et une lunette au zoom progressif.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg> Calculer une trajectoire avec gravité et vent, et prévoir le point d’impact.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg> Écrire des tests qui tournent sans écran, et un fichier de tests lancé en une commande.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg> Sauvegarder des records en JSON, régler les paramètres, synthétiser des sons sans fichier audio.</li>
+          </ul>
+
+          <h2 style="margin-top:40px;">Le kit de démarrage</h2>
+          <p>Le PDF explique les vingt étapes et reproduit huit annexes de code. À côté, le
+          site propose un kit de démarrage court et vérifié — sept fichiers, huit tests :
+          la boucle principale de l’étape 1, les réglages, les données des missions, la
+          balistique, les tests correspondants, un mode d’emploi et la licence MIT.</p>
+          <p><strong>Ce que le kit n’est pas :</strong> le jeu complet des captures. Le code
+          complet du jeu est reproduit dans les annexes du PDF ; le kit sert à démarrer et à
+          vérifier l’installation sans recopier six cents lignes avant le premier test.
+          Annoncer autre chose serait inexact.</p>
+          <p style="margin-top:16px;"><a href="/assets/code/dans-le-viseur-kit.zip" class="btn btn-secondary" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Télécharger le kit de démarrage (ZIP)</a></p>
+
+          <h2 style="margin-top:40px;">Fiche technique</h2>
+          <dl class="facts" style="margin-top:18px;">
+            <div class="fact"><dt>Titre complet</dt><dd>Dans le viseur : un jeu de sniper en 20 étapes</dd></div>
+            <div class="fact"><dt>Nature</dt><dd>Guide pédagogique indépendant — ce n’est pas un jeu</dd></div>
+            <div class="fact"><dt>Pages</dt><dd>80</dd></div>
+            <div class="fact"><dt>Édition</dt><dd>2 décembre 2026</dd></div>
+            <div class="fact"><dt>Langue</dt><dd>Français</dd></div>
+            <div class="fact"><dt>Python</dt><dd>3.11 ou plus récent</dd></div>
+            <div class="fact"><dt>Pygame</dt><dd>2.6.1 (seule dépendance du projet)</dd></div>
+            <div class="fact"><dt>Systèmes</dt><dd>Windows 10+, macOS 13+, Linux avec serveur graphique</dd></div>
+            <div class="fact"><dt>PDF</dt><dd>0,91 Mo · sommaire cliquable · signets</dd></div>
+            <div class="fact"><dt>ISBN</dt><dd>Aucun numéro attribué à cette édition</dd></div>
+            <div class="fact"><dt>Prix</dt><dd>Gratuit</dd></div>
+            <div class="fact"><dt>Droits</dt><dd>Texte et maquette protégés · code du jeu sous MIT</dd></div>
+          </dl>
+
+          <h2 style="margin-top:40px;" id="licence">Droits d’usage</h2>
+          <p>Le texte, les captures et la maquette du guide sont protégés : © 2026
+          Quanthevaris, tous droits réservés. La lecture et l’usage personnel ou éducatif sont
+          autorisés ; la redistribution, la modification et la vente demandent un accord
+          préalable, sauf exceptions prévues par la loi.</p>
+          <p>Le code du jeu, lui, est distribué sous licence MIT : tu peux l’utiliser, le
+          copier, le modifier et le redistribuer, y compris à des fins commerciales, en
+          conservant la notice de copyright. Cette autorisation concerne le code, pas le texte
+          ni la maquette. Le texte officiel est joint au PDF et également téléchargeable
+          ci-dessous.</p>
+          <p><a href="/LICENCE-MIT.txt" download class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg> Licence MIT du code (TXT)</a></p>
+        </div>
+        <aside class="aside-note">
+          <h2>Accès rapides</h2>
+          <ul>
+            <li><a href="/assets/pdf/dans-le-viseur-guide.pdf" download>Télécharger le PDF</a></li>
+            <li><a href="/assets/pdf/dans-le-viseur-guide.pdf" target="_blank" rel="noopener noreferrer">Ouvrir dans un onglet</a></li>
+            <li><a href="/assets/code/dans-le-viseur-kit.zip" download>Kit de démarrage</a></li>
+            <li><a href="/LICENCE-MIT.txt" download>Licence MIT (TXT)</a></li>
+          </ul>
+          <h2 style="margin-top:26px;">Le guide en bref</h2>
+          <ul>
+            <li>80 pages · 20 étapes</li>
+            <li>8 annexes de code</li>
+            <li>16 tests sans écran</li>
+            <li>5 missions · 3 difficultés</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">À lire ensuite</p>
+          <h2 class="section-title">D’autres guides de programmation</h2>
+        </div>
+        <a href="/guides.html" class="link-arrow">La bibliothèque <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="grid grid-2">
+        <a href="/esquive-en-pixels.html" style="text-decoration:none; display:block;">
+          <picture>
+            <source srcset="/assets/img/esquive-preview.webp" type="image/webp">
+            <img src="/assets/img/esquive-preview.png" width="800" height="600" loading="lazy" decoding="async"
+                 alt="Capture d’Esquive en Pixels : un carré cyan évite des obstacles rouges." style="border:1px solid var(--line); margin-bottom:14px;">
+          </picture>
+          <p class="card-label">Débutant · 25 pages</p>
+          <h3 class="entry-title" style="font-size:1.24rem;">Esquive en Pixels</h3>
+        </a>
+        <a href="/assistant-ia.html" style="text-decoration:none; display:block;">
+          <img src="/assets/img/assistant-ia-preview.png?v=4e676928e8e9" width="800" height="600" loading="lazy" decoding="async"
+               alt="Aperçu de l’assistant Pixel : interface bleu nuit et accents cyan." style="border:1px solid var(--line); margin-bottom:14px;">
+          <p class="card-label">Intermédiaire · Ollama</p>
+          <h3 class="entry-title" style="font-size:1.24rem;">Crée ton assistant IA personnalisé</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/index.html" class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle class="logo-mark" cx="13" cy="16" r="8.6" fill="none" stroke="#00d2ff" stroke-width="1.8"/>
+        <path d="M18.4 21.5 27 30" stroke="#00d2ff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="13" cy="16" r="2.4" fill="#f5b544"/>
+      </svg>
+          Quanthevaris
+        </a>
+        <p>Atelier de création numérique : jeux, guides et notes de fabrication.
+        Gratuit, sans publicité, sans compte.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-nav-titre">
+        <h2 id="footer-nav-titre">Navigation</h2>
+        <ul>
+          <li><a href="/jeux.html">Jeux</a></li>
+          <li><a href="/guides.html">Guides</a></li>
+          <li><a href="/carnet.html">Carnet</a></li>
+          <li><a href="/atelier.html">L’atelier</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-sorties-titre">
+        <h2 id="footer-sorties-titre">Dernières sorties</h2>
+        <ul>
+          <li><a href="/mirroryn.html">MIRRORYN — Cellule 01</a></li>
+          <li><a href="/dans-le-viseur.html">Dans le viseur</a></li>
+          <li><a href="/sleep-my-little-one-3.html">SLEEP, MY LITTLE ONE 3</a></li>
+          <li><a href="/fission-arena.html">FISSION ARENA</a></li>
+          <li><a href="/esquive-en-pixels.html">Esquive en Pixels</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-info-titre">
+        <h2 id="footer-info-titre">Informations</h2>
+        <ul>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/confidentialite.html">Confidentialité</a></li>
+          <li><a href="/atelier.html#methode">Comment ce site est fait</a></li>
+          <li><a href="https://github.com/Quanthevaris/quanthevaris.github.io" rel="noopener noreferrer">Code source du site</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-mark" aria-hidden="true">quanthevaris</p>
+    <div class="footer-bottom">
+      <p>Publié par GitHub Pages. &copy; <span id="year">2026</span> Quanthevaris — publication non professionnelle et gratuite.
+      Site sans cookie · <a href="/confidentialite.html#audience">Mesure d’audience agrégée expliquée</a> ·
+      <a href="https://github.com/Quanthevaris/quanthevaris.github.io">Code source du site sur GitHub</a> sous
+      <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a> ·
+      <a href="/LICENCES-TIERS.txt" download>licences des composants</a>.</p>
+      <p class="footer-build" data-build-date="2026-12-04">Édition du 4 décembre 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/script.js"></script>
+<script src="/js/galerie.js"></script>
+<script src="/js/pdf.min.js"></script>
+<script src="/js/lecteur-pdf.js"></script>
+<script src="/js/audience.js"></script>
+</body>
+</html>
