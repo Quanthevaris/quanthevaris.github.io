@@ -200,6 +200,23 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(urlsplit(url).query, 'v=' + empreinte, (name, url))
             self.assertNotIn('ÉDITION GITHUB', self.texts[name])
 
+    def test_aucune_ville_ni_presence_inventee(self):
+        """Le site publie sous pseudonyme : aucun lieu géographique ne doit y apparaître.
+
+        Une phrase comme « En ligne depuis Marseille » a été écrite par erreur lors de la
+        refonte. Elle affirmait un lieu faux et suggérait une présence en direct alors que
+        GitHub Pages ne sert que des fichiers statiques. Ce contrôle empêche le retour de
+        l'une comme de l'autre.
+        """
+        villes = ('marseille', 'paris', 'lyon', 'bordeaux', 'toulouse', 'lille', 'nice',
+                  'nantes', 'montpellier', 'strasbourg', 'rennes', 'grenoble', 'toulon',
+                  'aix-en-provence', 'avignon', 'perpignan', 'cannes', 'antibes')
+        for name, texte in self.texts.items():
+            bas = texte.lower()
+            for ville in villes:
+                self.assertNotIn(ville, bas, (name, ville))
+            self.assertNotRegex(texte, r'En ligne depuis', name)
+
     def test_confidentialite_sans_promesse_absolue(self):
         for name, page in self.pages.items():
             for key, value in page.meta.items():
