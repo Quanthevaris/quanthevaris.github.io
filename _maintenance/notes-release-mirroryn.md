@@ -13,21 +13,21 @@ l'ennemi n'existe que dans le reflet.
 Il s'agit d'un prototype : le Veilleur ne poursuit pas encore le joueur et n'attaque pas,
 et une seule arme (PULSE) est fournie. La page du jeu décrit précisément cet état :
 
-  https://quanthevaris.github.io/mirroryn.html
+  https://quanthevaris.github.io/jeux.html
 
 ## Fichiers
 
 | Plateforme | Fichier | Taille | Contenu |
 | --- | --- | --- | --- |
-| Windows 10/11, 64 bits | MIRRORYN_Windows64.zip | 38 105 379 octets | MIRRORYN.exe (109 426 960 octets), LISEZMOI.txt |
-| Linux, 64 bits | MIRRORYN_Linux64.zip | 28 529 746 octets | MIRRORYN.x86_64 (73 772 608 octets), LISEZMOI.txt |
+| Windows 10/11, 64 bits | MIRRORYN_Windows64.zip | 38 103 774 octets | MIRRORYN.exe (109 426 960 octets) |
+| Linux, 64 bits | MIRRORYN_Linux64.zip | 28 528 104 octets | MIRRORYN.x86_64 (73 772 608 octets) |
 
 ### Empreintes SHA-256
 
 ```
-fe13424cc90307f4266492627567453bb434aa40ca6ce8644bba166436a4d3c6  MIRRORYN_Windows64.zip
+27d92e629c4b37189219d530e46da4e714c93f6bcc801b49ad71ab87f9ecbf5b  MIRRORYN_Windows64.zip
 aa82a400ad3dc45db331450d45659dd20fcd937965fcad2cf2cf51215f6e8943  MIRRORYN.exe (dans l'archive)
-e6f8cfcd98666c908e08070cbec61fc922619700845e3a69f0c1b2445f335600  MIRRORYN_Linux64.zip
+a5d882143aa1b2ca647985e59d27d4d0d1fcdecf28f25fb17ddba79332354fc4  MIRRORYN_Linux64.zip
 8bfc1847269c020b1bb2db1f7e848392cc0a73cbe8e77062c3c93e8bbc4e1f2e  MIRRORYN.x86_64 (dans l'archive)
 ```
 

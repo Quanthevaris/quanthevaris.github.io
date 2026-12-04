@@ -2,17 +2,17 @@ MIRRORYN — Cellule 01 · version 1.0 — fichiers publiés le 4 décembre 2026
 
 VERSION WINDOWS 64 BITS
 -----------------------
-  Archive : MIRRORYN_Windows64.zip — 38 105 379 octets (38,1 Mo)
-  Contenu : MIRRORYN.exe (109 426 960 octets) et LISEZMOI.txt
-  SHA-256 de l'archive : fe13424cc90307f4266492627567453bb434aa40ca6ce8644bba166436a4d3c6
+  Archive : MIRRORYN_Windows64.zip — 38 103 774 octets (38,1 Mo)
+  Contenu : MIRRORYN.exe (109 426 960 octets), seul fichier de l'archive
+  SHA-256 de l'archive : 27d92e629c4b37189219d530e46da4e714c93f6bcc801b49ad71ab87f9ecbf5b
   SHA-256 du programme : aa82a400ad3dc45db331450d45659dd20fcd937965fcad2cf2cf51215f6e8943
   Systèmes : Windows 10 et Windows 11, 64 bits (x86-64)
 
 VERSION LINUX 64 BITS
 ---------------------
-  Archive : MIRRORYN_Linux64.zip — 28 529 746 octets (28,5 Mo)
-  Contenu : MIRRORYN.x86_64 (73 772 608 octets) et LISEZMOI.txt
-  SHA-256 de l'archive : e6f8cfcd98666c908e08070cbec61fc922619700845e3a69f0c1b2445f335600
+  Archive : MIRRORYN_Linux64.zip — 28 528 104 octets (28,5 Mo)
+  Contenu : MIRRORYN.x86_64 (73 772 608 octets), seul fichier de l'archive
+  SHA-256 de l'archive : a5d882143aa1b2ca647985e59d27d4d0d1fcdecf28f25fb17ddba79332354fc4
   SHA-256 du programme : 8bfc1847269c020b1bb2db1f7e848392cc0a73cbe8e77062c3c93e8bbc4e1f2e
   Format : exécutable ELF 64 bits (x86-64)
 
