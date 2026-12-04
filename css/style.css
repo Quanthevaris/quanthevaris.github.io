@@ -1382,3 +1382,35 @@ kbd {
     padding: 20px 0;
   }
 }
+
+/* ---------- Mode d'emploi d'un jeu (replié par défaut) ---------- */
+.jeu-mode {
+  margin-top: 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 0 16px;
+}
+.jeu-mode > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cyan);
+  list-style: none;
+}
+.jeu-mode > summary::-webkit-details-marker { display: none; }
+.jeu-mode > summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.1em;
+  font-weight: 700;
+}
+.jeu-mode[open] > summary::before { content: "–"; }
+.jeu-mode p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+.jeu-mode p:last-child { margin-bottom: 14px; }
