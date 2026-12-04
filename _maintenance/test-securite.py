@@ -33,7 +33,8 @@ class SecuriteTests(unittest.TestCase):
                 self.assertEqual(len(politiques), 1)
                 csp = politiques[0]
                 for regle in ("default-src 'none'", "base-uri 'none'", "object-src 'none'",
-                              "script-src-attr 'none'", "form-action 'none'", "frame-src 'none'"):
+                              "script-src-attr 'none'", "form-action 'none'", "frame-src 'none'",
+                              "worker-src 'self'"):
                     self.assertIn(regle, csp)
                 script_src = next(r for r in csp.split(';') if r.strip().startswith('script-src '))
                 self.assertNotIn('unsafe-inline', script_src)
@@ -72,6 +73,23 @@ class SecuriteTests(unittest.TestCase):
         self.assertIn('needs: exe', publication)
         self.assertIn('sha256sum assets/jeux/FISSION_ARENA.py', publication)
         self.assertNotIn('git pull --rebase', publication)
+
+    def test_lecteur_pdf_autoheberge_et_sans_cadre_tiers(self):
+        """Le lecteur PDF reste servi par le site, sans iframe ni ressource externe."""
+        page = (ROOT / 'dans-le-viseur.html').read_text()
+        for ressource in ('/js/pdf.min.js', '/js/lecteur-pdf.js'):
+            self.assertIn(ressource, page)
+        self.assertNotRegex(page, r'<script[^>]+src="https?://')
+        self.assertNotIn('<iframe', page)
+        self.assertNotIn("frame-src 'self'", page)
+        lecteur = (ROOT / 'js/lecteur-pdf.js').read_text()
+        self.assertIn("workerSrc = '/js/pdf.worker.min.js'", lecteur)
+        self.assertNotRegex(lecteur, r'https?://')
+        for fichier in ('js/pdf.min.js', 'js/pdf.worker.min.js', 'js/lecteur-pdf.js',
+                        'assets/licenses/PDFJS-LICENCE.txt'):
+            self.assertTrue((ROOT / fichier).is_file(), fichier)
+        # Le worker est chargé à la demande et reste sur la même origine.
+        self.assertNotIn('/js/pdf.worker.min.js', page)
 
     def test_bouton_impression_externe_et_source_canonique(self):
         for p in ('guide-assistant-ia.html', '_maintenance/guide-ia/template.html'):

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-0eEGxRT/+GQ15LIHJz0LzT+v/OMUNz0YrOZMKAf6ZoQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-0eEGxRT/+GQ15LIHJz0LzT+v/OMUNz0YrOZMKAf6ZoQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; worker-src 'self'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FISSION ARENA — Jeu d'arène néon gratuit pour Windows | Quanthevaris</title>
@@ -86,20 +86,19 @@
   <div class="container header-inner">
     <a href="/index.html" class="logo">
       <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <rect width="32" height="32" rx="8" fill="#04101c"/>
-        <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="#1e293b"/>
-        <circle cx="16" cy="16" r="9.4" fill="none" stroke="#00d2ff" stroke-width="3.3"/>
-        <rect x="21.2" y="21.2" width="7" height="7" rx="1.8" fill="#ff5a5a"/>
+        <circle class="logo-mark" cx="13" cy="16" r="8.6" fill="none" stroke="#00d2ff" stroke-width="1.8"/>
+        <path d="M18.4 21.5 27 30" stroke="#00d2ff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="13" cy="16" r="2.4" fill="#f5b544"/>
       </svg>
       Quanthevaris
     </a>
     <nav aria-label="Navigation principale">
       <ul class="nav-links" id="nav-principal">
         <li><a href="/index.html">Accueil</a></li>
-        <li><a href="/guides.html">Guides</a></li>
         <li><a href="/jeux.html" class="active" aria-current="page">Jeux</a></li>
-        <li><a href="/mentions-legales.html">Mentions légales</a></li>
-        <li><a href="/confidentialite.html">Confidentialité</a></li>
+        <li><a href="/guides.html">Guides</a></li>
+        <li><a href="/carnet.html">Carnet</a></li>
+        <li><a href="/atelier.html">L’atelier</a></li>
         <li><a href="/contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -454,22 +453,33 @@
       <div class="footer-brand">
         <a href="/index.html" class="logo">
           <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <rect width="32" height="32" rx="8" fill="#04101c"/>
-        <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="#1e293b"/>
-        <circle cx="16" cy="16" r="9.4" fill="none" stroke="#00d2ff" stroke-width="3.3"/>
-        <rect x="21.2" y="21.2" width="7" height="7" rx="1.8" fill="#ff5a5a"/>
+        <circle class="logo-mark" cx="13" cy="16" r="8.6" fill="none" stroke="#00d2ff" stroke-width="1.8"/>
+        <path d="M18.4 21.5 27 30" stroke="#00d2ff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="13" cy="16" r="2.4" fill="#f5b544"/>
       </svg>
           Quanthevaris
         </a>
-        <p>Des guides pour apprendre à coder et des jeux pour le plaisir de jouer. Gratuits, sans publicité ni compte.</p>
+        <p>Atelier de création numérique : jeux, guides et notes de fabrication.
+        Gratuit, sans publicité, sans compte.</p>
       </div>
       <nav class="footer-col" aria-labelledby="footer-nav-titre">
         <h2 id="footer-nav-titre">Navigation</h2>
         <ul>
-          <li><a href="/index.html">Accueil</a></li>
+          <li><a href="/jeux.html">Jeux</a></li>
           <li><a href="/guides.html">Guides</a></li>
-          <li><a href="/jeux.html">Jeux à télécharger</a></li>
+          <li><a href="/carnet.html">Carnet</a></li>
+          <li><a href="/atelier.html">L’atelier</a></li>
           <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-sorties-titre">
+        <h2 id="footer-sorties-titre">Dernières sorties</h2>
+        <ul>
+          <li><a href="/mirroryn.html">MIRRORYN — Cellule 01</a></li>
+          <li><a href="/dans-le-viseur.html">Dans le viseur</a></li>
+          <li><a href="/sleep-my-little-one-3.html">SLEEP, MY LITTLE ONE 3</a></li>
+          <li><a href="/fission-arena.html">FISSION ARENA</a></li>
+          <li><a href="/esquive-en-pixels.html">Esquive en Pixels</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-labelledby="footer-info-titre">
@@ -477,13 +487,19 @@
         <ul>
           <li><a href="/mentions-legales.html">Mentions légales</a></li>
           <li><a href="/confidentialite.html">Confidentialité</a></li>
-          <li><a href="/assets/pdf/esquive-en-pixels-guide.pdf?v=99512036d045" download>Télécharger le guide (PDF)</a></li>
+          <li><a href="/atelier.html#methode">Comment ce site est fait</a></li>
+          <li><a href="https://github.com/Quanthevaris/quanthevaris.github.io" rel="noopener noreferrer">Code source du site</a></li>
         </ul>
       </nav>
     </div>
+    <p class="footer-mark" aria-hidden="true">quanthevaris</p>
     <div class="footer-bottom">
-      <p>&copy; <span id="year">2026</span> Quanthevaris — Publication actuellement non professionnelle et gratuite.</p>
-      <p>Site sans cookie · <a href="/confidentialite.html#audience">Mesure d’audience expliquée</a> · <a href="https://github.com/Quanthevaris/quanthevaris.github.io">Code source du site sur GitHub</a> sous <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a> · <a href="/LICENCES-TIERS.txt" download>Licences des composants</a></p>
+      <p>Publié par GitHub Pages. &copy; <span id="year">2026</span> Quanthevaris — publication non professionnelle et gratuite.
+      Site sans cookie · <a href="/confidentialite.html#audience">Mesure d’audience agrégée expliquée</a> ·
+      <a href="https://github.com/Quanthevaris/quanthevaris.github.io">Code source du site sur GitHub</a> sous
+      <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a> ·
+      <a href="/LICENCES-TIERS.txt" download>licences des composants</a>.</p>
+      <p class="footer-build" data-build-date="2026-12-04">Édition du 4 décembre 2026</p>
     </div>
   </div>
 </footer>

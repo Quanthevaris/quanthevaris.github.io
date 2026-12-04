@@ -1,0 +1,80 @@
+MIRRORYN — CONDITIONS D'UTILISATION ET DE DIFFUSION
+===================================================
+
+MIRRORYN est un jeu gratuit, mais ce n'est pas un logiciel libre.
+Copyright (c) 2026 Quanthevaris. Tous droits réservés.
+
+ÉDITEUR
+-------
+Quanthevaris, éditeur particulier non professionnel, France.
+Contact : contact.quanthevaris@gmail.com
+Site : https://quanthevaris.github.io
+Page du jeu : https://quanthevaris.github.io/mirroryn.html
+
+PÉRIMÈTRE
+---------
+Ces conditions couvrent le jeu MIRRORYN dans son ensemble : les programmes
+MIRRORYN.exe (Windows 64 bits) et MIRRORYN.x86_64 (Linux 64 bits), le nom du
+jeu, le niveau « Cellule 01 », les scènes, les effets visuels, les sons, les
+textes, les images et les éléments graphiques créés par l'auteur.
+
+CE QUE TU PEUX FAIRE, GRATUITEMENT ET SANS AUTORISATION
+-------------------------------------------------------
+- Télécharger le jeu depuis la page officielle.
+- L'installer sur tes propres ordinateurs et y jouer, sans limite de durée.
+- Le conserver, y compris sous forme de copie de sauvegarde personnelle.
+- Le faire essayer à d'autres personnes, sur ta machine, et parler du jeu
+  autour de toi.
+- Filmer et publier des captures d'écran, des vidéos et des tests, y compris
+  commercialisés si tu le souhaites (monétisation d'une vidéo autorisée).
+  Merci d'indiquer le nom du jeu et l'adresse de sa page.
+
+CE QUI DEMANDE L'ACCORD ÉCRIT DE L'AUTEUR
+-----------------------------------------
+- Redistribuer les fichiers du jeu, gratuitement ou non : les publier sur un
+  autre site, les joindre à un autre téléchargement, les inclure dans une
+  compilation ou dans un service de distribution (plateforme de téléchargement,
+  magasin d'applications, forfait d'abonnement).
+- Diffuser une version modifiée, y compris partielle, du jeu ou de ses fichiers.
+- Réutiliser le nom MIRRORYN, le nom « Cellule 01 », les textes, les sons ou
+  les visuels du jeu dans un autre projet diffusé au public.
+- Vendre le jeu ou en tirer un revenu direct autre que la monétisation de
+  contenus qui le présentent.
+
+Ces interdictions ne restreignent pas les exceptions prévues par la loi,
+notamment la courte citation et l'usage privé.
+
+LOGICIELS ET RESSOURCES DE TIERS
+--------------------------------
+Les fichiers exécutables contiennent le moteur Godot, diffusé sous licence MIT,
+et des fichiers d'exécution de la bibliothèque standard de Microsoft. Ils
+restent soumis à leurs propres licences, reproduites dans le fichier
+LICENCES-TIERS-MIRRORYN.txt joint aux versions téléchargeables et à
+l'adresse https://quanthevaris.github.io/mirroryn.html#licence.
+Les droits accordés sur le jeu ne restreignent pas ceux dont tu disposes sur
+ces composants, en vertu de leurs licences respectives.
+
+LE JEU EST FOURNI « EN L'ÉTAT »
+-------------------------------
+Le jeu est fourni gratuitement, sans garantie d'aucune sorte, expresse ou
+implicite, notamment de bon fonctionnement sur un ordinateur donné ou
+d'absence d'erreur. Tu le télécharges et l'utilises sous ta responsabilité.
+Dans les limites autorisées par la loi, l'auteur ne pourra être tenu responsable
+des dommages directs ou indirects résultant de son téléchargement ou de son
+utilisation. Aucune clause ne limite la responsabilité lorsqu'une telle
+limitation est interdite par la loi.
+
+Données : le jeu fonctionne hors ligne, ne crée aucun compte et n'envoie aucune
+donnée. Le meilleur temps est conservé sur ton ordinateur.
+
+Les fichiers ne sont pas signés numériquement : Windows (SmartScreen) et les
+navigateurs peuvent afficher un avertissement au premier téléchargement ou
+au premier lancement, et un antivirus peut se tromper. Vérifie l'empreinte
+SHA-256 publiée sur la page du jeu avant de lancer un fichier.
+
+Mentions légales du site :
+https://quanthevaris.github.io/mentions-legales.html
+Politique de confidentialité :
+https://quanthevaris.github.io/confidentialite.html
+
+Dernière mise à jour : 4 décembre 2026.

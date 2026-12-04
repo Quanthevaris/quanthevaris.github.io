@@ -32,7 +32,7 @@ def securiser(texte):
         "script-src-attr 'none'; style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data:; font-src 'self'; "
         "connect-src 'self' https://quanthevaris.goatcounter.com; "
-        "form-action 'none'; frame-src 'none'"
+        "worker-src 'self'; form-action 'none'; frame-src 'none'"
     )
     texte = META.sub('', texte)
     balises = ('<meta http-equiv="Content-Security-Policy" content="' + politique + '">\n'
