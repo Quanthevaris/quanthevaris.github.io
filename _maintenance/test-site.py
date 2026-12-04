@@ -69,13 +69,20 @@ class SiteTests(unittest.TestCase):
             with self.subTest(reste=reste):
                 self.assertNotIn(reste, text)
 
-    def test_accueil_distingue_les_deux_pdf(self):
-        version = json.loads((ROOT / 'assets/pdf/assistant-ia-version.json').read_text())
+    def test_accueil_sans_mentions_de_pdf(self):
+        """Le héros de l'accueil ne met plus en avant le nombre de pages des PDF.
+
+        Demande explicite : les mentions « PDF jeu : 25 pages » et
+        « PDF IA : 50 pages » ont été retirées de la ligne sous les boutons.
+        Les pages de chaque guide restent, elles, maîtres de leurs chiffres.
+        """
         text = self.texts['index.html']
-        hero = text.split('<section class="hero">', 1)[1].split('</section>', 1)[0]
-        self.assertNotIn('PDF de 25 pages', hero)
-        self.assertIn(f'PDF IA : <span data-ia-pages>{version["pages"]}</span> pages', text)
-        self.assertIn('Code des guides sous licence MIT', text)
+        hero = text.split('<p class="hero-note">', 1)[1].split('</p>', 1)[0]
+        self.assertIn('Aucune inscription', hero)
+        self.assertIn('licence MIT', hero)
+        self.assertNotIn('PDF jeu', hero)
+        self.assertNotIn('PDF IA', hero)
+        self.assertNotIn('data-ia-pages', hero)
 
     def test_pages_editoriales_nouvelles(self):
         """Les pages restantes sont complètes ; les pages retirées le sont vraiment."""
