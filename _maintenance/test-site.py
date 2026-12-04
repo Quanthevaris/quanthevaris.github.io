@@ -64,7 +64,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('class="hero-title"', hero)
         self.assertNotIn('/assets/img/code-to-play-hero', text)
         # Les captures réelles restent présentes dans la page.
-        self.assertIn('/assets/img/mirroryn/prototype-reflet', text)
+        self.assertIn('/assets/img/mirroryn/mirroryn-cellule', text)
         self.assertIn('/assets/img/esquive-preview.png', text)
         # Le héros annonce les vrais chiffres et les deux familles de contenus.
         self.assertIn('<span>5 jeux publiés</span>', hero)
