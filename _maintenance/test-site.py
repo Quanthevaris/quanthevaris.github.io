@@ -63,8 +63,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn('class="diagram"', hero)
         self.assertIn('class="hero-title"', hero)
         self.assertNotIn('/assets/img/code-to-play-hero', text)
-        # Les captures réelles restent présentes dans la page.
-        self.assertIn('/assets/img/mirroryn/mirroryn-cellule', text)
+        # Aucun jeu ni guide n'est mis en avant sur l'accueil : le héros mène aux
+        # deux catalogues, pas à un titre précis, et aucune section « à la une »
+        # ne hisse une entrée au-dessus des autres.
+        self.assertNotRegex(hero, r'href="/(mirroryn|fission-arena|sleep-my-little-one|esquive-en-pixels|dans-le-viseur|assistant-ia|guide-assistant-ia)\.html')
+        self.assertNotIn('À la une', text)
+        self.assertNotIn('log-link', text)
         self.assertIn('/assets/img/esquive-preview.png', text)
         # Le héros annonce les vrais chiffres et les deux familles de contenus.
         self.assertIn('<span>5 jeux publiés</span>', hero)
