@@ -82,8 +82,7 @@
         <li><a href="/jeux.html">Jeux</a></li>
         <li><a href="/guides.html">Guides</a></li>
         <li><a href="/carnet.html">Carnet</a></li>
-        <li><a href="/atelier.html">L’atelier</a></li>
-        <li><a href="/contact.html">Contact</a></li>
+<li><a href="/contact.html">Contact</a></li>
       </ul>
     </nav>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principal">
@@ -97,9 +96,9 @@
   <section class="hero hero-editorial">
     <div class="container hero-inner">
       <div>
-        <p class="game-kicker"><span class="live">Carnet à jour le 4 décembre</span><span>création numérique indépendante</span></p>
-        <h1 class="hero-title"><span class="line">Des jeux,</span><span class="line">des guides,</span><span class="line">un <em>atelier</em>.</span></h1>
-        <p class="lede">Quanthevaris est un espace personnel : j’y fabrique des petits jeux,
+        <p class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m5.6 5.6 2.1 2.1"/><path d="m16.3 16.3 2.1 2.1"/><path d="m18.4 5.6-2.1 2.1"/><path d="m7.7 16.3-2.1 2.1"/></svg> Guides et jeux gratuits, sans publicité</p>
+        <h1 class="hero-title">Des jeux,<br>des guides,<br>un atelier.</h1>
+        <p class="hero-subtitle">Quanthevaris est un espace personnel : j’y fabrique des petits jeux,
         des guides pour apprendre à programmer et des notes sur les deux. Tout est gratuit,
         sans compte ni publicité.</p>
         <div class="hero-intro">
@@ -109,29 +108,17 @@
           </div>
         </div>
         <p class="hero-meta">
-          <span>5 jeux publiés</span><span>4 guides</span><span>Windows · Linux</span>
+          <span>5 jeux à télécharger</span><span>4 guides</span><span>Windows · Linux</span>
         </p>
         <p class="mono" style="margin-top:14px;">PDF jeu : 25 pages · PDF IA : <span data-ia-pages>50</span> pages · Code des guides sous licence MIT</p>
       </div>
-      <div class="diagram" aria-hidden="true">
-        <div class="diagram-head"><span>fig. 01</span><span>atelier</span></div>
-        <div class="diagram-art">
-          <svg viewBox="0 0 300 190" fill="none">
-            <rect x="196" y="18" width="7" height="154" fill="#00d2ff" opacity=".16"/>
-            <rect x="196.5" y="18" width="1" height="154" fill="#00d2ff" opacity=".85"/>
-            <path d="M28 150 199 96" stroke="#f5b544" stroke-width="1.4" stroke-dasharray="5 4"/>
-            <path d="M199 96 268 44" stroke="#00d2ff" stroke-width="1.4" stroke-dasharray="5 4"/>
-            <circle cx="28" cy="150" r="3.4" fill="#f5b544"/>
-            <circle cx="268" cy="44" r="4.2" stroke="#00d2ff" stroke-width="1.4"/>
-            <circle cx="268" cy="44" r="1.4" fill="#00d2ff"/>
-            <circle cx="199" cy="96" r="2.6" fill="#00d2ff" opacity=".7"/>
-            <path d="M28 150v30M268 44v30" stroke="#24384f" stroke-width="1"/>
-            <text x="18" y="192" fill="#77899c" font-family="monospace" font-size="8">idée</text>
-            <text x="242" y="92" fill="#77899c" font-family="monospace" font-size="8">rendu</text>
-          </svg>
-        </div>
-        <div class="diagram-foot"><span>jeux, guides,<br>notes de fabrication</span><b>atelier</b></div>
-      </div>
+      <figure class="hero-artwork">
+        <picture>
+          <source srcset="/assets/img/code-to-play-hero.webp" type="image/webp">
+          <img src="/assets/img/code-to-play-hero.jpg" width="1200" height="896" loading="eager" fetchpriority="high" decoding="async"
+               alt="Illustration 3D : un cube cyan esquive des obstacles corail sur un plateau en verre, devant un panneau de code.">
+        </picture>
+      </figure>
     </div>
   </section>
 
@@ -149,7 +136,7 @@
           <p class="log-date"><b>infiltration</b>Windows · Linux</p>
           <div class="log-body">
             <p class="log-cat">Prototype · 2 plateformes</p>
-            <h3 class="log-title"><a href="/mirroryn.html">MIRRORYN — Cellule 01</a></h3>
+            <h3 class="log-title">MIRRORYN — Cellule 01</h3>
             <p class="log-excerpt">Un laboratoire de nuit, un miroir, des Veilleurs invisibles
             en direct. Vise le reflet, casse les boucliers, bats le chrono.</p>
           </div>
@@ -173,24 +160,24 @@
           </div>
         </article>
         <article class="log-entry">
-          <p class="log-date"><b>arcade</b>Windows</p>
+          <p class="log-date"><b>horreur</b>Windows</p>
           <div class="log-body">
-            <p class="log-cat">Apprentissage · 25 pages</p>
-            <h3 class="log-title"><a href="/esquive-en-pixels.html">ESQUIVE EN PIXELS</a></h3>
-            <p class="log-excerpt">Le tout premier jeu et son guide : un carré cyan, des
-            obstacles rouges, et les bases de Python et Pygame.</p>
+            <p class="log-cat">Trilogie narrative · 2<sup>e</sup> épisode</p>
+            <h3 class="log-title"><a href="/sleep-my-little-one-2.html">SLEEP, MY LITTLE ONE 2</a></h3>
+            <p class="log-excerpt">La maison est derrière toi, la ferme commence. Un deuxième
+            épisode qui poursuit la même nuit, d’un autre point de vue.</p>
           </div>
         </article>
         <article class="log-entry">
-          <p class="log-date"><b>assistant</b>Hors ligne</p>
+          <p class="log-date"><b>horreur</b>Windows</p>
           <div class="log-body">
-            <p class="log-cat">Guide · édition locale</p>
-            <h3 class="log-title"><a href="/assistant-ia.html">CRÉE TON ASSISTANT IA</a></h3>
-            <p class="log-excerpt">D’ELIZA à Pixel : un chatbot à règles, puis un modèle qui
-            tourne sur ton ordinateur, sans clé API.</p>
+            <p class="log-cat">Trilogie narrative · 3<sup>e</sup> épisode</p>
+            <h3 class="log-title"><a href="/sleep-my-little-one-3.html">SLEEP, MY LITTLE ONE 3</a></h3>
+            <p class="log-excerpt">Le puits des Murmures referme la nuit. Le dernier épisode
+            de la trilogie, jouable hors ligne comme les deux précédents.</p>
           </div>
         </article>
-      </div>
+                      </div>
     </div>
   </section>
 
@@ -204,7 +191,7 @@
         <a href="/guides.html" class="link-arrow">La bibliothèque <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       </div>
       <div class="grid grid-3 reveal">
-        <a class="entry-main" href="/dans-le-viseur.html" style="text-decoration:none; display:block;">
+        <a class="entry-main" href="/assets/pdf/dans-le-viseur-guide.pdf" style="text-decoration:none; display:block;">
           <picture>
             <source srcset="/assets/img/dlv/viseur-lunette.webp" type="image/webp">
             <img src="/assets/img/dlv/viseur-lunette.jpg" width="1280" height="720" loading="lazy" decoding="async"
@@ -256,36 +243,7 @@
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div>
-          <p class="eyebrow">Carnet</p>
-          <h2 class="section-title">Notes récentes</h2>
-        </div>
-        <a href="/carnet.html" class="link-arrow">Tous les billets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-      </div>
-      <div class="log">
-        <article class="log-entry reveal">
-          <p class="log-date"><b>4 déc. 2026</b>Jeu en cours</p>
-          <div class="log-body">
-            <h3 class="log-title"><a href="/carnet/mirroryn-cellule-01.html">MIRRORYN, Cellule 01 : jouer avec son propre reflet</a></h3>
-            <p class="log-excerpt">Le grand miroir, le tir qui rebondit, le bouclier à briser :
-            pourquoi la mécanique de MIRRORYN tient, et ce qu’il reste à construire.</p>
-          </div>
-        </article>
-        <article class="log-entry reveal">
-          <p class="log-date"><b>4 déc. 2026</b>Guide</p>
-          <div class="log-body">
-            <h3 class="log-title"><a href="/carnet/dans-le-viseur-20-etapes.html">Dans le viseur : un jeu de sniper expliqué en 20 étapes</a></h3>
-            <p class="log-excerpt">Pourquoi découper le programme en vingt morceaux plutôt que
-            d’en recopier un seul, et comment la balistique entre dans le guide.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
+  
   <section class="section">
     <div class="container">
       <div class="cta-band">
@@ -322,16 +280,13 @@
           <li><a href="/jeux.html">Jeux</a></li>
           <li><a href="/guides.html">Guides</a></li>
           <li><a href="/carnet.html">Carnet</a></li>
-          <li><a href="/atelier.html">L’atelier</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+<li><a href="/contact.html">Contact</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-labelledby="footer-sorties-titre">
         <h2 id="footer-sorties-titre">Dernières sorties</h2>
         <ul>
-          <li><a href="/mirroryn.html">MIRRORYN — Cellule 01</a></li>
-          <li><a href="/dans-le-viseur.html">Dans le viseur</a></li>
-          <li><a href="/sleep-my-little-one-3.html">SLEEP, MY LITTLE ONE 3</a></li>
+<li><a href="/sleep-my-little-one-3.html">SLEEP, MY LITTLE ONE 3</a></li>
           <li><a href="/fission-arena.html">FISSION ARENA</a></li>
           <li><a href="/esquive-en-pixels.html">Esquive en Pixels</a></li>
         </ul>
@@ -341,8 +296,7 @@
         <ul>
           <li><a href="/mentions-legales.html">Mentions légales</a></li>
           <li><a href="/confidentialite.html">Confidentialité</a></li>
-          <li><a href="/atelier.html#methode">Comment ce site est fait</a></li>
-          <li><a href="https://github.com/Quanthevaris/quanthevaris.github.io" rel="noopener noreferrer">Code source du site</a></li>
+<li><a href="https://github.com/Quanthevaris/quanthevaris.github.io" rel="noopener noreferrer">Code source du site</a></li>
         </ul>
       </nav>
     </div>

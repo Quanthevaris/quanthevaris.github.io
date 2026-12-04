@@ -74,22 +74,20 @@ class SecuriteTests(unittest.TestCase):
         self.assertIn('sha256sum assets/jeux/FISSION_ARENA.py', publication)
         self.assertNotIn('git pull --rebase', publication)
 
-    def test_lecteur_pdf_autoheberge_et_sans_cadre_tiers(self):
-        """Le lecteur PDF reste servi par le site, sans iframe ni ressource externe."""
-        page = (ROOT / 'dans-le-viseur.html').read_text()
-        for ressource in ('/js/pdf.min.js', '/js/lecteur-pdf.js'):
-            self.assertIn(ressource, page)
-        self.assertNotRegex(page, r'<script[^>]+src="https?://')
-        self.assertNotIn('<iframe', page)
-        self.assertNotIn("frame-src 'self'", page)
-        lecteur = (ROOT / 'js/lecteur-pdf.js').read_text()
-        self.assertIn("workerSrc = '/js/pdf.worker.min.js'", lecteur)
-        self.assertNotRegex(lecteur, r'https?://')
+    def test_guide_pdf_servi_par_le_site_sans_tiers(self):
+        """Le PDF du guide reste servi par le site, sans iframe ni lecteur tiers."""
+        guides = (ROOT / 'guides.html').read_text()
+        self.assertIn('/assets/pdf/dans-le-viseur-guide.pdf', guides)
+        self.assertNotRegex(guides, r'<script[^>]+src="https?://')
+        self.assertNotIn('<iframe', guides)
+        # Aucune page ne charge un lecteur PDF hébergé ailleurs.
+        for page in ROOT.glob('*.html'):
+            with self.subTest(page=page.name):
+                texte = page.read_text()
+                self.assertNotRegex(texte, r'<script[^>]+src="https?://[^"]*(pdf|mozilla|cdn)')
         for fichier in ('js/pdf.min.js', 'js/pdf.worker.min.js', 'js/lecteur-pdf.js',
                         'assets/licenses/PDFJS-LICENCE.txt'):
             self.assertTrue((ROOT / fichier).is_file(), fichier)
-        # Le worker est chargé à la demande et reste sur la même origine.
-        self.assertNotIn('/js/pdf.worker.min.js', page)
 
     def test_bouton_impression_externe_et_source_canonique(self):
         for p in ('guide-assistant-ia.html', '_maintenance/guide-ia/template.html'):
