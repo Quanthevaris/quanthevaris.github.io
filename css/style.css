@@ -1068,10 +1068,21 @@ nav {
   margin-bottom: 22px;
 }
 
+/* L'attribut [hidden] est prioritaire sur tout display déclaré plus bas. */
+[hidden] { display: none !important; }
+
 /* ---------- 10. Catalogue et filtres ------------------------------------ */
 /* Liste éditoriale : index, texte, visuel. Pas de grille de cartes. */
 .catalogue {
   border-top: 1px solid var(--line);
+}
+.entry[hidden],
+.entry[hidden]:hover,
+.entry[hidden]:focus-within {
+  /* Indispensable : `display: grid` écrase l'attribut [hidden] (qui vaut
+     display: none), donc un filtre masquait le drapeau mais pas la ligne.
+     Le catalogue paraissait ne pas filtrer. */
+  display: none;
 }
 .entry {
   position: relative;
