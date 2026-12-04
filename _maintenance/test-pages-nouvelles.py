@@ -77,11 +77,19 @@ class PagesNouvellesTests(unittest.TestCase):
                 continue
             self.assertNotRegex(phrase, r'(?<!pas )(?<!pas\n)sous licence MIT')
 
-    def test_mirroryn_captures_signalees_comme_prototype(self):
+    def test_mirroryn_images_non_presentees_comme_captures(self):
+        """Les images de MIRRORYN ne sont pas des captures du jeu publié.
+
+        Elles viennent d’un prototype antérieur : la salle, la lumière et le
+        Veilleur n’ont plus rien à voir avec la version 1.0. La page doit le dire,
+        et ne doit jamais les présenter comme des captures du jeu.
+        """
         page = self.textes['mirroryn.html']
-        self.assertIn('capture du prototype', page)
         self.assertIn('À propos de ces images', page)
+        self.assertIn('ne sont pas des captures du jeu', page)
         self.assertIn('n’a pas pu être capturée', page)
+        self.assertIn('image d’illustration', page.lower())
+        self.assertNotIn('capture du prototype', page.lower())
         # Les captures utilisées existent réellement, en WebP et en JPEG.
         for nom in ('prototype-reflet', 'prototype-tir-reflete', 'prototype-vue-directe',
                     'prototype-sol-humide'):
