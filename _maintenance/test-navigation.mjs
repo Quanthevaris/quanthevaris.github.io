@@ -69,10 +69,17 @@ test('galerie : ouverture, flèches, Échap, focus rendu', () => avecPage({ view
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('shot')), true);
 }));
 
+/* Visibles au sens du rendu, pas de l'attribut : un `display` déclaré dans la
+   feuille de style écrase [hidden], et l'entrée reste à l'écran malgré le filtre.
+   C'est exactement ce qui est arrivé avec `.entry { display: grid }`. */
+const vues = (page, selecteur = '[data-entree]') => page.evaluate((sel) =>
+  [...document.querySelectorAll(sel)]
+    .filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0)
+    .map((e) => e.dataset.titre), selecteur);
+
 test('catalogue : recherche accentuée, état vide, filtres, URL partageable', () => avecPage({ viewport: { width: 1440, height: 900 } }, async (page) => {
   await page.goto(`${base}/jeux.html`, { waitUntil: 'networkidle' });
-  const visibles = () => page.evaluate(() =>
-    [...document.querySelectorAll('[data-entree]')].filter((e) => !e.hidden).map((e) => e.dataset.titre));
+  const visibles = () => vues(page);
   assert.equal((await visibles()).length, 5);
   await page.locator('[data-recherche]').fill('horreur');
   await page.waitForTimeout(120);
@@ -89,9 +96,39 @@ test('catalogue : recherche accentuée, état vide, filtres, URL partageable', (
   assert.deepEqual(await visibles(), ['MIRRORYN']);
   assert.match(await page.evaluate(() => location.search), /plateforme=linux/);
   await page.goto(`${base}/jeux.html?q=fission`, { waitUntil: 'networkidle' });
-  const depuisUrl = await page.evaluate(() =>
-    [...document.querySelectorAll('[data-entree]')].filter((e) => !e.hidden).map((e) => e.dataset.titre));
+  const depuisUrl = await vues(page);
   assert.deepEqual(depuisUrl, ['FISSION ARENA']);
+}));
+
+test('filtres de niveau des guides : le rendu suit vraiment le filtre', () => avecPage({ viewport: { width: 1440, height: 1000 } }, async (page) => {
+  await page.goto(`${base}/guides.html`, { waitUntil: 'networkidle' });
+  assert.equal((await vues(page)).length, 4, 'les quatre guides sont visibles au départ');
+
+  await page.locator('[data-filtre-type="debutant"]').click();
+  await page.waitForTimeout(150);
+  assert.deepEqual(await vues(page), ['Esquive en Pixels'], 'seul le guide débutant doit rester à l’écran');
+  assert.match(await page.evaluate(() => document.querySelector('[data-compteur]').textContent), /^1 sur 4/);
+
+  await page.locator('[data-filtre-type="intermediaire"]').click();
+  await page.waitForTimeout(150);
+  assert.equal((await vues(page)).length, 3, 'trois guides intermédiaires');
+  assert.ok(!(await vues(page)).includes('Esquive en Pixels'));
+
+  await page.locator('[data-filtre-type="tout"]').click();
+  await page.waitForTimeout(150);
+  assert.equal((await vues(page)).length, 4);
+
+  // Le niveau doit être lisible sur chaque ligne, sinon le filtre reste invérifiable.
+  const lignes = await page.evaluate(() => [...document.querySelectorAll('[data-entree]')].map((e) => ({
+    badge: e.querySelector('.tag').textContent,
+    meta: e.querySelector('.entry-meta').textContent,
+  })));
+  for (const { badge, meta } of lignes) {
+    assert.match(badge, /débutant|intermédiaire/, badge);
+    // Pas de doublon du niveau entre le badge et la mention voisine.
+    const niveaux = (meta.match(/débutant|intermédiaire/g) || []).length;
+    assert.equal(niveaux, 1, meta.trim());
+  }
 }));
 
 test('menu mobile : ouverture, page active, Échap, navigation', () => avecPage({ viewport: { width: 390, height: 844 } }, async (page) => {
