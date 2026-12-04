@@ -88,6 +88,23 @@ class PagesNouvellesTests(unittest.TestCase):
         self.assertNotIn('releases/tag/', texte, 'plus aucun renvoi vers une release')
 
     # ------------------------------------------------------- guide du viseur
+    def test_archives_mirroryn_ne_contiennent_que_le_programme(self):
+        """Les archives livrées ne comportent aucun fichier annexe (LISEZMOI, etc.).
+
+        Demande explicite : le téléchargement ne doit contenir que le jeu.
+        """
+        attendus = {
+            'MIRRORYN_Windows64.zip': {'MIRRORYN.exe'},
+            'MIRRORYN_Linux64.zip': {'MIRRORYN.x86_64'},
+        }
+        for archive, contenu in attendus.items():
+            chemin = ROOT / 'assets' / 'jeux' / archive
+            with self.subTest(archive=archive), ZipFile(chemin) as z:
+                self.assertEqual(set(z.namelist()), contenu, archive)
+                for nom in z.namelist():
+                    self.assertNotIn('LISEZMOI', nom.upper(), archive)
+                    self.assertNotIn('README', nom.upper(), archive)
+
     # ------------------------------------------------------------- catalogue
     def test_chaque_jeu_du_catalogue_a_un_telechargement_reel(self):
         """Sur la page Jeux, chaque entrée propose un fichier qui existe vraiment."""
