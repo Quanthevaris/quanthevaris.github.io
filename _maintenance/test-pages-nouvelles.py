@@ -105,6 +105,33 @@ class PagesNouvellesTests(unittest.TestCase):
                     self.assertNotIn('LISEZMOI', nom.upper(), archive)
                     self.assertNotIn('README', nom.upper(), archive)
 
+    def test_guide_viseur_livre_pdf_et_kit_complet(self):
+        """Le guide « Dans le viseur » est livré avec son PDF et son kit réel.
+
+        Le PDF promet les onze fichiers du jeu, un dossier assets/ (images,
+        sons, polices) et les tests : le ZIP publié doit tenir cette promesse.
+        """
+        guides = self.textes['guides.html']
+        self.assertIn('/assets/pdf/dans-le-viseur-guide.pdf', guides)
+        self.assertIn('/assets/code/dans-le-viseur-kit.zip', guides)
+        self.assertIn('Dans le viseur', guides)
+
+        modules = {'main.py', 'config.py', 'decor.py', 'viseur.py', 'cibles.py',
+                   'balistique.py', 'missions.py', 'partie.py', 'interface.py',
+                   'audio.py', 'sauvegarde.py'}
+        with ZipFile(ROOT / 'assets/code/dans-le-viseur-kit.zip') as z:
+            noms = {n.split('/', 1)[1] for n in z.namelist()}
+            self.assertTrue(modules <= noms, sorted(modules - noms))
+            self.assertIn('test_viseur.py', noms)
+            self.assertIn('requirements.txt', noms)
+            for attendu in ('assets/images/cible.png', 'assets/images/drone.png',
+                            'assets/sons/tir.wav', 'assets/sons/musique.wav',
+                            'assets/polices/inter-regular.ttf', 'assets/polices/inter-bold.ttf',
+                            'assets/polices/Inter-LICENSE.txt'):
+                self.assertIn(attendu, noms)
+            self.assertFalse([n for n in noms if '__pycache__' in n or n.endswith('.pyc')])
+            self.assertNotIn('sauvegarde.json', noms)
+
     # ------------------------------------------------------------- catalogue
     def test_chaque_jeu_du_catalogue_a_un_telechargement_reel(self):
         """Sur la page Jeux, chaque entrée propose un fichier qui existe vraiment."""
