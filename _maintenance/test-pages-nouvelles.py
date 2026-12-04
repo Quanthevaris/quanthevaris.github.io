@@ -110,8 +110,9 @@ class PagesNouvellesTests(unittest.TestCase):
             self.assertIn('n’ont pas encore été déposées', page)
             self.assertIn('publier-release-mirroryn.py', page)
             self.assertTrue((ROOT / '_maintenance/publier-release-mirroryn.py').is_file())
-            self.assertTrue((ROOT / 'google_drive/MIRRORYN_Windows64.zip').is_file()
-                            or (ROOT / 'MIRRORYN_Windows64.zip').is_file())
+            # Ne jamais exiger ici la présence des archives : elles vivent hors du dépôt
+            # (google_drive/ est ignoré par Git) et ne sont donc pas là en intégration
+            # continue. Le test porte sur ce que dit la page, pas sur les fichiers locaux.
 
     # ------------------------------------------------------------- Dans le viseur
     def test_guide_viseur_est_un_guide_pas_un_jeu(self):
