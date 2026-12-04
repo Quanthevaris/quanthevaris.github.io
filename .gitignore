@@ -13,3 +13,11 @@ dist/
 # Outils de génération et caches locaux
 node_modules/
 .cache/
+
+# Archives de travail (artefacts reçus, non publiés par GitHub Pages).
+# Conservées localement pour vérifier les empreintes et le contenu des archives ;
+# les versions téléchargeables sont publiées en pièces jointes de GitHub Releases.
+google_drive/
+
+# Paquets npm téléchargés pour extraire les polices auto-hébergées.
+*.tgz

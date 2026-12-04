@@ -80,3 +80,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+PDF.JS (visionneuse PDF de la page « Dans le viseur »)
+PDF.js, © 2012 Mozilla Foundation et autres contributeurs, licence Apache 2.0.
+Fichiers : js/pdf.min.js, js/pdf.worker.min.js, js/pdfjs/standard_fonts/.
+Texte de la licence : https://quanthevaris.github.io/assets/licenses/PDFJS-LICENCE.txt

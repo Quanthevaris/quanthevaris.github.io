@@ -1,16 +1,23 @@
 # quanthevaris.github.io
 
-Site statique de **Quanthevaris** : guides gratuits pour débuter en Python — jeu avec
-Pygame, assistant IA local avec Ollama et Flask — et jeux Windows à télécharger, sans publicité.
+Site statique de **Quanthevaris** : un atelier de création numérique indépendant. Des jeux
+(MIRRORYN, FISSION ARENA, la trilogie SLEEP, MY LITTLE ONE) à télécharger pour Windows ou Linux,
+des guides gratuits pour apprendre à programmer (dont « Dans le viseur », un jeu de sniper en
+20 étapes), un carnet de fabrication et une page de présentation de la démarche.
 Aucune dépendance à l'exécution du site, aucun cookie — publié via GitHub Pages.
 Une mesure d'audience agrégée GoatCounter est configurée, sans profil individuel (voir plus bas).
 
 ## Structure
 
 ```
-├── index.html                  Accueil
-├── guides.html                 Liste des guides
-├── jeux.html                   Catalogue des jeux (à enrichir lors de chaque sortie)
+├── index.html                  Accueil (composition éditoriale, MIRRORYN à la une)
+├── jeux.html                   Catalogue des jeux (recherche, filtres, URL partageable)
+├── guides.html                 Bibliothèque des guides (filtre par niveau)
+├── mirroryn.html               Page du jeu MIRRORYN — Cellule 01 (Windows et Linux, empreintes)
+├── dans-le-viseur.html         Page du guide « Dans le viseur » (80 pages, lecteur PDF intégré)
+├── carnet.html                 Carnet de création (liste des billets)
+├── carnet/                     Billets : un fichier HTML autonome par note (URL propre)
+├── atelier.html                Présentation de la démarche, de la fabrication et des limites
 ├── assistant-ia.html           Page du guide « Crée ton assistant IA personnalisé — Python et Ollama »
 ├── esquive-en-pixels.html      Page du guide « Esquive en Pixels »
 ├── fission-arena.html          Page du jeu FISSION ARENA (téléchargement, notice de santé, licence)
@@ -28,7 +35,11 @@ Une mesure d'audience agrégée GoatCounter est configurée, sans profil individ
 │                                Le périmètre est expliqué dans assets/pdf/LICENCE-MIT.txt
 ├── robots.txt · sitemap.xml    Référencement
 ├── css/style.css               Styles du site (design system complet)
-├── js/script.js                Menu mobile + année du pied de page
+├── js/script.js                Menu mobile, année du pied de page, révélation au défilement
+├── js/catalogue.js             Recherche instantanée et filtres (jeux, guides)
+├── js/galerie.js               Visionneuse d'images (flèches, Échap, focus rendu)
+├── js/lecteur-pdf.js           Lecteur PDF de « Dans le viseur »
+├── js/pdf.min.js · js/pdf.worker.min.js · js/pdfjs/   PDF.js auto-hébergé (Apache 2.0)
 ├── js/audience.js              Mesure d'audience GoatCounter minimale
 ├── assets/
 │   ├── fonts/                  Inter (WOFF2, subset latin) + licence OFL
@@ -43,6 +54,55 @@ Une mesure d'audience agrégée GoatCounter est configurée, sans profil individ
 └── .github/workflows/          Fabrication et test automatiques des .exe des jeux (GitHub Actions)
 ```
 
+## Ajouter une page au carnet
+
+1. Copier un billet existant de `carnet/` et changer son nom de fichier (sans accents ni espaces).
+2. Mettre à jour le titre, la date (`<time datetime="AAAA-MM-JJ">`), la catégorie, le chapeau et le
+   bloc JSON-LD `BlogPosting`.
+3. Ajouter l'entrée en tête de `carnet.html`, avec le titre, le résumé et le lien.
+4. Ajouter le chemin canonique dans `js/audience.js` (tableau `paths`) et dans `sitemap.xml`.
+5. Lancer `python _maintenance/securiser-pages.py`, puis les tests (voir ci-dessous).
+
+Aucun générateur de site n'est utilisé : le carnet est un ensemble de pages HTML autonomes,
+ce qui suffit pour une publication irrégulière et évite une dépendance de plus.
+
+## Publier une version de MIRRORYN
+
+Les exécutables pèsent 74 à 109 Mo : ils ne peuvent pas être commités dans ce dépôt (limite de
+100 Mo par fichier) et n'ont pas leur place dans un dépôt de pages. Ils sont publiés en pièces
+jointes d'une **version GitHub**, sous le tag `mirroryn-cellule-01`, vers laquelle pointe
+`mirroryn.html`.
+
+```
+python _maintenance/publier-release-mirroryn.py \
+    --windows MIRRORYN_Windows64.zip --linux MIRRORYN_Linux64.zip
+```
+
+Le script vérifie la taille et l'empreinte SHA-256 des deux archives avant l'envoi, puis
+affiche les fichiers publiés. Il est **reprenable** : si la version existe déjà, il compare les
+pièces jointes en ligne à celles fournies et n'envoie que les manquantes ; si tout est en ligne,
+il s'arrête sans rien modifier (une version publiée ne se modifie pas, sinon les empreintes
+affichées sur le site ne correspondraient plus).
+
+Tant que les pièces jointes ne sont pas en ligne, la page du jeu le signale explicitement et
+indique comment terminer l'envoi. Le 4 décembre 2026, la version `mirroryn-cellule-01` a été
+créée ; l'envoi des archives reste à faire depuis une machine connectée au compte (les fichiers
+sont dans `google_drive/`, ignoré par Git).
+
+## Vérifier le site avant de publier
+
+```
+python _maintenance/securiser-pages.py --check
+python _maintenance/test-site.py
+python _maintenance/test-pages-nouvelles.py
+node --test _maintenance/test-navigation.mjs   # Chromium : voir _maintenance/package.json
+```
+
+Les deux premiers contrôles vérifient les liens, les ancres, la CSP, les métadonnées, le sitemap
+et les licences ; le dernier ouvre les pages dans un navigateur réel (menu mobile, galerie,
+recherche, lecteur PDF) et vérifie l'absence d'erreur JavaScript et de débordement horizontal.
+La même suite tourne dans `.github/workflows/verifier-site.yml`.
+
 ## Licences
 
 La licence MIT du code est résumée ici et détaillée dans [`LICENSE`](LICENSE), à la racine du dépôt
@@ -55,6 +115,13 @@ La licence MIT du code est résumée ici et détaillée dans [`LICENSE`](LICENSE
   libre, redistribution ou diffusion d'une version modifiée seulement avec l'accord de l'auteur.
   Conditions complètes : [`assets/jeux/LICENCE-FISSION-ARENA.txt`](assets/jeux/LICENCE-FISSION-ARENA.txt)
   et <https://quanthevaris.github.io/fission-arena.html#licence>.
+- **Jeu MIRRORYN** (`MIRRORYN.exe`, `MIRRORYN.x86_64`, nom, scènes, sons, visuels) :
+  © 2026 Quanthevaris, tous droits réservés. Gratuit, **pas sous licence MIT**. Le moteur Godot
+  embarqué reste sous licence MIT. Conditions complètes :
+  [`assets/jeux/LICENCE-MIRRORYN.txt`](assets/jeux/LICENCE-MIRRORYN.txt).
+- **Guide « Dans le viseur : un jeu de sniper en 20 étapes »** : texte, captures et maquette
+  © 2026 Quanthevaris, tous droits réservés ; le code du jeu présenté est sous licence MIT.
+  PDF : `assets/pdf/dans-le-viseur-guide.pdf`.
 - **Jeux SLEEP, MY LITTLE ONE, SLEEP, MY LITTLE ONE 2 et SLEEP, MY LITTLE ONE 3** (`assets/jeux/SLEEP_MY_LITTLE_ONE.py`, `SLEEP_MY_LITTLE_ONE_2.py`, `SLEEP_MY_LITTLE_ONE_3.py`, `.exe`, nom, images, sons) :
   © 2026 Quanthevaris, tous droits réservés. Gratuit, **pas sous licence MIT**, mêmes conditions que
   FISSION ARENA. Conditions complètes :
