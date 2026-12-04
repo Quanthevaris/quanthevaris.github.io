@@ -1,0 +1,35 @@
+DANS LE VISEUR - kit de demarrage
+=================================
+
+Ce kit accompagne le guide « Dans le viseur : un jeu de sniper en 20 etapes ».
+
+Contenu
+-------
+  main.py          La boucle principale (etape 1 du guide)
+  config.py        Les reglages : fenetre, couleurs, physique
+  missions.py      Les donnees des cinq missions et des difficultes
+  balistique.py    La trajectoire des balles : chute et vent
+  test_viseur.py   Des tests qui tournent sans ouvrir de fenetre
+  requirements.txt La seule dependance : pygame 2.6.1
+  LICENCE-MIT.txt  La licence du code (MIT)
+
+Demarrer
+--------
+  Windows (PowerShell) :
+      py -3 -m pip install -r requirements.txt
+      py -3 -m unittest -v
+      py -3 main.py
+
+  macOS / Linux :
+      python3 -m pip install -r requirements.txt
+      python3 -m unittest -v
+      python3 main.py
+
+Les tests se terminent par OK sans ouvrir de fenetre. Le jeu, lui, ouvre
+une fenetre : ferme-la avec Echap.
+
+Licence
+-------
+Le code de ce kit est distribue sous licence MIT (voir LICENCE-MIT.txt).
+Le texte et la maquette du guide restent (c) 2026 Quanthevaris, tous droits
+reserves. Le guide complet explique les 20 etapes, les annexes et les tests.

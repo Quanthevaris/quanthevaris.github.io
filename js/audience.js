@@ -21,7 +21,14 @@
       "/sleep-my-little-one-trilogie.html",
       "/contact.html",
       "/mentions-legales.html",
-      "/confidentialite.html"
+      "/confidentialite.html",
+      "/mirroryn.html",
+      "/dans-le-viseur.html",
+      "/carnet.html",
+      "/atelier.html",
+      "/carnet/mirroryn-cellule-01.html",
+      "/carnet/dans-le-viseur-20-etapes.html",
+      "/carnet/publier-un-executable.html"
     ]
   };
 

@@ -199,7 +199,7 @@ test('les pages du site chargent le module une seule fois, hors guide imprimable
     assert.match(html, /<script src="\/js\/script\.js"><\/script>/, page);
     assert.doesNotMatch(html, /data-goatcounter=|gc\.zgo\.at/, page);
     assert.doesNotMatch(html, /Site sans cookie ni traceur/, page);
-    assert.match(html, /Mesure d’audience expliquée/, page);
+    assert.match(html, /Mesure d’audience (agrégée )?expliquée/, page);
   }
 });
 

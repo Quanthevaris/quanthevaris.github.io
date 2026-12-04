@@ -1,32 +1,33 @@
 /* Quanthevaris — interactions du site
-   - menu mobile (ouverture, fermeture au clic, à Échap, au clic extérieur,
-     au redimensionnement)
-   - année dynamique dans le pied de page
-   Aucune dépendance, aucun cookie. La mesure d'audience est isolée dans audience.js. */
+   --------------------------------------------------------------------------
+   - menu mobile (ouverture, Échap, clic extérieur, redimensionnement)
+   - année du pied de page et heure de dernière construction
+   - révélation discrète des blocs au défilement (désactivable, sans JS : rien)
+   Aucune dépendance, aucun cookie. La mesure d'audience est isolée dans
+   audience.js ; le catalogue, la visionneuse et le lecteur PDF ont leurs
+   propres fichiers, chargés uniquement par les pages qui en ont besoin.
+   -------------------------------------------------------------------------- */
 (function () {
   'use strict';
 
-  function init() {
-    /* ---------- Menu mobile ---------- */
+  function reduireMouvement() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* ---------- Menu mobile ---------- */
+  function menu() {
     var burger = document.querySelector('.burger');
     var navLinks = document.querySelector('.nav-links');
+    if (!burger || !navLinks) { return; }
     var mqMobile = window.matchMedia('(max-width: 720px)');
 
-    function estOuvert() {
-      return navLinks.classList.contains('open');
-    }
-
-    function liensDuMenu() {
-      return Array.prototype.slice.call(navLinks.querySelectorAll('a'));
-    }
+    function estOuvert() { return navLinks.classList.contains('open'); }
 
     function ouvrir() {
       navLinks.classList.add('open');
       burger.setAttribute('aria-expanded', 'true');
       burger.setAttribute('aria-label', 'Fermer le menu');
-      if (mqMobile.matches) {
-        document.body.classList.add('nav-open');
-      }
+      if (mqMobile.matches) { document.body.classList.add('nav-open'); }
     }
 
     function fermer(rendreLeFocus) {
@@ -35,64 +36,73 @@
       burger.setAttribute('aria-expanded', 'false');
       burger.setAttribute('aria-label', 'Ouvrir le menu');
       document.body.classList.remove('nav-open');
-      if (rendreLeFocus) {
-        burger.focus();
-      }
+      if (rendreLeFocus) { burger.focus(); }
     }
 
-    if (burger && navLinks) {
-      /* L'identifiant référencé par aria-controls doit exister.
-         On l'ajoute ici si l'auteur du HTML a oublié id="nav-principal". */
-      if (burger.getAttribute('aria-controls') && !navLinks.id) {
-        navLinks.id = burger.getAttribute('aria-controls');
-      }
+    if (burger.getAttribute('aria-controls') && !navLinks.id) {
+      navLinks.id = burger.getAttribute('aria-controls');
+    }
 
-      burger.addEventListener('click', function () {
-        if (estOuvert()) {
-          fermer(false);
-        } else {
-          ouvrir();
-        }
+    burger.addEventListener('click', function () {
+      if (estOuvert()) { fermer(false); } else { ouvrir(); }
+    });
+
+    navLinks.addEventListener('click', function (event) {
+      if (event.target.closest('a')) { fermer(false); }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && estOuvert()) { fermer(true); }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!estOuvert()) { return; }
+      if (navLinks.contains(event.target) || burger.contains(event.target)) { return; }
+      fermer(false);
+    });
+
+    if (typeof mqMobile.addEventListener === 'function') {
+      mqMobile.addEventListener('change', function (event) {
+        if (!event.matches) { fermer(false); }
       });
+    }
+  }
 
-      /* 1. Fermer au clic sur un lien du menu */
-      navLinks.addEventListener('click', function (event) {
-        if (event.target.closest('a')) {
-          fermer(false);
-        }
-      });
-
-      /* 2. Fermer avec la touche Échap, et rendre le focus au bouton */
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && estOuvert()) {
-          fermer(true);
-        }
-      });
-
-      /* 3. Fermer au clic en dehors du menu et du bouton */
-      document.addEventListener('click', function (event) {
-        if (!estOuvert()) { return; }
-        if (navLinks.contains(event.target) || burger.contains(event.target)) { return; }
-        fermer(false);
-      });
-
-      /* 4. Fermer si la fenêtre repasse en affichage bureau (menu horizontal) */
-      if (typeof mqMobile.addEventListener === 'function') {
-        mqMobile.addEventListener('change', function (event) {
-          if (!event.matches) { fermer(false); }
-        });
-      } else if (typeof mqMobile.addListener === 'function') {
-        mqMobile.addListener(function (event) {
-          if (!event.matches) { fermer(false); }
+  /* ---------- Pied de page ---------- */
+  function piedDePage() {
+    var annee = document.getElementById('year');
+    if (annee) { annee.textContent = new Date().getFullYear(); }
+    var build = document.querySelector('[data-build-date]');
+    if (build) {
+      var date = new Date(build.getAttribute('data-build-date'));
+      if (!isNaN(date.getTime())) {
+        build.textContent = 'Édition du ' + date.toLocaleDateString('fr-FR', {
+          day: '2-digit', month: 'long', year: 'numeric'
         });
       }
     }
+  }
 
-    /* ---------- Année du pied de page ---------- */
-    var yearSpan = document.getElementById('year');
-    if (yearSpan) {
-      yearSpan.textContent = new Date().getFullYear();
-    }
+  /* ---------- Révélation au défilement ---------- */
+  function revelation() {
+    var blocs = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!blocs.length) { return; }
+    if (reduireMouvement() || !('IntersectionObserver' in window)) { return; }
+    blocs.forEach(function (bloc) { bloc.classList.add('will-reveal'); });
+    var observateur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (!entree.isIntersecting) { return; }
+        entree.target.classList.add('is-in');
+        observateur.unobserve(entree.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    blocs.forEach(function (bloc) { observateur.observe(bloc); });
+  }
+
+  function init() {
+    menu();
+    piedDePage();
+    revelation();
   }
 
   if (document.readyState === 'loading') {

@@ -1,0 +1,49 @@
+MIRRORYN — Cellule 01 · version 1.0 — fichiers publiés le 4 décembre 2026
+
+VERSION WINDOWS 64 BITS
+-----------------------
+  Archive : MIRRORYN_Windows64.zip — 38 105 379 octets (38,1 Mo)
+  Contenu : MIRRORYN.exe (109 426 960 octets) et LISEZMOI.txt
+  SHA-256 de l'archive : fe13424cc90307f4266492627567453bb434aa40ca6ce8644bba166436a4d3c6
+  SHA-256 du programme : aa82a400ad3dc45db331450d45659dd20fcd937965fcad2cf2cf51215f6e8943
+  Systèmes : Windows 10 et Windows 11, 64 bits (x86-64)
+
+VERSION LINUX 64 BITS
+---------------------
+  Archive : MIRRORYN_Linux64.zip — 28 529 746 octets (28,5 Mo)
+  Contenu : MIRRORYN.x86_64 (73 772 608 octets) et LISEZMOI.txt
+  SHA-256 de l'archive : e6f8cfcd98666c908e08070cbec61fc922619700845e3a69f0c1b2445f335600
+  SHA-256 du programme : 8bfc1847269c020b1bb2db1f7e848392cc0a73cbe8e77062c3c93e8bbc4e1f2e
+  Format : exécutable ELF 64 bits (x86-64)
+
+MOTEUR
+------
+Godot Engine 4.7.2 stable, renderer Compatibility (OpenGL).
+Le moteur est intégré au programme : aucun projet Godot n'est nécessaire pour jouer.
+
+DISTRIBUTION
+------------
+Les deux archives sont publiées en pièce jointe de la version GitHub
+« mirroryn-cellule-01 » (dépôt Quanthevaris/quanthevaris.github.io) et non dans
+le dépôt du site : un exécutable de plus de 100 Mo ne doit pas y être stocké.
+Le lien de téléchargement de la page du jeu pointe vers ces fichiers.
+
+VÉRIFICATIONS EFFECTUÉES
+------------------------
+  - les deux archives ont été décompressées et leur contenu relevé ;
+  - le programme Linux a été exécuté : Godot 4.7.2 répond et démarre ;
+  - les empreintes ci-dessus ont été calculées sur les fichiers publiés ;
+  - le rendu du jeu n'a pas pu être capturé dans l'environnement de
+    publication (pas de pilote graphique) : les captures d'écran présentées
+    sur le site proviennent des artefacts du prototype et sont signalées
+    comme telles.
+
+Vérifier un fichier téléchargé (Windows, PowerShell) :
+    Get-FileHash .\MIRRORYN_Windows64.zip -Algorithm SHA256
+(ou, dans l'archive, Get-FileHash .\MIRRORYN.exe -Algorithm SHA256)
+
+Vérifier un fichier téléchargé (macOS, Linux) :
+    shasum -a 256 MIRRORYN_Linux64.zip
+
+Conditions d'utilisation : LICENCE-MIRRORYN.txt (dépôt du site, dossier
+assets/jeux/). Le jeu est gratuit mais n'est pas sous licence MIT.
