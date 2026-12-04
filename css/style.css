@@ -3410,3 +3410,413 @@ tbody tr:last-child td {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Retour à l'apparence d'avant (2d10ad4)
+
+   Le site d'origine tenait sur une seule police, des cartes arrondies et un
+   héros à deux colonnes avec une illustration. Cette section rétablit ces
+   formes sur les gabarits actuels, sans toucher au contenu ni aux scripts.
+   Elle est volontairement placée en fin de feuille : elle surcharge, elle ne
+   remplace pas.
+   ========================================================================== */
+
+:root {
+  /* Rayons et densité de l'ancienne feuille. */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --bg: #070d19;
+  --bg-soft: #0a1220;
+  --bg-deep: #050a12;
+  --card-bg: #0f172a;
+  --card-bg-hover: #121d33;
+  --card-border: #1e293b;
+  --card-border-strong: #2b3d57;
+  --cyan-tint: rgba(0, 210, 255, 0.10);
+  --shadow-avant: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 0 1px rgba(0, 210, 255, 0.35), 0 18px 40px -20px rgba(0, 210, 255, 0.45);
+  --font-toned: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, system-ui, sans-serif;
+  /* Titres en serif, texte en Inter : le choix retenu. */
+  --font-titres: var(--serif);
+}
+
+/* L'ancien site n'avait ni quadrillage de fond ni filets verticaux. */
+body::before {
+  content: none;
+}
+
+/* ---------- Typographie : Inter partout, titres resserrés ---------- */
+body {
+  font-family: var(--font-toned);
+  font-size: 16.5px;
+  line-height: 1.68;
+}
+
+h1,
+h2,
+h3,
+h4,
+.section-title,
+.entry-title,
+.log-title,
+.card-title,
+.hero-title,
+.hero h1,
+.lead-title,
+.article-title {
+  font-family: var(--font-titres);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+/* Le mono disparaît des étiquettes : l'ancien site n'en avait pas. */
+.eyebrow,
+.hero-meta,
+.entry-kicker,
+.log-meta,
+.kicker,
+.mono,
+.filters-label,
+.card-label,
+.footer-col h2,
+.footer-build {
+  font-family: var(--font-toned);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.eyebrow::before {
+  display: none;
+}
+
+.hero-meta,
+.entry-kicker,
+.log-meta,
+.kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Le titre du héros retrouve la taille et la graisse de l'ancien. */
+.hero-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 120;
+  margin-bottom: 22px;
+  max-width: 22ch;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+.hero-title .line {
+  display: inline;
+}
+
+/* ---------- Boutons : 10px de rayon, bordure franche, 48px de haut ---------- */
+.btn {
+  min-height: 48px;
+  padding: 13px 26px;
+  border-radius: 10px;
+  border-width: 2px;
+  font-family: var(--font-toned);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #04121c;
+  border-color: var(--accent);
+}
+.btn-primary:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: #04121c;
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--card-border-strong);
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--cyan-tint);
+  transform: translateY(-1px);
+}
+
+/* ---------- Héros : deux colonnes, texte à gauche, illustration à droite ---------- */
+.hero-editorial {
+  padding: 96px 0 88px;
+  background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(0, 210, 255, 0.10), transparent 70%);
+}
+.hero-editorial::before {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 0%, #000 20%, transparent 75%);
+  background-position: 0 0;
+}
+.hero-editorial .hero-inner {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: 48px;
+}
+.hero-intro {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 26px;
+}
+
+/* L'ancien badge n'existe plus dans la feuille : il faut le redéfinir. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 210, 255, 0.32);
+  background: var(--cyan-tint);
+  color: var(--accent);
+  font-family: var(--font-toned);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  margin-bottom: 22px;
+}
+.badge svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* Étiquette ronde au-dessus du titre, comme l'ancien badge. */
+.hero-kicker,
+.game-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 210, 255, 0.32);
+  background: var(--cyan-tint);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 22px;
+}
+.hero-kicker > span + span,
+.game-kicker > span + span {
+  display: none;
+}
+
+.hero-note,
+.hero-meta {
+  margin-top: 22px;
+  font-size: 0.88rem;
+  color: var(--dim);
+  gap: 8px 18px;
+}
+.hero-meta span + span::before {
+  display: none;
+}
+
+/* L'illustration remplace le schéma. */
+.hero-artwork {
+  margin: 0;
+  position: relative;
+}
+.hero-artwork img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  display: block;
+}
+
+/* ---------- Cartes : fond plein, 14px de rayon, survol qui se soulève ---------- */
+.card,
+.feature-card,
+.entry-card,
+.guide-card,
+.post-card,
+.carnet-card,
+.entry {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease),
+    background-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.card:hover,
+.entry-card:hover,
+.guide-card:hover,
+.post-card:hover,
+.carnet-card:hover {
+  border-color: var(--card-border-strong);
+  background: var(--card-bg-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-avant);
+}
+
+.card {
+  padding: 28px;
+}
+.card-title,
+.entry-title {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.card p,
+.entry-desc {
+  font-size: 0.96rem;
+}
+
+/* Pastilles d'information arrondies. */
+.chip,
+.plat,
+.tag,
+.pill {
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+/* Les images de cartes gardent leurs angles arrondis. */
+.entry-media img,
+.card img,
+.guide-card img,
+.thumb img {
+  border-radius: var(--radius);
+}
+
+/* Filets de séparation des listes. */
+.entry,
+.log-entry,
+.carnet-entry {
+  border-color: var(--card-border);
+}
+.log-entry {
+  border-radius: var(--radius);
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.log-entry:hover {
+  background: var(--card-bg);
+}
+
+/* ---------- En-tête et pied de page ---------- */
+.site-header {
+  background: rgba(7, 13, 25, 0.86);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+}
+/* Le logo reprend exactement la typographie de l'ancien site : Inter, 700.
+   Seul le texte change de police ; le SVG et les favicons ne sont pas touchés. */
+.logo {
+  font-family: var(--font-toned);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variation-settings: normal;
+  letter-spacing: -0.02em;
+}
+.logo .logo-text {
+  font-family: var(--font-toned);
+}
+.nav-links a {
+  border-radius: 8px;
+}
+.nav-links a[aria-current='page'] {
+  background: var(--cyan-tint);
+  color: var(--accent);
+}
+
+/* ---------- Filtres des guides ---------- */
+.filter-btn {
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  font-weight: 600;
+}
+.filter-btn[aria-pressed='true'],
+.filter-btn.is-active {
+  background: var(--cyan-tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .hero-editorial {
+    padding: 64px 0 56px;
+  }
+  .hero-editorial .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .hero-artwork {
+    order: -1;
+    max-width: 520px;
+  }
+}
+
+/* ---------- La colonne de droite du catalogue porte le téléchargement ---------- */
+.entry {
+  grid-template-columns: 46px minmax(0, 1fr) minmax(0, 250px) 190px;
+  gap: 24px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  border-bottom: 0;
+}
+.entry-dl .btn {
+  border: 1px solid var(--accent);
+}
+.entry-dl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.entry-dl .btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  border-radius: 10px;
+  text-align: center;
+  justify-content: center;
+}
+.entry-dl-note {
+  font-size: 0.76rem;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+}
+@media (max-width: 860px) {
+  .entry {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .entry-media,
+  .entry-dl {
+    grid-column: 2;
+  }
+}
