@@ -58,7 +58,7 @@ test('galerie : ouverture, flèches, Échap, focus rendu', () => avecPage({ view
   await page.goto(`${base}/mirroryn.html`, { waitUntil: 'networkidle' });
   await page.locator('.gallery .shot').first().click();
   const premiere = await page.evaluate(() => document.querySelector('.lightbox img').getAttribute('src'));
-  assert.match(premiere, /prototype-reflet\.jpg$/);
+  assert.match(premiere, /mirroryn-cellule\.jpg$/);
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(150);
   const deuxieme = await page.evaluate(() => document.querySelector('.lightbox img').getAttribute('src'));
