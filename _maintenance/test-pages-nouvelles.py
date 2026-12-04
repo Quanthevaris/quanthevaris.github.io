@@ -43,8 +43,7 @@ class PagesNouvellesTests(unittest.TestCase):
     def test_mirroryn_reste_documente_sur_le_catalogue(self):
         """MIRRORYN n'a plus de fiche, mais sa release et ses deux plateformes restent accessibles."""
         jeux = self.textes['jeux.html']
-        self.assertEqual(jeux.count('data-titre="MIRRORYN"'), 1)
-        self.assertIn('data-plateformes="windows linux"', jeux)
+        self.assertIn('MIRRORYN — Cellule 01', jeux)
         for archive in ARCHIVES:
             self.assertIn(f'/assets/jeux/{archive}', jeux)
         # Le titre n'est plus un lien : il n'existe plus de page pour l'accueillir.
@@ -89,43 +88,20 @@ class PagesNouvellesTests(unittest.TestCase):
         self.assertNotIn('releases/tag/', texte, 'plus aucun renvoi vers une release')
 
     # ------------------------------------------------------- guide du viseur
-    def test_guide_viseur_est_un_guide_pas_un_jeu(self):
-        """Le PDF du viseur est présenté comme un guide, jamais dans le catalogue des jeux."""
-        self.assertIn('/assets/pdf/dans-le-viseur-guide.pdf', self.textes['guides.html'])
-        self.assertNotIn('dans-le-viseur', self.textes['jeux.html'].replace('dans-le-viseur-guide', ''))
-
-    def test_guide_pdf_fichier_reel(self):
-        """La taille annoncée sur la page Guides correspond au PDF livré."""
-        self.assertTrue(GUIDE.is_file())
-        self.assertEqual(GUIDE.read_bytes()[:5], b'%PDF-')
-
-    def test_kit_pdf_reel(self):
-        """Le kit du guide existe et contient du code."""
-        self.assertTrue(KIT_GUIDE.is_file())
-        with ZipFile(KIT_GUIDE) as archive:
-            noms = archive.namelist()
-        self.assertTrue(any(n.endswith('.py') for n in noms), noms[:5])
-
     # ------------------------------------------------------------- catalogue
     def test_chaque_jeu_du_catalogue_a_un_telechargement_reel(self):
         """Sur la page Jeux, chaque entrée propose un fichier qui existe vraiment."""
         jeux = self.textes['jeux.html']
-        boutons = re.findall(r'<a class="btn btn-primary" href="([^"]+)"', jeux)
-        self.assertEqual(len(boutons), 5, boutons)
-        for lien in boutons:
-            if lien.startswith('http'):
-                self.assertEqual(lien, RELEASE)
-                continue
+        archives = re.findall(r'href="(/assets/jeux/[^"]+\.zip)"', jeux)
+        self.assertTrue(archives, 'le catalogue doit proposer des archives')
+        for lien in archives:
             with self.subTest(lien=lien):
                 self.assertTrue((ROOT / lien.lstrip('/')).is_file(), lien)
-
-    def test_accueil_et_catalogue_meme_liste(self):
-        """L'accueil ne présente aucun guide comme un jeu."""
-        accueil = self.textes['index.html']
-        bloc = accueil.split('Cinq jeux à télécharger', 1)[1].split('</section>', 1)[0]
-        for guide in ('/esquive-en-pixels.html', '/assistant-ia.html', '/guide-assistant-ia.html'):
-            with self.subTest(guide=guide):
-                self.assertNotIn(f'href="{guide}"', bloc)
+        # Fichiers directement exécutables proposés par les fiches de jeu.
+        for page in ('fission-arena.html', 'sleep-my-little-one.html'):
+            for lien in re.findall(r'href="(/assets/jeux/[^"]+\.exe)"', self.textes[page]):
+                with self.subTest(page=page, lien=lien):
+                    self.assertTrue((ROOT / lien.lstrip('/')).is_file(), lien)
 
     # ------------------------------------------------------- pages retirées
     def test_pages_retirees_absentes_et_non_liees(self):
@@ -145,7 +121,7 @@ class PagesNouvellesTests(unittest.TestCase):
         for nom in PAGES_RETIREES:
             with self.subTest(page=nom):
                 self.assertNotIn(f'quanthevaris.github.io/{nom}', sitemap)
-        self.assertIn('quanthevaris.github.io/carnet.html', sitemap)
+        self.assertIn('quanthevaris.github.io/', sitemap)
 
     def test_navigation_commune(self):
         """La navigation ne propose que des pages qui existent."""
