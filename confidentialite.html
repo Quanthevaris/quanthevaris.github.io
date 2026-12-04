@@ -51,10 +51,11 @@
     <nav aria-label="Navigation principale">
       <ul class="nav-links" id="nav-principal">
         <li><a href="/index.html">Accueil</a></li>
-        <li><a href="/jeux.html">Jeux</a></li>
         <li><a href="/guides.html">Guides</a></li>
-        <li><a href="/carnet.html">Carnet</a></li>
-<li><a href="/contact.html" class="active" aria-current="page">Contact</a></li>
+        <li><a href="/jeux.html">Jeux</a></li>
+        <li><a href="/mentions-legales.html">Mentions légales</a></li>
+        <li><a href="/confidentialite.html" class="active" aria-current="page">Confidentialité</a></li>
+        <li><a href="/contact.html">Contact</a></li>
       </ul>
     </nav>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principal">
@@ -144,10 +145,14 @@
       <h3>Les programmes du guide Assistant IA</h3>
       <p>Le kit de l’édition locale 2.0 ne contacte aucun service de conversation Quanthevaris : le navigateur parle au serveur Flask, qui contacte Ollama sur la boucle locale de l’ordinateur du lecteur. Le code ne conserve pas les discussions dans un fichier ou un stockage navigateur ; l’historique récent reste dans l’onglet. Les logiciels, modèles, installations, mises à jour, journaux système et toute modification du kit ont leurs propres conditions. Le lecteur doit suivre le mode local décrit dans le guide et ne pas exposer ce serveur sur Internet. Le téléchargement du kit et du PDF reste une requête vers GitHub Pages.</p>
 
-      <h2 id="jeu">9. Les jeux FISSION ARENA et de la série SLEEP, MY LITTLE ONE</h2>
-      <p>Les quatre jeux téléchargeables sur ce site fonctionnent entièrement sur ton ordinateur. Ils ne se connectent jamais à Internet : ils n'envoient aucune donnée, ne créent aucun compte, n'affichent aucune publicité et ne contiennent aucun outil de statistique. L'éditeur ne reçoit donc aucune information sur toi ni sur ta façon de jouer.</p>
-      <p>Télécharger le fichier d'un jeu est une requête comme une autre vers l'hébergeur : elle figure dans les journaux techniques décrits au point 3, et nulle part ailleurs.</p>
+      <h2 id="jeu">9. Les jeux MIRRORYN, FISSION ARENA et de la série SLEEP, MY LITTLE ONE</h2>
+      <p>Les cinq jeux téléchargeables sur ce site fonctionnent entièrement sur ton ordinateur. Ils ne se connectent jamais à Internet : ils n'envoient aucune donnée, ne créent aucun compte, n'affichent aucune publicité et ne contiennent aucun outil de statistique. L'éditeur ne reçoit donc aucune information sur toi ni sur ta façon de jouer.</p>
+      <p>Télécharger le fichier d'un jeu est une requête comme une autre vers l'hébergeur : elle figure dans les journaux techniques décrits au point 3, et nulle part ailleurs. Les archives de MIRRORYN sont volumineuses (38,1 Mo pour Windows, 28,5 Mo pour Linux) : comme n'importe quel fichier, leur téléchargement passe par l'hébergeur et figure donc dans ces mêmes journaux, jamais chez l'éditeur.</p>
 
+      <h3>MIRRORYN — Cellule 01</h3>
+      <p>Le jeu fonctionne entièrement sur ton ordinateur, sans jamais se connecter à Internet : aucune donnée n'est envoyée, aucun compte, aucune publicité, aucun outil de statistique. Il est fourni dans deux archives — <code>MIRRORYN_Windows64.zip</code> et <code>MIRRORYN_Linux64.zip</code> — que tu extrais dans un dossier de ton choix ; la désinstallation consiste à supprimer ce dossier.</p>
+      <p>MIRRORYN conserve ton <strong>meilleur temps</strong> sur le disque et le réaffiche sur l'écran titre, comme l'annonce le fichier <code>LISEZMOI.txt</code> joint à l'archive. Il ne crée ni compte, ni profil, ni identifiant. Ce fichier de sauvegarde est écrit par le moteur du jeu (Godot&nbsp;4.7.2) dans son dossier de données propres à l'application : sous Windows, <code>%APPDATA%\Godot\app_userdata\MIRRORYN</code> ; sous Linux, <code>~/.local/share/godot/app_userdata/MIRRORYN</code> (ou <code>$XDG_DATA_HOME/godot/app_userdata/MIRRORYN</code> si tu as défini cette variable). Supprimer l'exécutable ne supprime pas ce dossier : efface-le pour repartir de zéro.</p>
+      <p>Comme tout programme, le jeu en écrit un journal d'exécution dans le même dossier, sous <code>logs/</code> : il ne contient que des messages techniques du moteur. Il ne quitte jamais ton ordinateur. Rien n'est transmis à l'éditeur, qui ne reçoit donc aucune information sur toi ni sur ta façon de jouer.</p>
       <h3>FISSION ARENA</h3>
       <p>Le jeu écrit uniquement les fichiers suivants, dans un dossier de ton ordinateur :</p>
       <ul>
@@ -198,7 +203,6 @@
       <h2 id="modifications">12. Modifications et évolutions futures</h2>
       <p id="evolutions">Cette politique reflète les traitements existants à sa date de mise à jour. Si le site évolue ultérieurement — par exemple en cas d'ajout d'un dispositif de soutien volontaire, d'une offre payante, d'un prestataire de paiement ou d'un service externe supplémentaire (voir les <a href="/mentions-legales.html#modele-economique">mentions légales, point 7</a>) —, la présente politique sera mise à jour <strong>avant</strong> l'activation de ces nouveaux traitements afin d'en préciser les finalités, les bases légales (exécution d'un contrat, obligation légale comptable et fiscale, ou consentement préalable lorsqu'il est requis), les destinataires et les durées de conservation. Aucune donnée collectée antérieurement par email de contact ne sera réutilisée à des fins de prospection commerciale.</p>
       <p>La date de dernière mise à jour figure en haut de page.</p>
-      <p><strong>4 décembre 2026 :</strong> publication de MIRRORYN — Cellule 01 (version 1.0, prototype), jeu d’infiltration en miroir pour Windows 10/11 et Linux en 64 bits. Il fonctionne hors ligne, sans compte ni connexion, et n’enregistre qu’une chose sur l’ordinateur du joueur : le meilleur temps de la cellule (fichier de sauvegarde local de Godot). Aucune donnée n’est transmise. Les deux archives sont publiées en pièces jointes d’une version GitHub ; l’empreinte SHA-256 de chacune est affichée sur la page du jeu. Refonte du site le même jour : nouvelle navigation, nouvelles pages d’accueil, de jeux, de guides, de carnet et d’atelier, lecteur PDF servi par le site lui-même (PDF.js, aucune ressource tierce).</p>
       <p><strong>3 décembre 2026 :</strong> publication du quatrième jeu du site, SLEEP, MY LITTLE ONE 3 (« Le Puits des Murmures »), troisième épisode de la série, en français. Même principe hors ligne : serveur local sur le port 8767, jeu extrait dans un dossier de l'ordinateur. Contrairement aux deux épisodes précédents, il enregistre une progression et des éléments débloqués dans le <code>localStorage</code> du navigateur (<code>sml3_settings</code>, <code>sml3_persist</code>, <code>sml3_save</code>, <code>sml3_notice_v1</code>), uniquement sur l'ordinateur du joueur (point 9). Avertissement de contenu et notice de santé au premier lancement. Aucun nouveau traitement de données activé côté site à cette date.</p>
       <p><strong>29 novembre 2026 :</strong> publication du troisième jeu, SLEEP, MY LITTLE ONE 2 (« La ferme ne dort jamais », en français et en anglais), sur le même principe hors ligne : serveur local sur le port 8766, options et avertissement lu conservés dans le <code>localStorage</code> du navigateur (<code>sleep2_options</code>, <code>sleep2_notice_v1</code>), uniquement sur l'ordinateur du joueur (point 9). Avertissement de contenu et notice de santé bilingues au premier lancement. Aucun nouveau traitement de données activé côté site à cette date.</p>
       <p><strong>29 novembre 2026 :</strong> publication du deuxième jeu, SLEEP, MY LITTLE ONE (jeu d'horreur psychologique), qui fonctionne hors ligne comme FISSION ARENA : le lanceur ouvre le jeu dans le navigateur via un serveur local, et les options (difficulté, volume, « réduire les mouvements », avertissement lu) sont conservées dans le <code>localStorage</code> du navigateur, uniquement sur l'ordinateur du joueur (point 9). Avertissement de contenu et notice de santé au premier lancement, à l'attention des parents. Aucun nouveau traitement de données activé côté site à cette date.</p>
@@ -225,24 +229,15 @@
       </svg>
           Quanthevaris
         </a>
-        <p>Atelier de création numérique : jeux, guides et notes de fabrication.
-        Gratuit, sans publicité, sans compte.</p>
+        <p>Des guides pour apprendre à coder et des jeux pour le plaisir de jouer. Gratuits, sans publicité ni compte.</p>
       </div>
       <nav class="footer-col" aria-labelledby="footer-nav-titre">
         <h2 id="footer-nav-titre">Navigation</h2>
         <ul>
-          <li><a href="/jeux.html">Jeux</a></li>
+          <li><a href="/index.html">Accueil</a></li>
           <li><a href="/guides.html">Guides</a></li>
-          <li><a href="/carnet.html">Carnet</a></li>
-<li><a href="/contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-labelledby="footer-sorties-titre">
-        <h2 id="footer-sorties-titre">Dernières sorties</h2>
-        <ul>
-<li><a href="/sleep-my-little-one-3.html">SLEEP, MY LITTLE ONE 3</a></li>
-          <li><a href="/fission-arena.html">FISSION ARENA</a></li>
-          <li><a href="/esquive-en-pixels.html">Esquive en Pixels</a></li>
+          <li><a href="/jeux.html">Jeux à télécharger</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-labelledby="footer-info-titre">
@@ -250,18 +245,14 @@
         <ul>
           <li><a href="/mentions-legales.html">Mentions légales</a></li>
           <li><a href="/confidentialite.html">Confidentialité</a></li>
-<li><a href="https://github.com/Quanthevaris/quanthevaris.github.io" rel="noopener noreferrer">Code source du site</a></li>
+          <li><a href="/assistant-ia.html#actualisation">Guide Assistant IA — édition locale</a></li>
+          <li><a href="/assets/pdf/esquive-en-pixels-guide.pdf?v=99512036d045" download>Télécharger le guide Esquive en Pixels (PDF)</a></li>
         </ul>
       </nav>
     </div>
-    <p class="footer-mark" aria-hidden="true">quanthevaris</p>
     <div class="footer-bottom">
-      <p>Publié par GitHub Pages. &copy; <span id="year">2026</span> Quanthevaris — publication non professionnelle et gratuite.
-      Site sans cookie · <a href="/confidentialite.html#audience">Mesure d’audience agrégée expliquée</a> ·
-      <a href="https://github.com/Quanthevaris/quanthevaris.github.io">Code source du site sur GitHub</a> sous
-      <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a> ·
-      <a href="/LICENCES-TIERS.txt" download>licences des composants</a>.</p>
-      <p class="footer-build" data-build-date="2026-12-04">Édition du 4 décembre 2026</p>
+      <p>&copy; <span id="year">2026</span> Quanthevaris — Publication actuellement non professionnelle et gratuite.</p>
+      <p>Site sans cookie · <a href="/confidentialite.html#audience">Mesure d’audience expliquée</a> · <a href="https://github.com/Quanthevaris/quanthevaris.github.io">Code source du site sur GitHub</a> sous <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a> · <a href="/LICENCES-TIERS.txt" download>Licences des composants</a></p>
     </div>
   </div>
 </footer>

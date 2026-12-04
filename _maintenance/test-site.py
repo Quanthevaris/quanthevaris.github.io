@@ -57,37 +57,29 @@ class SiteTests(unittest.TestCase):
                         self.assertIn(unquote(url.fragment), self.pages[target_name].ids)
 
     def test_accueil_editorial_et_art_direction(self):
-        """L'accueil reprend l'habillage d'avant sur le contenu d'aujourd'hui."""
+        """L'accueil est celui du site d'avant : héros en deux colonnes, illustration d'ambiance."""
         text = self.texts['index.html']
-        hero = text.split('<section class="hero hero-editorial">', 1)[1].split('</section>', 1)[0]
-        self.assertIn('class="hero-title"', hero)
-        # L'illustration d'ambiance d'origine est de retour.
+        hero = text.split('<section class="hero">', 1)[1].split('</section>', 1)[0]
+        self.assertIn('class="badge"', hero)
+        self.assertIn('class="hero-grid"', hero)
         self.assertIn('/assets/img/code-to-play-hero', hero)
-        self.assertIn('class="hero-artwork"', hero)
-        # Aucun jeu ni guide n'est mis en avant sur l'accueil : le héros mène aux
-        # deux catalogues, pas à un titre précis, et aucune section « à la une »
-        # ne hisse une entrée au-dessus des autres.
-        self.assertNotRegex(hero, r'href="/(mirroryn|fission-arena|sleep-my-little-one|esquive-en-pixels|dans-le-viseur|assistant-ia|guide-assistant-ia)\.html')
-        self.assertNotIn('À la une', text)
-        self.assertNotIn('log-link', text)
-        self.assertIn('/assets/img/esquive-preview.png', text)
-        # Le héros annonce les vrais chiffres et les deux familles de contenus.
-        self.assertIn('<span>5 jeux à télécharger</span>', hero)
-        self.assertIn('<span>4 guides</span>', hero)
-        for cible in ('/jeux.html', '/guides.html', '/carnet.html', '/contact.html'):
-            self.assertIn(cible, text)
+        self.assertIn('Apprends à coder', text)
+        # Aucune trace de la direction artistique abandonnée.
+        for reste in ('hero-editorial', 'hero-title', 'class="diagram"', 'Fraunces', 'JetBrains'):
+            with self.subTest(reste=reste):
+                self.assertNotIn(reste, text)
 
     def test_accueil_distingue_les_deux_pdf(self):
         version = json.loads((ROOT / 'assets/pdf/assistant-ia-version.json').read_text())
         text = self.texts['index.html']
-        hero = text.split('<section class="hero hero-editorial">', 1)[1].split('</section>', 1)[0]
+        hero = text.split('<section class="hero">', 1)[1].split('</section>', 1)[0]
         self.assertNotIn('PDF de 25 pages', hero)
         self.assertIn(f'PDF IA : <span data-ia-pages>{version["pages"]}</span> pages', text)
         self.assertIn('Code des guides sous licence MIT', text)
 
     def test_pages_editoriales_nouvelles(self):
         """Les pages restantes sont complètes ; les pages retirées le sont vraiment."""
-        for nom in ('carnet.html', 'index.html', 'jeux.html', 'guides.html'):
+        for nom in ('index.html', 'jeux.html', 'guides.html'):
             with self.subTest(page=nom):
                 page = self.pages[nom]
                 self.assertIn('description', page.meta)
@@ -109,31 +101,27 @@ class SiteTests(unittest.TestCase):
                     self.assertNotIn(href := f'"{chemin}"', texte, nom)
 
     def test_catalogue_jeux_et_accueil_derivent_la_meme_liste(self):
-        """L'accueil ne doit pas gonfler son catalogue avec des guides."""
+        """L'accueil et la page Jeux présentent les cinq mêmes jeux, sans en omettre."""
         jeux = self.texts['jeux.html']
         accueil = self.texts['index.html']
-        # Le catalogue porte les titres affichés, dans les entrées filtrables.
-        titres_jeux = re.findall(r'<h2 class="entry-title">(?:<a[^>]*>)?([^<]+)', jeux)
-        self.assertEqual(len(titres_jeux), 5, titres_jeux)
-        # Sur l'accueil, le bloc « Les jeux » liste exactement les mêmes titres.
-        bloc = accueil.split('Cinq jeux à télécharger', 1)[1].split('</section>', 1)[0]
-        titres_accueil = re.findall(r'<h3 class="log-title">(?:<a[^>]*>)?([^<]+)', bloc)
-        self.assertEqual(len(titres_accueil), 5, titres_accueil)
-        self.assertEqual(sorted(x.strip() for x in titres_accueil),
-                         sorted(x.strip() for x in titres_jeux),
-                         (titres_accueil, titres_jeux))
+        titres = ['MIRRORYN', 'FISSION ARENA', 'SLEEP, MY LITTLE ONE']
+        for titre in titres:
+            with self.subTest(jeu=titre):
+                self.assertIn(titre, jeux)
+                self.assertIn(titre, accueil)
+        self.assertEqual(jeux.count('class="feature-card"'), 5, 'cinq fiches de jeu')
+        self.assertIn('Cinq jeux complets', accueil)
 
     def test_telechargement_accessible_depuis_le_catalogue(self):
         """Chaque jeu du catalogue offre un téléchargement qui correspond à un fichier."""
         jeux = self.texts['jeux.html']
-        self.assertEqual(jeux.count('class="entry-dl"'), 5)
+        for archive in ('MIRRORYN_Windows64.zip', 'MIRRORYN_Linux64.zip'):
+            with self.subTest(archive=archive):
+                self.assertIn(f'/assets/jeux/{archive}', jeux)
+                self.assertTrue((ROOT / 'assets/jeux' / archive).is_file(), archive)
         for lien in re.findall(r'href="(/assets/jeux/[^"]*-kit\.zip)"', jeux):
             with self.subTest(lien=lien):
                 self.assertTrue((ROOT / lien.lstrip('/')).is_file(), lien)
-        # MIRRORYN est servi depuis le site, comme les autres jeux.
-        for archive in ('MIRRORYN_Windows64.zip', 'MIRRORYN_Linux64.zip'):
-            self.assertIn(f'/assets/jeux/{archive}', jeux)
-            self.assertTrue((ROOT / 'assets/jeux' / archive).is_file(), archive)
 
     def test_fichier_validation_google_inchange(self):
         nom = 'google4068430e1e1eeb11.html'
@@ -272,7 +260,7 @@ class SiteTests(unittest.TestCase):
         depot = 'https://github.com/Quanthevaris/quanthevaris.github.io'
         for name in ('index.html', 'guides.html', 'assistant-ia.html', 'esquive-en-pixels.html',
                      'jeux.html', 'fission-arena.html', 'sleep-my-little-one.html', 'sleep-my-little-one-2.html', 'sleep-my-little-one-3.html', 'sleep-my-little-one-trilogie.html', 'contact.html', 'confidentialite.html',
-                     'mentions-legales.html', '404.html', 'carnet.html'):
+                     'mentions-legales.html', '404.html'):
             with self.subTest(page=name):
                 self.assertIn(f'<a href="{depot}">Code source du site sur GitHub</a>',
                               self.texts[name])
@@ -286,7 +274,7 @@ class SiteTests(unittest.TestCase):
     def test_telechargement_des_licences_pages_principales(self):
         for name in ('index.html', 'guides.html', 'assistant-ia.html', 'esquive-en-pixels.html',
                      'jeux.html', 'fission-arena.html', 'sleep-my-little-one.html', 'sleep-my-little-one-2.html', 'sleep-my-little-one-3.html', 'sleep-my-little-one-trilogie.html', 'contact.html', 'confidentialite.html',
-                     'mentions-legales.html', '404.html', 'carnet.html'):
+                     'mentions-legales.html', '404.html'):
             for attrs, target in re.findall(r'<a\s+([^>]*href="([^"]*(?:LICENCE|LICENSE)[^"]*)"[^>]*)>',
                                             self.texts[name], re.I):
                 with self.subTest(page=name, lien=target):

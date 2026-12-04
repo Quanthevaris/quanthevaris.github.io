@@ -75,9 +75,9 @@ class SecuriteTests(unittest.TestCase):
         self.assertNotIn('git pull --rebase', publication)
 
     def test_guide_pdf_servi_par_le_site_sans_tiers(self):
-        """Le PDF du guide reste servi par le site, sans iframe ni lecteur tiers."""
+        """Les PDF restent servis par le site, sans iframe ni lecteur tiers."""
         guides = (ROOT / 'guides.html').read_text()
-        self.assertIn('/assets/pdf/dans-le-viseur-guide.pdf', guides)
+        self.assertIn('/assets/pdf/esquive-en-pixels-guide.pdf', guides)
         self.assertNotRegex(guides, r'<script[^>]+src="https?://')
         self.assertNotIn('<iframe', guides)
         # Aucune page ne charge un lecteur PDF hébergé ailleurs.
@@ -85,8 +85,10 @@ class SecuriteTests(unittest.TestCase):
             with self.subTest(page=page.name):
                 texte = page.read_text()
                 self.assertNotRegex(texte, r'<script[^>]+src="https?://[^"]*(pdf|mozilla|cdn)')
-        for fichier in ('js/pdf.min.js', 'js/pdf.worker.min.js', 'js/lecteur-pdf.js',
-                        'assets/licenses/PDFJS-LICENCE.txt'):
+        # Les PDF restent des fichiers du site, ouverts par le navigateur :
+        # aucun lecteur JavaScript tiers n'est servi ni chargé.
+        for fichier in ('assets/pdf/esquive-en-pixels-guide.pdf',
+                        'assets/pdf/assistant-ia-guide.pdf'):
             self.assertTrue((ROOT / fichier).is_file(), fichier)
 
     def test_bouton_impression_externe_et_source_canonique(self):

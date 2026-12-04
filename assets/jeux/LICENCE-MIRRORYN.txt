@@ -9,7 +9,7 @@ Copyright (c) 2026 Quanthevaris. Tous droits réservés.
 Quanthevaris, éditeur particulier non professionnel, France.
 Contact : contact.quanthevaris@gmail.com
 Site : https://quanthevaris.github.io
-Page du jeu : https://quanthevaris.github.io/mirroryn.html
+Page du jeu : https://quanthevaris.github.io/jeux.html
 
 PÉRIMÈTRE
 ---------
