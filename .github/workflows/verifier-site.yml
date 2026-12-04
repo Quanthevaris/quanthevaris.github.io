@@ -61,9 +61,6 @@ jobs:
           python _maintenance/test-editorial.py
           node --check js/audience.js
           node --check js/script.js
-          node --check js/catalogue.js
-          node --check js/galerie.js
-          node --check js/lecteur-pdf.js
           node --check js/impression-guide.js
           node --check assets/code/assistant-ia/assistant.js
           node --test _maintenance/test-navigation.mjs

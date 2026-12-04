@@ -29,8 +29,9 @@ async function avecPage(options, corps) {
 }
 
 const pages = [
-  'index.html', 'jeux.html', 'guides.html', 'carnet.html',
+  'index.html', 'jeux.html', 'guides.html',
   'fission-arena.html', 'esquive-en-pixels.html', 'assistant-ia.html', 'contact.html',
+  'mentions-legales.html', 'confidentialite.html',
 ];
 
 test('aucune erreur JavaScript, aucun débordement horizontal', () => avecPage(null, async (page) => {
@@ -63,57 +64,19 @@ const vues = (page, selecteur = '[data-entree]') => page.evaluate((sel) =>
       && entree.getBoundingClientRect().height > 0;
   }).map((entree) => (entree.dataset.titre || '').trim()), selecteur);
 
-test('catalogue : recherche accentuée, état vide, filtres, URL partageable', () => avecPage({ viewport: { width: 1440, height: 900 } }, async (page) => {
+test('catalogue : les cinq fiches sont présentes et toutes visibles', () => avecPage({ viewport: { width: 1440, height: 900 } }, async (page) => {
   await page.goto(`${base}/jeux.html`, { waitUntil: 'networkidle' });
-  const visibles = () => vues(page);
-  assert.equal((await visibles()).length, 5);
-  await page.locator('[data-recherche]').fill('horreur');
-  await page.waitForTimeout(120);
-  assert.equal((await visibles()).length, 3);
-  await page.locator('[data-recherche]').fill('arenne');
-  await page.waitForTimeout(120);
-  assert.equal((await visibles()).length, 0);
-  assert.equal(await page.evaluate(() => !document.querySelector('[data-vide]').hidden), true);
-  await page.locator('[data-reinitialiser]').click();
-  await page.waitForTimeout(120);
-  assert.equal((await visibles()).length, 5);
-  await page.locator('[data-filtre-plateforme="linux"]').click();
-  await page.waitForTimeout(120);
-  assert.deepEqual(await visibles(), ['MIRRORYN']);
-  assert.match(await page.evaluate(() => location.search), /plateforme=linux/);
-  await page.goto(`${base}/jeux.html?q=fission`, { waitUntil: 'networkidle' });
-  const depuisUrl = await vues(page);
-  assert.deepEqual(depuisUrl, ['FISSION ARENA']);
-}));
-
-test('filtres de niveau des guides : le rendu suit vraiment le filtre', () => avecPage({ viewport: { width: 1440, height: 1000 } }, async (page) => {
-  await page.goto(`${base}/guides.html`, { waitUntil: 'networkidle' });
-  assert.equal((await vues(page)).length, 4, 'les quatre guides sont visibles au départ');
-
-  await page.locator('[data-filtre-type="debutant"]').click();
-  await page.waitForTimeout(150);
-  assert.deepEqual(await vues(page), ['Esquive en Pixels'], 'seul le guide débutant doit rester à l’écran');
-  assert.match(await page.evaluate(() => document.querySelector('[data-compteur]').textContent), /^1 sur 4/);
-
-  await page.locator('[data-filtre-type="intermediaire"]').click();
-  await page.waitForTimeout(150);
-  assert.equal((await vues(page)).length, 3, 'trois guides intermédiaires');
-  assert.ok(!(await vues(page)).includes('Esquive en Pixels'));
-
-  await page.locator('[data-filtre-type="tout"]').click();
-  await page.waitForTimeout(150);
-  assert.equal((await vues(page)).length, 4);
-
-  // Le niveau doit être lisible sur chaque ligne, sinon le filtre reste invérifiable.
-  const lignes = await page.evaluate(() => [...document.querySelectorAll('[data-entree]')].map((e) => ({
-    badge: e.querySelector('.tag').textContent,
-    meta: e.querySelector('.entry-meta').textContent,
-  })));
-  for (const { badge, meta } of lignes) {
-    assert.match(badge, /débutant|intermédiaire/, badge);
-    // Pas de doublon du niveau entre le badge et la mention voisine.
-    const niveaux = (meta.match(/débutant|intermédiaire/g) || []).length;
-    assert.equal(niveaux, 1, meta.trim());
+  const fiches = await page.evaluate(() => [...document.querySelectorAll('.feature-card')].map((c) => {
+    const s = getComputedStyle(c);
+    const r = c.getBoundingClientRect();
+    return { visible: s.display !== 'none' && s.visibility !== 'hidden' && r.height > 0, titre: c.querySelector('h3')?.textContent.trim() };
+  }));
+  assert.equal(fiches.length, 5, 'cinq jeux dans le catalogue');
+  for (const f of fiches) assert.ok(f.visible, `fiche invisible : ${f.titre}`);
+  // Les deux archives MIRRORYN sont réellement joignables.
+  for (const archive of ['MIRRORYN_Windows64.zip', 'MIRRORYN_Linux64.zip']) {
+    const reponse = await page.request.head(`${base}/assets/jeux/${archive}`);
+    assert.equal(reponse.status(), 200, archive);
   }
 }));
 
@@ -126,9 +89,9 @@ test('menu mobile : ouverture, page active, Échap, navigation', () => avecPage(
   await page.waitForTimeout(150);
   assert.equal(await page.evaluate(() => document.querySelector('.burger').getAttribute('aria-expanded')), 'false');
   await page.locator('.burger').click();
-  await page.locator('.nav-links a[href="/carnet.html"]').click();
+  await page.locator('.nav-links a[href="/jeux.html"]').click();
   await page.waitForTimeout(300);
-  assert.match(page.url(), /carnet\.html$/);
+  assert.match(page.url(), /jeux\.html$/);
   assert.equal(await page.evaluate(() =>
-    document.querySelector('.nav-links a[aria-current="page"]').getAttribute('href')), '/carnet.html');
+    document.querySelector('.nav-links a[aria-current="page"]').getAttribute('href')), '/jeux.html');
 }));
