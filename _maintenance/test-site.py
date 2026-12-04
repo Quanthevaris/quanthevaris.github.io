@@ -130,7 +130,10 @@ class SiteTests(unittest.TestCase):
         for lien in re.findall(r'href="(/assets/jeux/[^"]*-kit\.zip)"', jeux):
             with self.subTest(lien=lien):
                 self.assertTrue((ROOT / lien.lstrip('/')).is_file(), lien)
-        self.assertIn('releases/tag/mirroryn-cellule-01', jeux)
+        # MIRRORYN est servi depuis le site, comme les autres jeux.
+        for archive in ('MIRRORYN_Windows64.zip', 'MIRRORYN_Linux64.zip'):
+            self.assertIn(f'/assets/jeux/{archive}', jeux)
+            self.assertTrue((ROOT / 'assets/jeux' / archive).is_file(), archive)
 
     def test_fichier_validation_google_inchange(self):
         nom = 'google4068430e1e1eeb11.html'
