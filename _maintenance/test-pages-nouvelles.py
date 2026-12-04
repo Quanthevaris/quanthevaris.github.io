@@ -19,7 +19,7 @@ LICENCE_MIRRORYN = ROOT / 'assets/jeux/LICENCE-MIRRORYN.txt'
 FICHE_MIRRORYN = ROOT / 'assets/jeux/MIRRORYN-fiche.txt'
 GUIDE = ROOT / 'assets/pdf/dans-le-viseur-guide.pdf'
 KIT_GUIDE = ROOT / 'assets/code/dans-le-viseur-kit.zip'
-RELEASE = 'https://github.com/Quanthevaris/quanthevaris.github.io/releases/tag/mirroryn-cellule-01'
+ARCHIVES = ('MIRRORYN_Windows64.zip', 'MIRRORYN_Linux64.zip')
 
 # Pages supprimées lors du retour au périmètre d'avant.
 PAGES_RETIREES = (
@@ -45,7 +45,8 @@ class PagesNouvellesTests(unittest.TestCase):
         jeux = self.textes['jeux.html']
         self.assertEqual(jeux.count('data-titre="MIRRORYN"'), 1)
         self.assertIn('data-plateformes="windows linux"', jeux)
-        self.assertIn(RELEASE, jeux)
+        for archive in ARCHIVES:
+            self.assertIn(f'/assets/jeux/{archive}', jeux)
         # Le titre n'est plus un lien : il n'existe plus de page pour l'accueillir.
         self.assertNotIn('<a href="/mirroryn.html">', jeux)
 
@@ -75,11 +76,17 @@ class PagesNouvellesTests(unittest.TestCase):
     def test_release_documentee(self):
         """La release MIRRORYN est nommée une fois, sans inventer d'archive présente."""
         texte = self.textes['jeux.html']
-        self.assertEqual(texte.count(RELEASE), 1)
-        for nom in ('MIRRORYN_Windows64.zip', 'MIRRORYN_Linux64.zip'):
-            self.assertNotIn(nom, texte,
-                             'le catalogue ne doit pas promettre un fichier de release absent')
-        self.assertTrue(FICHE_MIRRORYN.is_file())
+        # Les deux archives sont servies avec le site et leur empreinte est publiée.
+        import hashlib
+        fiche = FICHE_MIRRORYN.read_text()
+        for archive in ARCHIVES:
+            chemin = ROOT / 'assets/jeux' / archive
+            with self.subTest(archive=archive):
+                self.assertTrue(chemin.is_file(), archive)
+                empreinte = hashlib.sha256(chemin.read_bytes()).hexdigest()
+                self.assertIn(empreinte, fiche, f'empreinte absente de la fiche : {archive}')
+                self.assertIn(f'/assets/jeux/{archive}', texte)
+        self.assertNotIn('releases/tag/', texte, 'plus aucun renvoi vers une release')
 
     # ------------------------------------------------------- guide du viseur
     def test_guide_viseur_est_un_guide_pas_un_jeu(self):

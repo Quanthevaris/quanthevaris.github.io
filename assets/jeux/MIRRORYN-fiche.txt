@@ -23,20 +23,20 @@ Le moteur est intégré au programme : aucun projet Godot n'est nécessaire pour
 
 DISTRIBUTION
 ------------
-Les deux archives sont publiées en pièce jointe de la version GitHub
-« mirroryn-cellule-01 » (dépôt Quanthevaris/quanthevaris.github.io) et non dans
-le dépôt du site : un exécutable de plus de 100 Mo ne doit pas y être stocké.
-Le lien de téléchargement de la page du jeu pointe vers ces fichiers.
+Les deux archives sont servies avec le site, dans son dossier assets/jeux/,
+et non dans une version GitHub : l'envoi de pièces jointes y est indisponible.
+Les liens de la page Jeux pointent directement sur ces fichiers :
+  /assets/jeux/MIRRORYN_Windows64.zip
+  /assets/jeux/MIRRORYN_Linux64.zip
+Elles restent sous la limite d'un gigaoctet par site imposée par GitHub Pages.
 
 VÉRIFICATIONS EFFECTUÉES
 ------------------------
   - les deux archives ont été décompressées et leur contenu relevé ;
   - le programme Linux a été exécuté : Godot 4.7.2 répond et démarre ;
   - les empreintes ci-dessus ont été calculées sur les fichiers publiés ;
-  - le rendu du jeu n'a pas pu être capturé dans l'environnement de
-    publication (pas de pilote graphique) : les captures d'écran présentées
-    sur le site proviennent des artefacts du prototype et sont signalées
-    comme telles.
+  - les captures présentées sur le site sont celles fournies pour la version
+    1.0 du jeu ; elles ont été converties au format du site sans retouche.
 
 Vérifier un fichier téléchargé (Windows, PowerShell) :
     Get-FileHash .\MIRRORYN_Windows64.zip -Algorithm SHA256
