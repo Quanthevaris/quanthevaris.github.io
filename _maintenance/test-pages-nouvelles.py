@@ -77,25 +77,27 @@ class PagesNouvellesTests(unittest.TestCase):
                 continue
             self.assertNotRegex(phrase, r'(?<!pas )(?<!pas\n)sous licence MIT')
 
-    def test_mirroryn_images_non_presentees_comme_captures(self):
-        """Les images de MIRRORYN ne sont pas des captures du jeu publié.
+    def test_mirroryn_captures_du_jeu_reelles(self):
+        """Les images de MIRRORYN sont de vraies captures de la version 1.0.
 
-        Elles viennent d’un prototype antérieur : la salle, la lumière et le
-        Veilleur n’ont plus rien à voir avec la version 1.0. La page doit le dire,
-        et ne doit jamais les présenter comme des captures du jeu.
+        Elles ont remplacé les rendus d’un prototype antérieur, qui ne
+        ressemblaient plus au jeu. La page doit les présenter comme des captures,
+        et les fichiers doivent exister en JPEG et en WebP.
         """
         page = self.textes['mirroryn.html']
-        self.assertIn('À propos de ces images', page)
-        self.assertIn('ne sont pas des captures du jeu', page)
-        self.assertIn('n’a pas pu être capturée', page)
-        self.assertIn('image d’illustration', page.lower())
-        self.assertNotIn('capture du prototype', page.lower())
-        # Les captures utilisées existent réellement, en WebP et en JPEG.
-        for nom in ('prototype-reflet', 'prototype-tir-reflete', 'prototype-vue-directe',
-                    'prototype-sol-humide'):
+        self.assertIn('capture du jeu', page.lower())
+        self.assertIn('Captures prises sur la version 1.0', page)
+        # Plus aucune image de l’ancien prototype, dans aucune page.
+        for fichier in ('mirroryn.html', 'index.html', 'jeux.html',
+                        'mirroryn-cellule-01.html'):  # clés = noms de fichiers
+            texte = self.textes[fichier]
+            self.assertNotIn('prototype-reflet', texte, fichier)
+            self.assertNotIn('prototype-tir-reflete', texte, fichier)
+            self.assertNotIn('ne sont pas des captures', texte.lower(), fichier)
+        for nom in ('mirroryn-cellule', 'mirroryn-reflet', 'mirroryn-prism', 'mirroryn-menu'):
             for extension in ('webp', 'jpg'):
                 fichier = ROOT / f'assets/img/mirroryn/{nom}.{extension}'
-                self.assertTrue(fichier.is_file(), nom)
+                self.assertTrue(fichier.is_file(), fichier.name)
 
     def test_mirroryn_ne_promet_pas_de_fonctions_absentes(self):
         """Le prototype n'a ni campagne, ni poursuite, ni arsenal complet."""
