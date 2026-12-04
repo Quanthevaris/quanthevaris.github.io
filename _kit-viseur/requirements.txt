@@ -1,0 +1,2 @@
+# Seule dépendance directe Python. Les polices Inter sont déjà dans le kit.
+pygame==2.6.1
