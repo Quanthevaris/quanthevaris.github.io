@@ -14,8 +14,9 @@ try {
     });
   });
   for (const nom of ['index.html', 'guides.html', 'assistant-ia.html', 'esquive-en-pixels.html',
-    'fission-arena.html', 'jeux.html', 'sleep-my-little-one.html', 'sleep-my-little-one-2.html',
-    'sleep-my-little-one-3.html', 'sleep-my-little-one-trilogie.html', 'contact.html', 'mentions-legales.html',
+    'dans-le-viseur.html', 'mirroryn.html', 'fission-arena.html', 'jeux.html',
+    'sleep-my-little-one.html', 'sleep-my-little-one-2.html', 'sleep-my-little-one-3.html',
+    'sleep-my-little-one-trilogie.html', 'contact.html', 'mentions-legales.html',
     'confidentialite.html', '404.html', 'guide-assistant-ia.html']) {
     await page.goto(url + '/' + nom, {waitUntil: 'networkidle'});
     await page.evaluate(() => document.fonts.ready);
@@ -50,7 +51,7 @@ try {
   const directives = await page.evaluate(() => window.violationsCSP.map(v => v.directive));
   assert.ok(directives.includes('script-src-elem'));
   assert.ok(directives.includes('script-src-attr'));
-  console.log('Sécurité navigateur OK : 11 pages sans violation CSP normale ; menu et impression fonctionnels ; script et gestionnaire inline injectés bloqués.');
+  console.log('Sécurité navigateur OK : toutes les pages, dont les lecteurs PDF locaux, sans violation CSP normale ; menu et impression fonctionnels ; script et gestionnaire inline injectés bloqués.');
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
