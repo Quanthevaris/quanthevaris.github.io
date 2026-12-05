@@ -15,13 +15,34 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://quanthevaris.github.io'
 
 
+def luminance(hex_color):
+    rgb = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+              for value in rgb]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+def contrast(first, second):
+    light, dark = sorted((luminance(first), luminance(second)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.ids = []
         self.links = []
         self.meta = {}
+        self.canonicals = []
+        self.images = []
+        self.iframes = []
+        self.title_parts = []
+        self.in_title = False
         self.feed(text)
+
+    @property
+    def title(self):
+        return ''.join(self.title_parts).strip()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -32,8 +53,24 @@ class Page(HTMLParser):
                 self.links.append(attrs[key])
         if 'srcset' in attrs:
             self.links.extend(item.strip().split()[0] for item in attrs['srcset'].split(','))
+        if tag == 'link' and 'canonical' in attrs.get('rel', '').split():
+            self.canonicals.append(attrs.get('href', ''))
+        if tag == 'img':
+            self.images.append(attrs)
+        if tag == 'iframe':
+            self.iframes.append(attrs)
+        if tag == 'title':
+            self.in_title = True
         if tag == 'meta':
             self.meta[attrs.get('name', attrs.get('property'))] = attrs.get('content', '')
+
+    def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title_parts.append(data)
 
 
 class SiteTests(unittest.TestCase):
@@ -55,6 +92,56 @@ class SiteTests(unittest.TestCase):
                     self.assertTrue((ROOT / target_name).is_file(), target_name)
                     if url.fragment and target_name in self.pages:
                         self.assertIn(unquote(url.fragment), self.pages[target_name].ids)
+
+    def test_metadonnees_seo_uniques_et_canoniques(self):
+        """Chaque page publique a un titre et une description propres, avec des URL exactes."""
+        publiques = {
+            nom: page for nom, page in self.pages.items()
+            if not nom.startswith('carnet/') and nom != 'google4068430e1e1eeb11.html'
+        }
+        titres = []
+        descriptions = []
+        for nom, page in publiques.items():
+            with self.subTest(page=nom):
+                self.assertTrue(page.title, 'title absent')
+                self.assertTrue(page.meta.get('description', '').strip(), 'meta description absente')
+                texte_html = self.texts[nom]
+                self.assertEqual(len(re.findall(r'<h1\b', texte_html, re.I)), 1, 'un seul h1 attendu')
+                self.assertEqual(len(re.findall(r'<main\b', texte_html, re.I)), 1, 'un seul main attendu')
+                self.assertIn('class="skip-link"', texte_html, 'lien d’évitement absent')
+                titres.append(page.title)
+                descriptions.append(page.meta['description'].strip())
+                if nom == '404.html':
+                    self.assertEqual(page.canonicals, [], 'la page 404 ne doit pas être canonisée')
+                else:
+                    canonique = ORIGIN + ('/' if nom == 'index.html' else '/' + nom)
+                    self.assertEqual(page.canonicals, [canonique])
+                    for cle in ('og:title', 'og:description', 'og:url', 'og:image'):
+                        self.assertTrue(page.meta.get(cle, '').strip(), f'{cle} absent')
+                    self.assertEqual(page.meta['og:url'], canonique)
+                for image in page.images:
+                    self.assertIn('alt', image, f"alt absent pour {image.get('src')}")
+                    self.assertTrue(image.get('width', '').isdigit(), f"width absent pour {image.get('src')}")
+                    self.assertTrue(image.get('height', '').isdigit(), f"height absent pour {image.get('src')}")
+                for iframe in page.iframes:
+                    self.assertTrue(iframe.get('title', '').strip(), 'iframe sans titre accessible')
+        self.assertEqual([titre for titre, n in Counter(titres).items() if n > 1], [])
+        self.assertEqual([description for description, n in Counter(descriptions).items() if n > 1], [])
+
+    def test_contraste_texte_principal_au_seuil_wcag_aa(self):
+        """Les couleurs récurrentes de texte et les boutons dépassent 4,5:1."""
+        css = (ROOT / 'css/style.css').read_text()
+        variables = dict(re.findall(r'--([a-z-]+):\s*(#[0-9a-fA-F]{6})\s*;', css))
+        required = ('bg', 'bg-soft', 'card-bg', 'text-white', 'text-muted', 'text-dim', 'cyan')
+        for nom in required:
+            self.assertIn(nom, variables, nom)
+        fonds = [variables[nom] for nom in ('bg', 'bg-soft', 'card-bg')] + ['#050a13']
+        for texte in ('text-white', 'text-muted', 'text-dim', 'cyan'):
+            for fond in fonds:
+                with self.subTest(texte=texte, fond=fond):
+                    self.assertGreaterEqual(contrast(variables[texte], fond), 4.5)
+        self.assertGreaterEqual(contrast('#04101c', variables['cyan']), 4.5)  # bouton principal / lien d'évitement
+        self.assertGreaterEqual(contrast('#1a0505', '#ff5a5a'), 4.5)  # bouton de téléchargement
 
     def test_accueil_editorial_et_art_direction(self):
         """L'accueil est celui du site d'avant : héros en deux colonnes, illustration d'ambiance."""
@@ -85,27 +172,28 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('data-ia-pages', hero)
 
     def test_pages_editoriales_nouvelles(self):
-        """Les pages restantes sont complètes ; les pages retirées le sont vraiment."""
-        for nom in ('index.html', 'jeux.html', 'guides.html'):
+        """Les catalogues renvoient vers les fiches du guide et du jeu."""
+        for nom in ('index.html', 'jeux.html', 'guides.html', 'mirroryn.html', 'dans-le-viseur.html'):
             with self.subTest(page=nom):
                 page = self.pages[nom]
                 self.assertIn('description', page.meta)
                 self.assertTrue(page.meta['description'].strip())
                 self.assertIn('og:image', page.meta)
                 self.assertIn('canonical', self.texts[nom])
-        # Retour à l'apparence et au périmètre d'avant : ces pages ont disparu.
-        for nom in ('mirroryn.html', 'dans-le-viseur.html', 'atelier.html',
-                    'carnet/mirroryn-cellule-01.html', 'carnet/dans-le-viseur-20-etapes.html',
-                    'carnet/publier-un-executable.html'):
+        self.assertIn('Voir le guide', self.texts['guides.html'])
+        self.assertIn('href="/dans-le-viseur.html"', self.texts['guides.html'])
+        self.assertIn('Découvrir le jeu', self.texts['jeux.html'])
+        self.assertIn('href="/mirroryn.html"', self.texts['jeux.html'])
+        # Ces anciennes pages de carnet et d'atelier restent hors du périmètre.
+        for nom in ('atelier.html', 'carnet/mirroryn-cellule-01.html',
+                    'carnet/dans-le-viseur-20-etapes.html', 'carnet/publier-un-executable.html'):
             with self.subTest(page=nom):
                 self.assertFalse((ROOT / nom).exists(), nom)
-        # Aucun fichier ne doit plus renvoyer vers elles.
         for nom, texte in self.texts.items():
-            for chemin in ('mirroryn.html', 'dans-le-viseur.html', 'atelier.html',
-                           'carnet/mirroryn-cellule-01.html', 'carnet/dans-le-viseur-20-etapes.html',
-                           'carnet/publier-un-executable.html'):
+            for chemin in ('atelier.html', 'carnet/mirroryn-cellule-01.html',
+                           'carnet/dans-le-viseur-20-etapes.html', 'carnet/publier-un-executable.html'):
                 with self.subTest(page=nom, lien=chemin):
-                    self.assertNotIn(href := f'"{chemin}"', texte, nom)
+                    self.assertNotIn(f'"{chemin}"', texte, nom)
 
     def test_catalogue_jeux_et_accueil_derivent_la_meme_liste(self):
         """L'accueil et la page Jeux présentent les cinq mêmes jeux, sans en omettre."""
@@ -117,18 +205,34 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(titre, jeux)
                 self.assertIn(titre, accueil)
         self.assertEqual(jeux.count('class="feature-card"'), 5, 'cinq fiches de jeu')
-        self.assertIn('Cinq jeux complets', accueil)
+        self.assertIn('Cinq jeux gratuits', accueil)
 
-    def test_telechargement_accessible_depuis_le_catalogue(self):
-        """Chaque jeu du catalogue offre un téléchargement qui correspond à un fichier."""
+    def test_telechargements_sur_les_fiches_detaillees(self):
+        """Les cartes renvoient vers une fiche ; les fichiers se téléchargent depuis cette fiche."""
+        guides = self.texts['guides.html']
         jeux = self.texts['jeux.html']
-        for archive in ('MIRRORYN_Windows64.zip', 'MIRRORYN_Linux64.zip'):
-            with self.subTest(archive=archive):
-                self.assertIn(f'/assets/jeux/{archive}', jeux)
-                self.assertTrue((ROOT / 'assets/jeux' / archive).is_file(), archive)
-        for lien in re.findall(r'href="(/assets/jeux/[^"]*-kit\.zip)"', jeux):
-            with self.subTest(lien=lien):
-                self.assertTrue((ROOT / lien.lstrip('/')).is_file(), lien)
+        self.assertIn('href="/dans-le-viseur.html"', guides)
+        self.assertNotIn('/assets/pdf/dans-le-viseur-guide.pdf', guides)
+        self.assertNotIn('/assets/code/dans-le-viseur-kit.zip', guides)
+        page_guide = self.texts['dans-le-viseur.html']
+        for fichier in ('/assets/pdf/dans-le-viseur-guide.pdf', '/assets/code/dans-le-viseur-kit.zip'):
+            with self.subTest(fichier=fichier):
+                self.assertIn(fichier, page_guide)
+                self.assertTrue((ROOT / fichier.lstrip('/')).is_file(), fichier)
+
+        self.assertIn('href="/mirroryn.html"', jeux)
+        self.assertNotIn('/assets/jeux/MIRRORYN_Windows64.zip', jeux)
+        self.assertNotIn('/assets/jeux/MIRRORYN_Linux64.zip', jeux)
+        accueil = self.texts['index.html']
+        self.assertIn('href="/mirroryn.html"', accueil)
+        self.assertIn('Découvrir le jeu', accueil)
+        self.assertNotIn('/assets/jeux/MIRRORYN_Windows64.zip', accueil)
+        self.assertNotIn('/assets/jeux/MIRRORYN_Linux64.zip', accueil)
+        page_jeu = self.texts['mirroryn.html']
+        for fichier in ('/assets/jeux/MIRRORYN_Windows64.zip', '/assets/jeux/MIRRORYN_Linux64.zip'):
+            with self.subTest(fichier=fichier):
+                self.assertIn(fichier, page_jeu)
+                self.assertTrue((ROOT / fichier.lstrip('/')).is_file(), fichier)
 
     def test_fichier_validation_google_inchange(self):
         nom = 'google4068430e1e1eeb11.html'
@@ -184,7 +288,13 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('github', data['keywords'].lower())
         guide = self.texts['guide-assistant-ia.html']
         titre = re.search(r'<title>(.*?)</title>', guide)[1]
-        self.assertIn('Python et Ollama', titre)
+        titre_guide = 'Guide complet : crée ton assistant IA local — Python et Ollama'
+        self.assertEqual(titre, titre_guide + ' | Quanthevaris')
+        self.assertEqual(self.pages['guide-assistant-ia.html'].meta['og:title'], titre_guide)
+        self.assertEqual(self.pages['guide-assistant-ia.html'].meta['twitter:title'], titre_guide)
+        template = (ROOT / '_maintenance/guide-ia/template.html').read_text()
+        for morceau in (titre_guide, '<a class="skip-link"'):
+            self.assertIn(morceau, template)
         self.assertNotIn('GitHub', titre)
         for nom in ('README.md', 'mentions-legales.html', 'assets/pdf/LICENCE-MIT.txt',
                     'assets/code/assistant-ia/LICENCE-MIT.txt'):

@@ -32,10 +32,13 @@ class SecuriteTests(unittest.TestCase):
                               and a.get('http-equiv') == 'Content-Security-Policy']
                 self.assertEqual(len(politiques), 1)
                 csp = politiques[0]
+                source_frames = "'self'" if re.search(r'<iframe\b', texte, re.I) else "'none'"
                 for regle in ("default-src 'none'", "base-uri 'none'", "object-src 'none'",
-                              "script-src-attr 'none'", "form-action 'none'", "frame-src 'none'",
-                              "worker-src 'self'"):
+                              "script-src-attr 'none'", "form-action 'none'",
+                              'frame-src ' + source_frames, "worker-src 'self'"):
                     self.assertIn(regle, csp)
+                self.assertEqual(source_frames == "'self'", any(n == 'iframe' for n, _ in tags), p.name)
+                self.assertNotRegex(texte, r'<iframe[^>]+src="https?://')
                 script_src = next(r for r in csp.split(';') if r.strip().startswith('script-src '))
                 self.assertNotIn('unsafe-inline', script_src)
                 self.assertNotIn('unsafe-eval', csp)
@@ -63,6 +66,16 @@ class SecuriteTests(unittest.TestCase):
             for action in re.findall(r'^\s*- uses: (\S+)', texte, re.M):
                 self.assertRegex(action, r'^[\w-]+/[\w-]+@[0-9a-f]{40}$')
             self.assertNotIn('pull_request_target', texte)
+        validation = (ROOT / '.github/workflows/verifier-site.yml').read_text()
+        self.assertIn('  pull_request:', validation)
+        self.assertIn('branches: [main, "arena/**"]', validation)
+        for commande in ('python _maintenance/test-securite.py',
+                         'python _maintenance/test-site.py',
+                         'node _maintenance/test-securite-navigateur.mjs',
+                         'node _maintenance/test-interface-site.mjs',
+                         'node --test _maintenance/test-navigation.mjs'):
+            self.assertIn(commande, validation)
+        self.assertIn('contents: read', validation)
         workflow = (ROOT / '.github/workflows/fission-arena-exe.yml').read_text()
         compilation, publication = workflow.split('\n  publier:\n', 1)
         self.assertNotIn('contents: write', compilation)
@@ -74,22 +87,38 @@ class SecuriteTests(unittest.TestCase):
         self.assertIn('sha256sum assets/jeux/FISSION_ARENA.py', publication)
         self.assertNotIn('git pull --rebase', publication)
 
-    def test_guide_pdf_servi_par_le_site_sans_tiers(self):
-        """Les PDF restent servis par le site, sans iframe ni lecteur tiers."""
-        guides = (ROOT / 'guides.html').read_text()
-        self.assertIn('/assets/pdf/esquive-en-pixels-guide.pdf', guides)
-        self.assertNotRegex(guides, r'<script[^>]+src="https?://')
-        self.assertNotIn('<iframe', guides)
-        # Aucune page ne charge un lecteur PDF hébergé ailleurs.
+    def test_guide_pdf_servi_localement_avec_repli_et_sans_tiers(self):
+        """Les fiches intègrent les PDF locaux et gardent un repli par lien direct."""
+        catalogue = (ROOT / 'guides.html').read_text()
+        self.assertIn('href="/dans-le-viseur.html"', catalogue)
+        self.assertNotIn('/assets/pdf/dans-le-viseur-guide.pdf', catalogue)
+        lecteurs = {
+            'dans-le-viseur.html': '/assets/pdf/dans-le-viseur-guide.pdf',
+            'assistant-ia.html': '/assets/pdf/assistant-ia-guide.pdf',
+            'esquive-en-pixels.html': '/assets/pdf/esquive-en-pixels-guide.pdf',
+        }
+        for nom, chemin in lecteurs.items():
+            texte = (ROOT / nom).read_text()
+            with self.subTest(page=nom):
+                self.assertIn(f'<iframe class="pdf-reader" src="{chemin}', texte)
+                self.assertIn(f'href="{chemin}', texte)
+                self.assertIn('target="_blank" rel="noopener noreferrer"', texte)
+                self.assertIn('download>', texte)
+                self.assertRegex(texte, r'<iframe[^>]+title="[^"]+"')
+        # Aucun lecteur PDF tiers ni iframe externe n'est chargé.
         for page in ROOT.glob('*.html'):
             with self.subTest(page=page.name):
                 texte = page.read_text()
                 self.assertNotRegex(texte, r'<script[^>]+src="https?://[^"]*(pdf|mozilla|cdn)')
-        # Les PDF restent des fichiers du site, ouverts par le navigateur :
-        # aucun lecteur JavaScript tiers n'est servi ni chargé.
-        for fichier in ('assets/pdf/esquive-en-pixels-guide.pdf',
+                self.assertNotRegex(texte, r'<iframe[^>]+src="https?://')
+        for fichier in ('assets/pdf/dans-le-viseur-guide.pdf',
+                        'assets/pdf/esquive-en-pixels-guide.pdf',
                         'assets/pdf/assistant-ia-guide.pdf'):
-            self.assertTrue((ROOT / fichier).is_file(), fichier)
+            chemin = ROOT / fichier
+            with self.subTest(fichier=fichier):
+                self.assertTrue(chemin.is_file(), fichier)
+                self.assertGreater(chemin.stat().st_size, 10_000)
+                self.assertTrue(chemin.read_bytes().startswith(b'%PDF-'), fichier)
 
     def test_bouton_impression_externe_et_source_canonique(self):
         for p in ('guide-assistant-ia.html', '_maintenance/guide-ia/template.html'):

@@ -606,6 +606,23 @@ nav {
   border-radius: var(--radius);
   display: block;
 }
+
+/* Lecteur PDF natif, avec repli en lien direct si le navigateur ne l'intègre pas. */
+.pdf-reader {
+  display: block;
+  width: 100%;
+  height: min(78vh, 880px);
+  min-height: 380px;
+  border: 1px solid var(--card-border-strong);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.pdf-reader-help {
+  margin-top: 16px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
 .img-card::after {
   content: '';
   position: absolute;
@@ -1235,10 +1252,10 @@ kbd {
     font-size: 0.9rem;
   }
   .grid-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .section {
     padding: 64px 0;

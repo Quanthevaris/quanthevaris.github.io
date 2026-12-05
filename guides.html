@@ -110,9 +110,13 @@
         </article>
 
         <article class="card card-interactive" id="viseur">
-          <img src="/assets/img/viseur/capture-lunette-640.png?v=1" width="1280" height="720" loading="lazy" decoding="async"
-               alt="Capture du jeu Dans le viseur : la lunette de sniper centrée sur une cible rouge, la ville de nuit au loin."
-               style="border-radius:10px; border:1px solid var(--card-border); margin-bottom:22px;">
+          <picture>
+            <source srcset="/assets/img/viseur/capture-lunette-640.webp?v=fc8ee862940d" type="image/webp" media="(max-width: 640px)">
+            <source srcset="/assets/img/viseur/capture-lunette.webp?v=d6674b4c15a6" type="image/webp">
+            <img src="/assets/img/viseur/capture-lunette.png" width="1280" height="720" loading="lazy" decoding="async"
+                 alt="Capture du jeu Dans le viseur : la lunette de sniper centrée sur une cible rouge, la ville de nuit au loin."
+                 style="border-radius:10px; border:1px solid var(--card-border); margin-bottom:22px;">
+          </picture>
           <p class="card-label">Guide pratique · 20 étapes</p>
           <h2 class="card-title">Dans le viseur</h2>
           <p>Un guide de 80 pages pour programmer un jeu de sniper en Python et Pygame, en vingt étapes : la lunette, la balistique, le vent, cinq missions et des médailles. Le kit fourni contient le jeu complet, ses ressources et ses seize tests.</p>
@@ -122,11 +126,7 @@
             <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg> Python + Pygame</span>
             <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> Gratuit</span>
           </div>
-          <div class="btn-row">
-            <a href="/assets/pdf/dans-le-viseur-guide.pdf" class="btn btn-primary" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Le guide (PDF)</a>
-            <a href="/assets/code/dans-le-viseur-kit.zip" class="btn btn-secondary" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Le kit du jeu (ZIP)</a>
-          </div>
-          <p style="margin-top:16px; font-size:0.86rem; color:var(--text-dim);">Le kit contient les onze fichiers du jeu, ses images et ses sons, les polices Inter et les seize tests. Les deux documents se lisent hors ligne.</p>
+          <a href="/dans-le-viseur.html" class="btn btn-secondary">Voir le guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </article>
 
         <article class="card">

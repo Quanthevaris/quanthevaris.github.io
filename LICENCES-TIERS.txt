@@ -1,7 +1,7 @@
 QUANTHEVARIS - LICENCES DES COMPOSANTS DU SITE
 =============================================
 
-Notice complétée le 13 novembre 2026.
+Notice complétée le 5 décembre 2026.
 Adresse publique : https://quanthevaris.github.io/LICENCES-TIERS.txt
 
 1. PÉRIMÈTRE
@@ -11,8 +11,13 @@ Pixels » et « Crée ton assistant IA personnalisé — Python et Ollama » son
 (texte standard) : https://quanthevaris.github.io/LICENSE
 Le texte, les illustrations et la maquette des guides ne sont pas sous MIT.
 FISSION ARENA a ses propres conditions : https://quanthevaris.github.io/assets/jeux/LICENCE-FISSION-ARENA.txt
-Les composants du jeu sont décrits séparément dans :
+Ses composants tiers sont décrits séparément dans :
 https://quanthevaris.github.io/assets/jeux/LICENCES-TIERS.txt
+
+MIRRORYN a également ses propres conditions :
+https://quanthevaris.github.io/assets/jeux/LICENCE-MIRRORYN.txt
+Les notices du moteur Godot et les sources amont sont indiquées dans :
+https://quanthevaris.github.io/assets/jeux/LICENCES-TIERS-MIRRORYN.txt
 
 Les composants ci-dessous conservent leurs propres licences. Les noms et marques cités
 appartiennent à leurs propriétaires ; aucune affiliation ou approbation n'est impliquée.
@@ -81,7 +86,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-PDF.JS (visionneuse PDF de la page « Dans le viseur »)
-PDF.js, © 2012 Mozilla Foundation et autres contributeurs, licence Apache 2.0.
-Fichiers : js/pdf.min.js, js/pdf.worker.min.js, js/pdfjs/standard_fonts/.
-Texte de la licence : https://quanthevaris.github.io/assets/licenses/PDFJS-LICENCE.txt
+Aucun lecteur PDF tiers n’est chargé par le site. Les documents s’ouvrent dans le lecteur PDF
+natif du navigateur ; lorsqu’un lecteur intégré à la page est proposé, il affiche directement
+le fichier PDF local (sans bibliothèque ni service externe).
