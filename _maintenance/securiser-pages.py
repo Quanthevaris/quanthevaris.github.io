@@ -26,13 +26,16 @@ def securiser(texte):
             raise ValueError('JavaScript inline interdit : utiliser un fichier local.')
         empreinte = base64.b64encode(hashlib.sha256(contenu.encode()).digest()).decode()
         hashes.append("'sha256-" + empreinte + "'")
+    # Seules les pages qui intègrent le PDF autorisent une frame de même origine.
+    # Toutes les autres conservent frame-src 'none'. Les iframes externes sont interdites.
+    frame = "'self'" if re.search(r'<iframe\b', texte, re.I) else "'none'"
     politique = (
         "default-src 'none'; base-uri 'none'; object-src 'none'; "
         "script-src 'self'" + ''.join(' ' + h for h in sorted(set(hashes))) + "; "
         "script-src-attr 'none'; style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data:; font-src 'self'; "
         "connect-src 'self' https://quanthevaris.goatcounter.com; "
-        "worker-src 'self'; form-action 'none'; frame-src 'none'"
+        "worker-src 'self'; form-action 'none'; frame-src " + frame
     )
     texte = META.sub('', texte)
     balises = ('<meta http-equiv="Content-Security-Policy" content="' + politique + '">\n'

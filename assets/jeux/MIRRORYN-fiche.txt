@@ -23,12 +23,16 @@ Le moteur est intégré au programme : aucun projet Godot n'est nécessaire pour
 
 DISTRIBUTION
 ------------
-Les deux archives sont servies avec le site, dans son dossier assets/jeux/,
-et non dans une version GitHub : l'envoi de pièces jointes y est indisponible.
-Les liens de la page Jeux pointent directement sur ces fichiers :
+Les deux archives sont servies avec le site, dans son dossier assets/jeux/.
+Page de jeu et téléchargements directs :
+  https://quanthevaris.github.io/mirroryn.html
   /assets/jeux/MIRRORYN_Windows64.zip
   /assets/jeux/MIRRORYN_Linux64.zip
-Elles restent sous la limite d'un gigaoctet par site imposée par GitHub Pages.
+Release :
+  https://github.com/Quanthevaris/quanthevaris.github.io/releases/tag/mirroryn-cellule-01
+Au 5 décembre 2026, la Release est publiée mais ne comporte aucun asset. Les
+téléchargements vérifiés restent disponibles depuis la page du jeu ; les futurs
+assets doivent correspondre aux mêmes noms, tailles et SHA-256.
 
 VÉRIFICATIONS EFFECTUÉES
 ------------------------
@@ -46,4 +50,7 @@ Vérifier un fichier téléchargé (macOS, Linux) :
     shasum -a 256 MIRRORYN_Linux64.zip
 
 Conditions d'utilisation : LICENCE-MIRRORYN.txt (dépôt du site, dossier
-assets/jeux/). Le jeu est gratuit mais n'est pas sous licence MIT.
+assets/jeux/). Notices du moteur et liens vers les attributions amont :
+LICENCES-TIERS-MIRRORYN.txt, publiées séparément des ZIP. Leur inventaire précise
+qu'il ne constitue pas une nomenclature des modules compilés dans les exécutables.
+Le jeu est gratuit mais n'est pas sous licence MIT.

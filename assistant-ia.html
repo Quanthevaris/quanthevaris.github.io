@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-N4MXprFHAozT0we87/KIk+hGtIJInUNZQIXF4hyiSR4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; worker-src 'self'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-N4MXprFHAozT0we87/KIk+hGtIJInUNZQIXF4hyiSR4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; worker-src 'self'; form-action 'none'; frame-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crée ton assistant IA local — Python et Ollama | Quanthevaris</title>
@@ -111,7 +111,8 @@
             <a href="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" class="btn btn-download" download>Télécharger le guide (PDF)</a>
             <a href="/assets/code/assistant-ia-kit.zip" class="btn btn-secondary" download>Kit de code (ZIP)</a>
           </div>
-          <p class="hero-note"><span><span data-ia-pages>50</span> pages</span><span>Code MIT</span><span>Aucun compte pour le parcours local</span></p>
+          <p><a class="btn btn-secondary" href="#lire-en-ligne">Lire le PDF en ligne</a></p>
+          <p class="hero-note"><span><span data-ia-pages>50</span> pages</span><span>PDF · 0,57 Mo</span><span>Code MIT</span><span>Aucun compte pour le parcours local</span></p>
           <p><a href="/guide-assistant-ia.html">Lire le guide en ligne →</a></p>
         </div>
         <figure class="img-card">
@@ -167,6 +168,18 @@
         <p>Projet indépendant, sans affiliation avec les éditeurs des logiciels cités. Les réponses du modèle peuvent être fausses ; ne les utilise pas comme avis professionnel.</p>
       </div>
       <div class="alert note" id="archive"><h3>Tu viens de l’ancienne édition ?</h3><p>Repars du nouveau kit dans un dossier neuf. Ne conserve pas l’ancienne configuration API et ne crée pas de nouveau jeton pour cet atelier. Si ton ancien jeton n’a plus d’autre usage, révoque-le. <a href="/guide-assistant-ia.html#depannage">Lire la procédure de migration et le dépannage</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="lire-en-ligne" aria-labelledby="titre-lecteur-pdf">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Lecture dans le navigateur</p>
+        <h2 class="section-title" id="titre-lecteur-pdf">Lire le guide PDF en ligne</h2>
+        <p class="section-lead">Le lecteur PDF intégré au navigateur affiche le document localement ; aucun service de lecture tiers n'est chargé. Le guide HTML complet reste aussi disponible <a href="/guide-assistant-ia.html">sur sa page dédiée</a>.</p>
+      </div>
+      <iframe class="pdf-reader" src="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" title="Lecteur PDF du guide Assistant IA local, 50 pages" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      <p class="pdf-reader-help">Si le lecteur ne s'affiche pas sur ton appareil, <a href="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" target="_blank" rel="noopener noreferrer">ouvre le PDF dans un nouvel onglet</a> ou <a href="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" download>télécharge-le pour le lire avec une application PDF</a>.</p>
     </div>
   </section>
 
