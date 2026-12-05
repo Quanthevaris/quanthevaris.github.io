@@ -2,8 +2,8 @@
 
 Usage : python3 _maintenance/construire-kit-viseur.py [--check]
 
-Le kit publié doit rester identique aux sources de _kit-viseur/. Les dates des
-entrées sont figées pour que deux constructions produisent le même fichier.
+Le ZIP reprend les fichiers de _kit-viseur/ sauf les tests de maintenance. Les dates
+sont figées pour que deux constructions produisent le même fichier.
 """
 
 import argparse
@@ -16,7 +16,7 @@ SOURCE = ROOT / "_kit-viseur"
 ARCHIVE = ROOT / "assets/code/dans-le-viseur-kit.zip"
 DATE = (2026, 12, 2, 0, 0, 0)
 RACINE = "dans-le-viseur-kit/"
-EXCLUS = {"__pycache__", "sauvegarde.json"}
+EXCLUS = {"__pycache__", "sauvegarde.json", "test_viseur.py"}
 FICHIERS = sorted(
     chemin.relative_to(SOURCE).as_posix()
     for chemin in SOURCE.rglob("*")
@@ -37,7 +37,7 @@ def construire():
 
 
 def verifier():
-    """Le ZIP publié doit contenir exactement les fichiers de _kit-viseur/, à l'octet près."""
+    """Le ZIP contient exactement les sources publiées, sans les fichiers exclus."""
     with ZipFile(ARCHIVE) as archive:
         noms = archive.namelist()
         attendus = [RACINE + nom for nom in FICHIERS]

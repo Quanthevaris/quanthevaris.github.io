@@ -164,7 +164,7 @@ class PagesNouvellesTests(unittest.TestCase):
     def test_pdfs_presents_lisibles_et_compteurs_verifies(self):
         """Les trois lecteurs pointent vers des PDF valides dont les pages et poids concordent."""
         attendus = {
-            'dans-le-viseur.html': ('assets/pdf/dans-le-viseur-guide.pdf', 80, '0,91'),
+            'dans-le-viseur.html': ('assets/pdf/dans-le-viseur-guide.pdf', 76, '0,95'),
             'assistant-ia.html': ('assets/pdf/assistant-ia-guide.pdf', 50, '0,57'),
             'esquive-en-pixels.html': ('assets/pdf/esquive-en-pixels-guide.pdf', 25, '0,59'),
         }
@@ -180,11 +180,7 @@ class PagesNouvellesTests(unittest.TestCase):
                 self.assertIn(taille_affichee, self.textes[page], f'taille affichée incohérente : {page}')
 
     def test_guide_viseur_livre_pdf_et_kit_complet(self):
-        """Le guide « Dans le viseur » est livré avec son PDF et son kit réel.
-
-        Le PDF promet les onze fichiers du jeu, un dossier assets/ (images,
-        sons, polices) et les tests : le ZIP publié doit tenir cette promesse.
-        """
+        """La fiche renvoie au PDF et au kit de jeu, sans annoncer d'outils de vérification."""
         guides = self.textes['guides.html']
         detail = self.textes['dans-le-viseur.html']
         self.assertIn('Dans le viseur', guides)
@@ -192,6 +188,14 @@ class PagesNouvellesTests(unittest.TestCase):
         self.assertIn('Voir le guide', guides)
         self.assertIn('/assets/pdf/dans-le-viseur-guide.pdf', detail)
         self.assertIn('/assets/code/dans-le-viseur-kit.zip', detail)
+        carte = re.search(
+            r'<article\b(?=[^>]*\bid=["\']viseur["\'])[^>]*>.*?</article>',
+            guides,
+            re.IGNORECASE | re.DOTALL,
+        )
+        self.assertIsNotNone(carte, 'carte Dans le viseur absente du catalogue')
+        for texte in (carte.group(), detail):
+            self.assertNotRegex(texte.lower(), r'\b(?:tests?|unittest|automatis[ée]s?)\b')
 
         modules = {'main.py', 'config.py', 'decor.py', 'viseur.py', 'cibles.py',
                    'balistique.py', 'missions.py', 'partie.py', 'interface.py',
@@ -199,7 +203,7 @@ class PagesNouvellesTests(unittest.TestCase):
         with ZipFile(ROOT / 'assets/code/dans-le-viseur-kit.zip') as z:
             noms = {n.split('/', 1)[1] for n in z.namelist()}
             self.assertTrue(modules <= noms, sorted(modules - noms))
-            self.assertIn('test_viseur.py', noms)
+            self.assertNotIn('test_viseur.py', noms)
             self.assertIn('requirements.txt', noms)
             for attendu in ('assets/images/cible.png', 'assets/images/drone.png',
                             'assets/sons/tir.wav', 'assets/sons/musique.wav',
