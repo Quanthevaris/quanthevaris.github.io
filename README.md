@@ -13,7 +13,7 @@ mesure d'audience agrégée GoatCounter, sans profil individuel, est configurée
 ├── jeux.html                   Catalogue des cinq jeux (MIRRORYN, FISSION ARENA et trilogie SLEEP)
 ├── guides.html                 Bibliothèque des trois guides
 ├── mirroryn.html               Fiche MIRRORYN — Cellule 01 (Windows/Linux, commandes, empreintes)
-├── dans-le-viseur.html         Fiche du guide (80 pages, PDF et kit ZIP)
+├── dans-le-viseur.html         Fiche du guide (76 pages, PDF et kit ZIP)
 ├── assistant-ia.html           Fiche du guide « Assistant IA local — Python et Ollama »
 ├── guide-assistant-ia.html     Guide HTML complet, lisible en ligne et imprimable
 ├── esquive-en-pixels.html      Fiche du guide « Esquive en Pixels »
