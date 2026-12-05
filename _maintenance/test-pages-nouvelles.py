@@ -177,6 +177,9 @@ class PagesNouvellesTests(unittest.TestCase):
                 lecteur = PdfReader(chemin)
                 self.assertFalse(lecteur.is_encrypted, fichier)
                 self.assertEqual(len(lecteur.pages), nombre_pages, fichier)
+                if page == 'dans-le-viseur.html':
+                    self.assertFalse(lecteur.metadata.producer)
+                    self.assertIsNone(lecteur.metadata.modification_date)
                 self.assertIn(taille_affichee, self.textes[page], f'taille affichée incohérente : {page}')
 
     def test_guide_viseur_livre_pdf_et_kit_complet(self):
