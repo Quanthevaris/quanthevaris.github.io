@@ -81,7 +81,7 @@ test('le guide Dans le viseur ouvre sa fiche avant le PDF et le ZIP', () => avec
   assert.equal(await bouton.count(), 1);
   assert.match(await bouton.innerText(), /Voir le guide/);
   await page.goto(`${base}/dans-le-viseur.html`, { waitUntil: 'networkidle' });
-  const pdf = '/assets/pdf/dans-le-viseur-guide.pdf';
+  const pdf = '/assets/pdf/dans-le-viseur-guide.pdf?v=365e44cc12de';
   const kit = '/assets/code/dans-le-viseur-kit.zip';
   assert.ok(await page.locator(`a[download][href="${pdf}"]`).count() >= 2,
     'le PDF est téléchargeable depuis le héros et le CTA final');

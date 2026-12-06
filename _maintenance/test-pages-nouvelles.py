@@ -190,6 +190,10 @@ class PagesNouvellesTests(unittest.TestCase):
         self.assertIn('href="/dans-le-viseur.html"', guides)
         self.assertIn('Voir le guide', guides)
         self.assertIn('/assets/pdf/dans-le-viseur-guide.pdf', detail)
+        import hashlib
+        version = hashlib.sha256(GUIDE.read_bytes()).hexdigest()[:12]
+        self.assertEqual(detail.count('/assets/pdf/dans-le-viseur-guide.pdf?v=' + version), 5)
+        self.assertNotIn('/assets/pdf/dans-le-viseur-guide.pdf\"', detail)
         self.assertIn('/assets/code/dans-le-viseur-kit.zip', detail)
         carte = re.search(
             r'<article\b(?=[^>]*\bid=["\']viseur["\'])[^>]*>.*?</article>',
