@@ -1,0 +1,12 @@
+{
+  "version": "2.0",
+  "date": "2026-11-14",
+  "pages": 50,
+  "pdf_octets": 572255,
+  "pdf_sha256": "fc542fc10f3b002a5ee2f1b88fd5a17b166c5a09b1c6f32fa3f2836a7a3b148a",
+  "kit_octets": 21722,
+  "kit_sha256": "6ae89a70a019bb07927e49a15e94af58cedd7b665fb3b1e012fb8a85883ea40d",
+  "modele_reference": "llama3.2:1b",
+  "inference_reelle_effectuee_dans_cet_environnement": false,
+  "validation_restante": "Installer le modèle et tester une vraie conversation sur le matériel du lecteur."
+}

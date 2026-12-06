@@ -1,0 +1,50 @@
+MIRRORYN — NOTICES DU MOTEUR ET DES COMPOSANTS TIERS
+====================================================
+
+VERSION CONCERNÉE
+-----------------
+MIRRORYN — Cellule 01, version 1.0. Les programmes livrés utilisent Godot
+Engine 4.7.2 stable (renderer Compatibility / OpenGL), selon la fiche de
+publication du jeu.
+
+Le jeu et ses éléments créés par Quanthevaris restent soumis aux conditions
+séparées de LICENCE-MIRRORYN.txt. La présente notice concerne le moteur Godot
+et les notices amont de son projet ; elle ne place pas le jeu sous licence MIT.
+
+NOTICES GODOT 4.7.2 STABLE
+--------------------------
+Les deux documents suivants sont des copies des fichiers officiels du tag
+4.7.2-stable du dépôt Godot Engine, récupérés le 5 décembre 2026 :
+
+  Licence MIT du moteur :
+  https://quanthevaris.github.io/assets/jeux/GODOT-LICENSE-4.7.2.txt
+  Source amont :
+  https://github.com/godotengine/godot/blob/4.7.2-stable/LICENSE.txt
+
+  Informations de copyright et licences des composants du dépôt Godot :
+  https://quanthevaris.github.io/assets/jeux/GODOT-COPYRIGHT-4.7.2.txt
+  Source amont :
+  https://github.com/godotengine/godot/blob/4.7.2-stable/COPYRIGHT.txt
+
+La copie GODOT-COPYRIGHT-4.7.2.txt conserve le format et le contenu du fichier
+amont. Celui-ci décrit les fichiers sources du dépôt Godot et résume certaines
+licences de bibliothèques tierces ; l'amont précise que ce n'est pas un relevé
+par fichier des licences de chaque extrait de code.
+
+L'inventaire de l'amont n'est pas une nomenclature (SBOM) des modules réellement
+liés dans chacun des deux exécutables MIRRORYN. La configuration détaillée de
+l'export n'étant pas jointe, les composants compilés dans cette version n'ont
+pas été rapprochés individuellement de cette liste. Cette limite est signalée
+plutôt que de présenter la liste amont comme un inventaire exact du binaire.
+
+CONTENU DES ARCHIVES
+--------------------
+Les archives MIRRORYN_Windows64.zip et MIRRORYN_Linux64.zip contiennent chacune
+uniquement le programme du jeu. Les notices ne sont pas intégrées dans les ZIP ;
+elles sont publiées séparément avec le site. Vérifie les empreintes des archives
+avant lancement, comme indiqué dans MIRRORYN-fiche.txt.
+
+La version amont consultée est identifiée par le tag immuable :
+https://github.com/godotengine/godot/tree/4.7.2-stable
+
+Dernière vérification : 5 décembre 2026.

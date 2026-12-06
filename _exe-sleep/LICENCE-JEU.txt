@@ -1,0 +1,147 @@
+SLEEP, MY LITTLE ONE — conditions d'utilisation
+===============================================
+
+Document du 29 novembre 2026
+Adresse publique de ce document : https://quanthevaris.github.io/assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE.txt
+Page du jeu : https://quanthevaris.github.io/sleep-my-little-one.html#licence
+Contact : contact.quanthevaris@gmail.com
+
+
+1. CE QUE COUVRE CE DOCUMENT
+---------------------------
+
+SLEEP, MY LITTLE ONE est un jeu gratuit, mais ce n'est pas un logiciel libre : il
+reste la propriété de son auteur. Ces conditions s'appliquent à :
+
+  - le programme SLEEP_MY_LITTLE_ONE.exe ;
+  - son code source SLEEP_MY_LITTLE_ONE.py (lanceur Python et jeu HTML/JavaScript embarqué) ;
+  - le kit de fabrication SLEEP_MY_LITTLE_ONE-kit.zip ;
+  - son nom, ses images, ses sons et sa musique.
+
+Auteur et titulaire des droits : Quanthevaris (pseudonyme).
+Copyright (c) 2026 Quanthevaris. Tous droits réservés.
+
+Ce document ne s'applique pas au code du site ni au code des programmes des guides
+« Esquive en Pixels » et « Crée ton assistant IA personnalisé — Python et Ollama »,
+qui sont distribués sous licence MIT (voir https://quanthevaris.github.io/LICENSE).
+Il ne s'applique pas non plus au jeu FISSION ARENA, qui a ses propres conditions.
+
+
+2. CE QUE TU PEUX FAIRE, GRATUITEMENT ET SANS AUTORISATION
+----------------------------------------------------------
+
+  a) Télécharger le jeu, le copier sur tes ordinateurs et y jouer, pour ton usage
+     personnel.
+
+  b) Lire son code source et le modifier pour ton usage personnel, y compris en
+     analysant le fonctionnement du programme (rétro-ingénierie) pour mettre au
+     point tes modifications.
+
+  c) Refabriquer le .exe avec le kit fourni, y compris avec une version de Python
+     ou de PyInstaller différente de celle du fichier publié.
+
+  d) Faire connaître le jeu en partageant l'adresse de sa page :
+     https://quanthevaris.github.io/sleep-my-little-one.html
+
+  e) Sauvegarder et conserver tes fichiers de préférences, qui sont écrits sur ton
+     propre ordinateur et ne sont jamais transmis.
+
+
+3. CE QUI DEMANDE L'ACCORD ÉCRIT DE L'AUTEUR
+-------------------------------------------
+
+  a) Redistribuer le jeu ou son code : le remettre en ligne ailleurs, l'inclure dans
+     une compilation, dans un pack ou dans un support distribué, le vendre ou le
+     joindre à une offre payante.
+
+  b) Diffuser une version modifiée du jeu, sous quelque forme que ce soit.
+
+  c) Réutiliser son code, son nom, ses images, ses sons ou sa musique dans un autre
+     projet diffusé au public.
+
+  d) Utiliser le nom « SLEEP, MY LITTLE ONE » ou « Quanthevaris » pour laisser croire
+     à une affiliation, un partenariat ou une approbation qui n'existent pas.
+
+Pour demander cet accord : contact.quanthevaris@gmail.com. Indique précisément ce
+que tu souhaites faire. Un accord donné pour un projet ne vaut pas pour un autre.
+
+Aucune clause de ce document ne limite les droits que la loi t'accorde de façon
+impérative, notamment les exceptions au droit d'auteur (citation, courte citation,
+interopérabilité, copie privée) prévues par le code de la propriété intellectuelle.
+
+
+4. GARANTIE ET RESPONSABILITÉ
+-----------------------------
+
+Le jeu est fourni gratuitement, « en l'état », sans garantie d'aucune sorte : ni de
+bon fonctionnement sur un ordinateur donné, ni d'absence d'erreur. Tu le télécharges
+et l'utilises sous ta responsabilité. Dans les limites autorisées par la loi, l'auteur
+ne peut pas être tenu responsable des dommages directs ou indirects liés à son
+téléchargement, à son utilisation ou à son impossibilité d'utilisation.
+
+Le fichier .exe n'est pas signé numériquement : Windows affiche un avertissement au
+premier lancement, et un antivirus peut le signaler à tort. Sa taille, son empreinte
+SHA-256 et les vérifications effectuées avant publication figurent dans sa fiche :
+https://quanthevaris.github.io/assets/jeux/SLEEP_MY_LITTLE_ONE-fiche.txt
+
+Avertissement de contenu : SLEEP, MY LITTLE ONE est un jeu d'horreur psychologique à
+l'ambiance sombre et oppressante (tension, peur, poursuites). Il peut contenir des
+images, des sons ou des scènes susceptibles de heurter la sensibilité des joueurs, en
+particulier des plus jeunes. Il est déconseillé aux jeunes enfants et aux personnes
+sensibles ; chaque joueur, ou le parent qui l'accompagne, décide en connaissance de
+cause s'il souhaite y jouer. Le jeu n'a pas de classification PEGI.
+
+Avertissement santé : le jeu est susceptible d'afficher des stimulations lumineuses
+(lampe qui vacille, contrastes forts, effets lumineux). La mise en garde prévue par
+l'annexe I du décret n° 96-360 du 23 avril 1996 s'affiche au premier lancement et sur
+la page du jeu ; elle est à lire avant de jouer. Une option « réduire les mouvements »
+est disponible dans les options du jeu.
+
+
+5. LOGICIELS ET RESSOURCES DE TIERS CONTENUS DANS LE .exe
+---------------------------------------------------------
+
+Le jeu lui-même (HTML, CSS, JavaScript, audio synthétisé) est une création originale de
+Quanthevaris, sans bibliothèque JavaScript tierce ni ressource externe. Pour fonctionner
+d'un simple double-clic, le lanceur SLEEP_MY_LITTLE_ONE.exe contient des logiciels libres
+écrits par d'autres personnes : le langage Python et sa bibliothèque standard, l'outil
+PyInstaller (bootloader et modules de démarrage) et les fichiers d'exécution Microsoft
+fournis avec Python pour Windows. Ils y sont inclus sans modification, restent la
+propriété de leurs auteurs et conservent leurs propres licences. Ces licences ne
+s'appliquent pas au jeu lui-même, et les conditions ci-dessus ne restreignent pas les
+droits qu'elles t'accordent. Aucun composant pygame, SDL ni police FreeSansBold n'est
+embarqué dans ce .exe.
+
+  - Liste complète, auteurs, textes des licences et moyens d'obtenir les codes
+    sources : https://quanthevaris.github.io/assets/jeux/LICENCES-TIERS-SLEEP.txt
+
+  - Python (Python Software Foundation License Version 2) et PyInstaller (GPL avec
+    exception pour le bootloader). Tu peux utiliser le jeu avec une autre version de
+    Python, ou refabriquer le .exe avec le kit :
+    https://quanthevaris.github.io/assets/jeux/SLEEP_MY_LITTLE_ONE-kit.zip
+
+  - Code source de Python et de PyInstaller : il est disponible aux adresses indiquées
+    dans LICENCES-TIERS-SLEEP.txt. Sur demande à l'adresse de contact, il t'est aussi
+    envoyé gratuitement par voie électronique. Cette offre écrite vaut pour toute
+    personne qui en fait la demande, pendant trois ans à compter de la dernière mise
+    à disposition du .exe concerné sur le site.
+
+  - Fichiers d'exécution de Microsoft (vcruntime140.dll, ucrtbase.dll…) : présents
+    dans le .exe, ils restent soumis aux conditions de Microsoft. Ils ne doivent pas
+    être extraits, modifiés ni réutilisés séparément.
+
+  - Le fichier SLEEP_MY_LITTLE_ONE.py seul ne contient aucun de ces composants : il
+    nécessite seulement Python installé sur ton ordinateur (aucune bibliothèque
+    supplémentaire n'est requise pour ouvrir le jeu dans le navigateur).
+
+
+6. MARQUES CITÉES
+-----------------
+
+Python, PyInstaller, Microsoft et Windows sont des noms ou des marques de leurs
+propriétaires respectifs. SLEEP, MY LITTLE ONE est un projet indépendant, sans
+affiliation, partenariat ni approbation de leur part.
+
+Ce document est rédigé en français. En cas de divergence avec un résumé publié
+ailleurs sur le site, ce document fait foi, sous réserve des dispositions légales
+impératives applicables.

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3AixtVyXyZbfgmSkfvngQ99heRoBEyIcS/F7ck9Cn0Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; worker-src 'self'; form-action 'none'; frame-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esquive en Pixels — Guide gratuit Python / Pygame | Quanthevaris</title>
+<meta name="description" content="Télécharge gratuitement Esquive en Pixels, guide pratique de 25 pages pour créer ton premier jeu vidéo en Python avec Pygame, sous Windows et sans prérequis.">
+<link rel="canonical" href="https://quanthevaris.github.io/esquive-en-pixels.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Quanthevaris">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Esquive en Pixels — Guide Pratique Débutant (PDF gratuit)">
+<meta property="og:description" content="25 pages pour créer ton premier jeu vidéo en Python avec Pygame, pas à pas, sans aucune connaissance préalable. Gratuit, sans inscription.">
+<meta property="og:url" content="https://quanthevaris.github.io/esquive-en-pixels.html">
+<meta property="og:image" content="https://quanthevaris.github.io/assets/img/og-esquive.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guide Esquive en Pixels : un carré bleu qui esquive des obstacles rouges.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Esquive en Pixels — Guide Pratique Débutant (PDF gratuit)">
+<meta name="twitter:description" content="25 pages pour créer ton premier jeu vidéo en Python avec Pygame, pas à pas et sans prérequis.">
+<meta name="twitter:image" content="https://quanthevaris.github.io/assets/img/og-esquive.png">
+<meta name="theme-color" content="#070d19">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon-256.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "Esquive en Pixels — Guide Pratique Débutant",
+  "description": "Guide pédagogique de 25 pages pour créer son premier jeu vidéo 2D en Python avec Pygame sous Windows, sans connaissance préalable.",
+  "inLanguage": "fr",
+  "bookFormat": "https://schema.org/EBook",
+  "numberOfPages": 25,
+  "author": {
+    "@type": "Person",
+    "name": "Quanthevaris",
+    "url": "https://quanthevaris.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Quanthevaris",
+    "url": "https://quanthevaris.github.io/"
+  },
+  "url": "https://quanthevaris.github.io/esquive-en-pixels.html",
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Quanthevaris",
+    "url": "https://quanthevaris.github.io/"
+  },
+  "copyrightYear": 2026,
+  "license": "https://quanthevaris.github.io/assets/pdf/LICENCE-MIT.txt",
+  "isAccessibleForFree": true,
+  "keywords": "python, pygame, débutant, jeu vidéo, tutoriel, windows, apprentissage"
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/index.html" class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="#04101c"/>
+        <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="#1e293b"/>
+        <circle cx="16" cy="16" r="9.4" fill="none" stroke="#00d2ff" stroke-width="3.3"/>
+        <rect x="21.2" y="21.2" width="7" height="7" rx="1.8" fill="#ff5a5a"/>
+      </svg>
+      Quanthevaris
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="nav-principal">
+        <li><a href="/index.html">Accueil</a></li>
+        <li><a href="/guides.html" class="active" aria-current="page">Guides</a></li>
+        <li><a href="/jeux.html">Jeux</a></li>
+        <li><a href="/mentions-legales.html">Mentions légales</a></li>
+        <li><a href="/confidentialite.html">Confidentialité</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-principal">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero hero-small">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg> Guide pratique · Édition Windows</p>
+          <h1>Esquive en Pixels</h1>
+          <p class="hero-subtitle">Apprends à créer ton premier jeu vidéo en Python, pas à pas, sans aucune connaissance préalable.</p>
+          <div class="btn-row">
+            <a href="/assets/pdf/esquive-en-pixels-guide.pdf?v=99512036d045" class="btn btn-download" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Télécharger le guide (PDF)</a>
+            <a href="#lire-en-ligne" class="btn btn-secondary">Lire le PDF en ligne</a>
+          </div>
+          <p class="hero-note">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> 25 pages</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> <span data-jeu-size>0,59</span> Mo</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> Aucun email, aucune inscription</span>
+          </p>
+        </div>
+        <figure class="img-card">
+          <img src="/assets/img/illustration-download.png" width="640" height="640" loading="eager"
+               alt="Illustration : un écran de jeu et un bouton de téléchargement vers le bas représentant le guide PDF.">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <figure class="img-card">
+          <picture>
+            <source srcset="/assets/img/esquive-preview.webp" type="image/webp">
+            <img src="/assets/img/esquive-preview.png" width="800" height="600" loading="lazy" decoding="async"
+                 alt="Aperçu du jeu Esquive en Pixels : un carré cyan contrôlé au clavier évite des carrés rouges.">
+          </picture>
+          <figcaption>Le jeu que tu auras construit à la fin du guide.</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Pour qui ?</p>
+          <h2>Un premier projet en Python</h2>
+          <p>Dans Esquive en Pixels, tu programmes un carré qui se déplace pour éviter un obstacle. Tu utilises Python et la bibliothèque Pygame.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> Aucun prérequis : tout part de zéro, y compris l'installation des logiciels.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> Chaque étape est expliquée en détail, du premier fichier au jeu terminé.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m20 6-11 11-5-5"/></svg> Un code commenté et réutilisable librement (licence MIT).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Sommaire</p>
+        <h2 class="section-title">Ce que contient le guide</h2>
+        <p class="section-lead">25 pages : installation, création du jeu, puis code complet et dépannage.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card card-interactive">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16"/><path d="M4 21h16"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></div>
+          <h3 class="card-title">Préparation</h3>
+          <p class="card-label">Pages 3 à 7</p>
+          <p>Installation de Python, de Visual Studio Code et de l'extension Python, puis vérification que tout fonctionne correctement.</p>
+        </div>
+        <div class="card card-interactive">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></div>
+          <h3 class="card-title">Missions pas à pas</h3>
+          <p class="card-label">Pages 8 à 16</p>
+          <p>Construction progressive du jeu : fenêtre de jeu, déplacement du joueur, apparition des obstacles, gestion des collisions et du score.</p>
+        </div>
+        <div class="card card-interactive">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+          <h3 class="card-title">Référence &amp; dépannage</h3>
+          <p class="card-label">Pages 17 à 25</p>
+          <p>Récapitulatif du code complet, explications des erreurs les plus fréquentes et pistes pour aller plus loin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Fiche technique</p>
+        <h2 class="section-title">Informations pratiques</h2>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Configuration requise et caractéristiques du guide</caption>
+          <thead>
+            <tr><th scope="col">Élément</th><th scope="col">Détail</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Système d'exploitation</th><td>Windows 11 / Windows 10, 64 bits (x86-64)</td></tr>
+            <tr><th scope="row">Langage</th><td>Python 3.13.x (dernière version testée à la date de publication du guide)</td></tr>
+            <tr><th scope="row">Bibliothèque de jeu</th><td>Pygame 2.6.1 (version disponible à la date de publication)</td></tr>
+            <tr><th scope="row">Éditeur de code recommandé</th><td>Visual Studio Code + extension Python (Microsoft)</td></tr>
+            <tr><th scope="row">Format</th><td>PDF, 25 pages, <span data-jeu-size>0,59</span> Mo</td></tr>
+            <tr><th scope="row">Prix</th><td>Gratuit (édition actuelle)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert warning" id="licence">
+        <p><a href="/assets/pdf/LICENCE-MIT.txt" class="btn btn-secondary" download>Télécharger la licence MIT (TXT)</a></p>
+        <p><strong>Licence :</strong> le code source présenté dans ce guide est distribué sous <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a> (libre réutilisation, y compris commerciale, avec mention de la licence).</p>
+        <p style="margin-bottom:0;">Le texte et la maquette du guide restent © 2026 Quanthevaris, tous droits réservés — usage personnel et éducatif autorisé, redistribution ou vente interdites sans accord préalable.</p>
+      </div>
+
+      <div class="alert">
+        <p style="margin-bottom:0;">Python, Visual Studio Code, Pygame, Microsoft et Windows sont des marques déposées de leurs éditeurs respectifs. Ce projet est indépendant et n'est affilié à aucune de ces entreprises.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lire-en-ligne" aria-labelledby="titre-lecteur-pdf">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Lecture dans le navigateur</p>
+        <h2 class="section-title" id="titre-lecteur-pdf">Lire le guide en ligne</h2>
+        <p class="section-lead">Le lecteur PDF intégré au navigateur affiche le document localement ; aucun service de lecture tiers n'est chargé.</p>
+      </div>
+      <iframe class="pdf-reader" src="/assets/pdf/esquive-en-pixels-guide.pdf?v=99512036d045" title="Lecteur PDF du guide Esquive en Pixels, 25 pages" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      <p class="pdf-reader-help">Si le lecteur ne s'affiche pas sur ton appareil, <a href="/assets/pdf/esquive-en-pixels-guide.pdf?v=99512036d045" target="_blank" rel="noopener noreferrer">ouvre le PDF dans un nouvel onglet</a> ou <a href="/assets/pdf/esquive-en-pixels-guide.pdf?v=99512036d045" download>télécharge-le pour le lire avec une application PDF</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="cta-band" style="border:none; background:none; padding:0;">
+        <p class="eyebrow">Le PDF complet</p>
+        <h2>Télécharge le guide complet</h2>
+        <p>Gratuitement, sans inscription ni email à donner. Le PDF reste sur ton ordinateur.</p>
+        <a href="/assets/pdf/esquive-en-pixels-guide.pdf?v=99512036d045" class="btn btn-download" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Télécharger le guide (PDF)</a>
+        <p class="hero-note" style="justify-content:center; margin-top:22px;">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg> Windows 10 / 11</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg> Python + Pygame</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m5.6 5.6 2.1 2.1"/><path d="m16.3 16.3 2.1 2.1"/><path d="m18.4 5.6-2.1 2.1"/><path d="m7.7 16.3-2.1 2.1"/></svg> Débutant complet</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/index.html" class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="#04101c"/>
+        <rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="none" stroke="#1e293b"/>
+        <circle cx="16" cy="16" r="9.4" fill="none" stroke="#00d2ff" stroke-width="3.3"/>
+        <rect x="21.2" y="21.2" width="7" height="7" rx="1.8" fill="#ff5a5a"/>
+      </svg>
+          Quanthevaris
+        </a>
+        <p>Des guides pour apprendre à coder et des jeux pour le plaisir de jouer. Gratuits, sans publicité ni compte.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="footer-nav-titre">
+        <h2 id="footer-nav-titre">Navigation</h2>
+        <ul>
+          <li><a href="/index.html">Accueil</a></li>
+          <li><a href="/guides.html">Guides</a></li>
+          <li><a href="/jeux.html">Jeux à télécharger</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="footer-info-titre">
+        <h2 id="footer-info-titre">Informations</h2>
+        <ul>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/confidentialite.html">Confidentialité</a></li>
+          <li><a href="/assistant-ia.html#actualisation">Guide Assistant IA — édition locale</a></li>
+          <li><a href="/assets/pdf/esquive-en-pixels-guide.pdf?v=99512036d045" download>Télécharger le guide Esquive en Pixels (PDF)</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> Quanthevaris — Publication actuellement non professionnelle et gratuite.</p>
+      <p>Site sans cookie · <a href="/confidentialite.html#audience">Mesure d’audience expliquée</a> · <a href="https://github.com/Quanthevaris/quanthevaris.github.io">Code source du site sur GitHub</a> sous <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a> · <a href="/LICENCES-TIERS.txt" download>Licences des composants</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/script.js"></script>
+<script src="/js/audience.js"></script>
+</body>
+</html>
