@@ -1,4 +1,4 @@
-"""Pixel 2.0 — atelier local Flask + Ollama. © 2026 Quanthevaris, MIT.
+"""Pixel 2.0 — projet local Flask + Ollama. © 2026 Quanthevaris, MIT.
 Lancer : python serveur.py ; ouvrir http://127.0.0.1:5000
 Pas de clé API, pas de téléchargement automatique, pas de serveur public.
 """

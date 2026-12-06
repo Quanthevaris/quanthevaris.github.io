@@ -31,7 +31,7 @@ def synchroniser():
         fiche = re.sub(r'(<meta (?:name|property)="' + key + r'" content=")[^"]*(">)',
                        lambda m: m[1] + titre + m[2], fiche)
     fiche = re.sub(r'(<meta property="og:image:alt" content=")[^"]*(">)',
-                   lambda m: m[1] + 'Pixel, atelier local Python et Ollama — édition 2.0.' + m[2], fiche)
+                   lambda m: m[1] + 'Pixel, projet local Python et Ollama — édition 2.0.' + m[2], fiche)
     schema = re.search(r'<script type="application/ld\+json">(.*?)</script>', fiche, re.S)
     donnees = json.loads(schema[1])
     donnees.update(name='Crée ton assistant IA personnalisé — Python et Ollama',

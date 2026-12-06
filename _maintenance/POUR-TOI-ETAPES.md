@@ -20,14 +20,14 @@ Depuis les fichiers de cette session :
 
 Garde ton ancien PDF comme archive personnelle si tu le souhaites, mais ne le diffuse plus comme guide fonctionnel. Décompresse le nouveau ZIP **dans un dossier neuf sur ton ordinateur**. Ouvre le dossier intérieur `assistant-ia`, celui qui contient `serveur.py` et `LIRE-MOI.md`. N’essaie pas de lancer directement un fichier depuis la fenêtre du ZIP.
 
-Le kit est un atelier distinct : tu n’as pas besoin de recopier son contenu à la racine du dépôt de ton site. Les fichiers de publication sont déjà préparés à leur bonne place dans cette branche.
+Le kit est un projet distinct : tu n’as pas besoin de recopier son contenu à la racine du dépôt de ton site. Les fichiers de publication sont déjà préparés à leur bonne place dans cette branche.
 
 ## 2. Installer ou vérifier Python et Ollama
 
 1. Installe Python 3.11 ou plus récent depuis https://www.python.org/downloads/.
 2. Installe Ollama depuis https://ollama.com/download et ouvre l’application.
 3. Vérifie ses conditions et le système supporté : Windows 10 22H2+, macOS 14+ ou Linux compatible selon sa documentation actuelle.
-4. Prévois de la place : le petit modèle représente environ 1,3 Go, en plus des logiciels. Recommandation de départ de l’atelier : 8 Go de RAM et 10 Go de disque libres, sans garantie de vitesse.
+4. Prévois de la place : le petit modèle représente environ 1,3 Go, en plus des logiciels. Recommandation de départ du projet : 8 Go de RAM et 10 Go de disque libres, sans garantie de vitesse.
 5. Ouvre un nouveau terminal et lance :
 
 ```text
@@ -56,7 +56,7 @@ Emplacement : `%USERPROFILE%\.ollama\server.json` sous Windows ; `~/.ollama/serv
 
 S’il existe déjà, conserve ses autres propriétés et ajoute celle-ci avec une syntaxe JSON valide. Ce fichier se trouve dans le dossier **Ollama**, pas dans le kit. La méthode et l’alternative `OLLAMA_NO_CLOUD=1` sont décrites dans https://docs.ollama.com/faq et au chapitre 4 du guide.
 
-## 4. Installer l’atelier et lancer les tests
+## 4. Installer le projet et lancer les tests
 
 Dans le terminal, place-toi dans le dossier décompressé qui contient `serveur.py`.
 
@@ -149,7 +149,7 @@ Vérifie l’état de la pull request et du déploiement avant de considérer un
 
 ## 9. Vérification restante issue de l’audit : GoatCounter
 
-Cette partie est distincte de l’atelier IA. La configuration du script n’a pas été étendue ni remplacée.
+Cette partie est distincte du projet IA. La configuration du script n’a pas été étendue ni remplacée.
 
 - Dans ton compte privé, confirme Sessions uniquement, autres dimensions désactivées, tableau privé, conservation 365 jours.
 - Conserve les informations du fournisseur justifiant le traitement et l’analyse d’une éventuelle exemption de consentement ; l’absence de cookie ne suffit pas.

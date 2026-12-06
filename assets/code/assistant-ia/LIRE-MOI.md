@@ -1,4 +1,4 @@
-# Pixel — atelier local 2.0 (14 novembre 2026)
+# Pixel — projet local 2.0 (14 novembre 2026)
 
 Deux projets : une adaptation pédagogique d’ELIZA (règles en anglais), puis Pixel
 (Flask + Ollama + modèle local `llama3.2:1b`). Aucun service GitHub Models ni clé API.
@@ -8,17 +8,17 @@ Le guide complet est sur https://quanthevaris.github.io/guide-assistant-ia.html.
 
 - Python 3.11 ou plus récent : https://www.python.org/downloads/.
 - Ollama officiel : https://ollama.com/download. Windows 10 22H2+ / macOS 14+ / Linux
-  compatible selon sa documentation. Prévoir, à titre de recommandation de l’atelier,
+  compatible selon sa documentation. Prévoir, à titre de recommandation du projet,
   8 Go de RAM et 10 Go de disque libres ; ce n’est pas une garantie de vitesse.
 - Modèle : environ 1,3 Go de téléchargement à la date de rédaction, plus la mémoire
   d’exécution. Un petit modèle est limité ; il peut mal répondre en français.
 - Internet pour les installations et le téléchargement initial ; pas pour les
   conversations une fois le modèle local installé. Pas de carte bancaire ni de compte
-  Ollama pour le modèle local de cet atelier. Respecter la licence Llama 3.2 et sa
+  Ollama pour le modèle local de ce projet. Respecter la licence Llama 3.2 et sa
   politique d’utilisation : https://ollama.com/library/llama3.2:1b.
 
 Décompresse entièrement le ZIP dans un nouveau dossier personnel. N’installe pas
-cet atelier dans le dépôt de ton site si tu veux simplement l’utiliser.
+ce projet dans le dépôt de ton site si tu veux simplement l’utiliser.
 
 ## 2. Installer le modèle
 
@@ -39,7 +39,7 @@ Pour désactiver les fonctions cloud d’Ollama : ajoute la propriété
 `"disable_ollama_cloud": true` à son fichier `~/.ollama/server.json` (sous Windows :
 `%USERPROFILE%\.ollama\server.json`), en conservant ses autres propriétés JSON,
 puis quitte et redémarre Ollama. Voir https://docs.ollama.com/faq. Ce réglage se fait
-sur Ollama, pas dans ce dossier. L’atelier ne choisit que des modèles locaux.
+sur Ollama, pas dans ce dossier. L’projet ne choisit que des modèles locaux.
 
 ## 3. Installer Python dans un environnement isolé
 

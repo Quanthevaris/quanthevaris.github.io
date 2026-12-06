@@ -15,14 +15,14 @@
 <meta property="og:title" content="Guide complet : crée ton assistant IA local — Python et Ollama">
 <meta property="og:description" content="Le guide complet en ligne : découvre ELIZA, programme en Python et construis Pixel avec Ollama en local, sans clé API.">
 <meta property="og:url" content="https://quanthevaris.github.io/guide-assistant-ia.html">
-<meta property="og:image" content="https://quanthevaris.github.io/assets/img/og-assistant-ia.png">
+<meta property="og:image" content="https://quanthevaris.github.io/assets/img/og-assistant-ia.png?v=a2993f62703c">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Visuel du guide sur la programmation d'un assistant local avec Python et Ollama.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guide complet : crée ton assistant IA local — Python et Ollama">
 <meta name="twitter:description" content="Le guide complet en ligne pour programmer un assistant local avec Python et Ollama, sans clé API.">
-<meta name="twitter:image" content="https://quanthevaris.github.io/assets/img/og-assistant-ia.png">
+<meta name="twitter:image" content="https://quanthevaris.github.io/assets/img/og-assistant-ia.png?v=a2993f62703c">
 <link rel="icon" href="/favicon.ico">
 <style>@font-face{font-family:Inter;src:url('/assets/fonts/inter-regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url('/assets/fonts/inter-bold.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -177,7 +177,7 @@ ELIZA : Your boyfriend made you come here?</p>
 </ul>
 <h3>2.3 Contexte, personnalité et mémoire</h3>
 <p>Un message de rôle <code>system</code> fournit un cadre : langue, ton, objectif et limites. Un message <code>user</code> représente une demande ; un message <code>assistant</code> représente une réponse antérieure. Le serveur recompose ces messages à chaque appel.</p>
-<p>Dans l’atelier, la conversation n’est pas apprise par le modèle. Elle est simplement renvoyée avec la question suivante. Fermer ou recharger l’onglet fait perdre son contexte. Il n’y a pas de mémoire persistante, de compte ou de base de conversations.</p>
+<p>Dans le projet, la conversation n’est pas apprise par le modèle. Elle est simplement renvoyée avec la question suivante. Fermer ou recharger l’onglet fait perdre son contexte. Il n’y a pas de mémoire persistante, de compte ou de base de conversations.</p>
 <p>L’interface conserve au plus six paires question/réponse. Elle peut en envoyer moins pour rester sous la limite de taille. La fenêtre de contexte du modèle reste limitée à 4 096 tokens dans notre requête ; de longs échanges peuvent donc perdre des détails, même si six tours sont affichés.</p>
 <h3>2.4 Les limites du modèle choisi</h3>
 <p><code>llama3.2:1b</code> est choisi pour la légèreté, pas parce qu’il serait le meilleur modèle en toutes circonstances. Sa fiche annonce le français parmi les langues prises en charge. Il peut néanmoins produire des erreurs de langue, mal suivre une consigne et inventer des faits. Les performances dépendent du processeur, de la RAM, du GPU et des autres logiciels ouverts.</p>
@@ -204,7 +204,7 @@ ELIZA : Your boyfriend made you come here?</p>
 .venv/bin/python -m pip install -r requirements.txt
 </code></pre>
 <p>Pas besoin d’activer l’environnement virtuel : on appelle directement son Python. Il n’est donc pas nécessaire de désactiver une protection de PowerShell. Si Linux signale que <code>venv</code> est absent, installe le paquet <code>python3-venv</code> via le gestionnaire de paquets de ta distribution, puis recommence.</p>
-<p>Le kit a une seule dépendance directe : <code>Flask==3.1.3</code>. Ses dépendances transitives sont installées par pip. Cette version est celle utilisée pour la vérification de l’atelier ; lors d’une mise à jour future, examine les correctifs de sécurité et relance les tests. <strong>Ollama ne s’installe pas avec pip dans ce projet.</strong></p>
+<p>Le kit a une seule dépendance directe : <code>Flask==3.1.3</code>. Ses dépendances transitives sont installées par pip. Cette version est celle utilisée pour la vérification du projet ; lors d’une mise à jour future, examine les correctifs de sécurité et relance les tests. <strong>Ollama ne s’installe pas avec pip dans ce projet.</strong></p>
 <h3>3.3 L’éditeur et les fichiers</h3>
 <p>Tu peux utiliser Visual Studio Code ou un autre éditeur de texte. Enregistre en UTF-8. Sous Windows, affiche les extensions connues pour ne pas créer <code>serveur.py.txt</code>. Ne renomme pas les fichiers du kit au hasard : le serveur sert trois noms précis à l’interface.</p>
 <pre><code class="language-text">assistant-ia/
@@ -244,12 +244,12 @@ ELIZA : Your boyfriend made you come here?</p>
 ollama list
 </code></pre>
 <p>Attends la fin du téléchargement. <code>ollama list</code> doit contenir <strong>exactement</strong> <code>llama3.2:1b</code>. La fiche consultée indique environ 1,3 Go ; garde une marge pour Ollama, Python, les fichiers temporaires et la mémoire d’exécution. Le tag peut évoluer : le vérificateur enregistre le digest du modèle pour identifier ce qui a été essayé.</p>
-<p>La licence des poids est la <strong>Llama 3.2 Community License</strong>, avec une politique d’utilisation acceptable, et non la licence MIT du code de l’atelier. Consulte <a href="https://ollama.com/library/llama3.2:1b">la fiche du modèle et ses licences</a>. Le kit ne redistribue aucun poids et n’accorde aucun droit supplémentaire sur eux.</p>
+<p>La licence des poids est la <strong>Llama 3.2 Community License</strong>, avec une politique d’utilisation acceptable, et non la licence MIT du code du projet. Consulte <a href="https://ollama.com/library/llama3.2:1b">la fiche du modèle et ses licences</a>. Le kit ne redistribue aucun poids et n’accorde aucun droit supplémentaire sur eux.</p>
 <h3>4.3 Démarrer le service si nécessaire</h3>
 <p>L’application Windows/macOS démarre généralement le service. Si l’API est injoignable, ouvre Ollama. Sous Linux, vérifie son service ; si tu lances le binaire manuellement, garde un terminal séparé ouvert avec :</p>
 <pre><code class="language-text">ollama serve
 </code></pre>
-<p>Si tu obtiens « address already in use » sur le port 11434, une instance tourne peut-être déjà. Ne lance pas une boucle de redémarrage et ne change pas le port de l’atelier : vérifie d’abord l’instance existante.</p>
+<p>Si tu obtiens « address already in use » sur le port 11434, une instance tourne peut-être déjà. Ne lance pas une boucle de redémarrage et ne change pas le port du projet : vérifie d’abord l’instance existante.</p>
 <p><strong>Sécurité :</strong> conserve l’écoute locale par défaut. Ne configure pas <code>OLLAMA_HOST=0.0.0.0</code>, ne crée pas de tunnel public et n’ouvre pas le port 11434 dans ton routeur pour suivre ce guide. L’API locale n’est pas une API publique authentifiée.</p>
 <h3>4.4 Désactiver les fonctionnalités cloud</h3>
 <p>Ollama propose aussi des fonctionnalités distantes. Le présent parcours utilise seulement les modèles locaux autorisés dans <code>MODELES</code> du serveur. Pour renforcer ce choix, la <a href="https://docs.ollama.com/faq">FAQ officielle</a> décrit le mode local uniquement.</p>
@@ -336,7 +336,7 @@ Flask renvoie {&quot;reponse&quot;: &quot;…&quot;, &quot;modele&quot;: &quot;l
 </code></pre>
 <p>Ce script contacte réellement l’API Ollama locale. Il vérifie la présence du modèle puis demande une courte salutation en français. Il n’utilise pas les réponses simulées des tests. En cas de réussite, il affiche <code>INFERENCE LOCALE REELLE OK</code> et crée, si demandé, un rapport avec version Python, version Ollama, système, digest du modèle et réponse à la question de test.</p>
 <p>Si le script échoue, consulte le dépannage avant de continuer. Lis aussi la réponse obtenue : une réponse non vide peut être fausse. Un petit modèle peut être imprécis. Le fichier <code>validation-locale.json</code> est ignoré par Git ; il ne contient que le test fixe, pas tes conversations personnelles. Tu peux le garder pour identifier la configuration essayée.</p>
-<h3>6.3 Lancer le serveur de l’atelier</h3>
+<h3>6.3 Lancer le serveur du projet</h3>
 <p><strong>PowerShell Windows :</strong></p>
 <pre><code class="language-powershell">.\.venv\Scripts\python.exe serveur.py
 </code></pre>
@@ -372,12 +372,12 @@ Flask renvoie {&quot;reponse&quot;: &quot;…&quot;, &quot;modele&quot;: &quot;l
 <p>Le premier calcul peut être lent, car les poids sont chargés en mémoire. Le serveur attend jusqu’à 180 secondes et l’interface jusqu’à 200 secondes. Un abandon du navigateur n’arrête pas nécessairement le calcul déjà lancé dans Ollama. Attends, puis utilise au besoin <code>ollama stop llama3.2:1b</code> avant de réessayer.</p>
 <h3>6.6 Arrêter et redémarrer</h3>
 <ul>
-<li><code>Ctrl+C</code> dans le terminal de Flask arrête l’atelier, pas forcément Ollama.</li>
+<li><code>Ctrl+C</code> dans le terminal de Flask arrête le projet, pas forcément Ollama.</li>
 <li>Fermer l’onglet efface l’historique de l’interface ; ne le confonds pas avec la mémoire de ton navigateur ou les journaux d’autres logiciels.</li>
 <li><code>ollama ps</code> montre les modèles chargés ; <code>ollama stop llama3.2:1b</code> décharge celui-ci.</li>
 <li><code>ollama rm llama3.2:1b</code> supprime son téléchargement si tu veux libérer de l’espace. Tu devras le retélécharger pour le réutiliser.</li>
 </ul>
-<p>Le serveur intégré à Flask est ici un outil d’atelier local. Il n’a ni authentification utilisateur ni infrastructure de production. <strong>Ne le rends pas accessible sur Internet.</strong></p></section>
+<p>Le serveur intégré à Flask est ici un outil de projet local. Il n’a ni authentification utilisateur ni infrastructure de production. <strong>Ne le rends pas accessible sur Internet.</strong></p></section>
 <section class="chapitre" id="ch7"><h2>7. Personnaliser Pixel</h2>
 <h3>7.1 Choisir un rôle et un ton</h3>
 <p>La constante <code>PERSONA</code> dans <code>serveur.py</code> définit Pixel : assistant pédagogique, réponse française et brève, limites clairement formulées. Modifie ce texte dans une copie, enregistre, puis <strong>arrête et relance Flask</strong>. Le mode debug et le rechargement automatique sont désactivés volontairement.</p>
@@ -415,7 +415,7 @@ N’affirme pas avoir exécuté le code ou consulté Internet.
 <section class="chapitre" id="ch8"><h2>8. Partager le code et publier la démo ELIZA</h2>
 <h3>8.1 GitHub est facultatif pour l’exécution</h3>
 <p>Git enregistre l’histoire d’un dossier ; GitHub héberge des dépôts et des services autour de ce code. Aucun compte n’est nécessaire pour lancer ELIZA ou Pixel sur ton ordinateur. Pour partager le projet, crée un compte GitHub, sécurise-le avec une authentification à deux facteurs et suis la procédure officielle d’authentification de Git ou de GitHub Desktop. Ce guide ne te demande pas de créer un jeton d’inférence.</p>
-<p>Si tu as déjà suivi l’ancienne édition, le jeton créé pour GitHub Models n’est plus utile à cet atelier. Tu peux le révoquer dans les paramètres GitHub. Vérifie d’abord qu’aucun autre projet légitime ne l’utilise ; ne copie pas sa valeur dans une capture, un message ou un dépôt.</p>
+<p>Si tu as déjà suivi l’ancienne édition, le jeton créé pour GitHub Models n’est plus utile à ce projet. Tu peux le révoquer dans les paramètres GitHub. Vérifie d’abord qu’aucun autre projet légitime ne l’utilise ; ne copie pas sa valeur dans une capture, un message ou un dépôt.</p>
 <h3>8.2 Préparer le dépôt</h3>
 <p>Travaille dans un nouveau dépôt personnel, distinct du dépôt du site Quanthevaris. Le kit inclut un <code>.gitignore</code> pour exclure <code>.venv</code>, les caches, les fichiers <code>.env</code> et le rapport local de validation. Ces exclusions n’effacent pas un fichier déjà versionné.</p>
 <p>Si tu utilises Git en ligne de commande après l’avoir installé :</p>
@@ -423,7 +423,7 @@ N’affirme pas avoir exécuté le code ou consulté Internet.
 git status
 # Après vérification qu’aucun secret ni dossier .venv n’apparaît :
 git add .
-git commit -m &quot;Premier atelier ELIZA et Pixel local&quot;
+git commit -m &quot;Premier projet ELIZA et Pixel local&quot;
 </code></pre>
 <p>Configure ton identité Git si l’outil le demande. Relis les fichiers proposés à l’enregistrement avant de publier. Un secret exposé doit être révoqué ; l’effacer du dernier fichier ne le retire pas de l’historique.</p>
 <h3>8.3 Tester sans télécharger un modèle dans Actions</h3>
@@ -829,14 +829,14 @@ validation-locale.json
 <h3>connaissances.txt</h3>
 <pre><code class="language-text">Quanthevaris publie gratuitement des guides et des jeux sur quanthevaris.github.io.
 Esquive en Pixels permet de découvrir Python et Pygame à travers un jeu en 2D.
-Le présent atelier propose une adaptation pédagogique d’ELIZA et Pixel, un assistant local.
+Le présent projet propose une adaptation pédagogique d’ELIZA et Pixel, un assistant local.
 Pixel utilise Ollama et un modèle téléchargé sur l’ordinateur de son utilisateur.
 GitHub Pages héberge des pages statiques, pas le serveur Flask ni Ollama.
 Ces repères sont un petit contexte fourni au modèle, pas un moteur de recherche ni un vrai RAG.
 </code></pre>
 <h3>serveur.py</h3>
 <p>Le serveur écoute seulement sur <code>127.0.0.1:5000</code>, conserve le mode debug désactivé et contacte Ollama sur <code>127.0.0.1:11434</code>. Le code est pédagogique, pas un service public prêt à déployer.</p>
-<pre><code class="language-text">&quot;&quot;&quot;Pixel 2.0 — atelier local Flask + Ollama. © 2026 Quanthevaris, MIT.
+<pre><code class="language-text">&quot;&quot;&quot;Pixel 2.0 — projet local Flask + Ollama. © 2026 Quanthevaris, MIT.
 Lancer : python serveur.py ; ouvrir http://127.0.0.1:5000
 Pas de clé API, pas de téléchargement automatique, pas de serveur public.
 &quot;&quot;&quot;
@@ -1018,7 +1018,7 @@ if __name__ == &quot;__main__&quot;:
     app.run(host=&quot;127.0.0.1&quot;, port=5000, debug=False, use_reloader=False)
 </code></pre></section>
 <section class="chapitre" id="annexe-interface"><h2>Annexe D — L’interface complète</h2>
-<p>Les trois fichiers ci-dessous sont servis par Flask sur la même origine que <code>/api/chat</code>. Les chemins absolus commencent par <code>/</code> parce que le serveur local sert l’atelier à sa racine. Ce choix n’est pas une recette d’hébergement GitHub Pages pour Pixel.</p>
+<p>Les trois fichiers ci-dessous sont servis par Flask sur la même origine que <code>/api/chat</code>. Les chemins absolus commencent par <code>/</code> parce que le serveur local sert le projet à sa racine. Ce choix n’est pas une recette d’hébergement GitHub Pages pour Pixel.</p>
 <h3>assistant.html</h3>
 <pre><code class="language-text">&lt;!doctype html&gt;
 &lt;html lang=&quot;fr&quot;&gt;
@@ -1030,9 +1030,9 @@ if __name__ == &quot;__main__&quot;:
 &lt;script src=&quot;/assistant.js&quot; defer&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;main class=&quot;atelier&quot;&gt;
+&lt;main class=&quot;projet&quot;&gt;
   &lt;header&gt;
-    &lt;div class=&quot;marque&quot;&gt;&lt;span class=&quot;logo&quot; aria-hidden=&quot;true&quot;&gt;Q&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Quanthevaris &lt;span class=&quot;edition&quot;&gt;ATELIER 02&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;marque&quot;&gt;&lt;span class=&quot;logo&quot; aria-hidden=&quot;true&quot;&gt;Q&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Quanthevaris &lt;span class=&quot;edition&quot;&gt;PROJET 02&lt;/span&gt;&lt;/div&gt;
     &lt;p class=&quot;surtitre&quot;&gt;PYTHON + OLLAMA · SUR TON ORDINATEUR&lt;/p&gt;
     &lt;div class=&quot;titre&quot;&gt;&lt;h1&gt;Fais connaissance&lt;br&gt;avec &lt;em&gt;Pixel.&lt;/em&gt;&lt;/h1&gt;&lt;span class=&quot;puce&quot;&gt;IA LOCALE&lt;/span&gt;&lt;/div&gt;
     &lt;p class=&quot;intro&quot;&gt;Un assistant pour apprendre, expérimenter et comprendre.&lt;br&gt;Pas un humain. Pas une source infaillible.&lt;/p&gt;
@@ -1046,7 +1046,7 @@ if __name__ == &quot;__main__&quot;:
     &lt;form id=&quot;form&quot;&gt;
       &lt;label class=&quot;visually-hidden&quot; for=&quot;texte&quot;&gt;Ton message à Pixel&lt;/label&gt;
       &lt;div class=&quot;saisie&quot;&gt;&lt;input id=&quot;texte&quot; name=&quot;message&quot; maxlength=&quot;2000&quot; placeholder=&quot;Par exemple : à quoi sert une boucle en Python ?&quot; autocomplete=&quot;off&quot; required&gt;&lt;button id=&quot;envoyer&quot; type=&quot;submit&quot;&gt;Envoyer &lt;span aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
-      &lt;p class=&quot;aide&quot;&gt;Historique limité à 6 échanges, en mémoire dans cet onglet. Aucun enregistrement par l’atelier.&lt;/p&gt;
+      &lt;p class=&quot;aide&quot;&gt;Historique limité à 6 échanges, en mémoire dans cet onglet. Aucun enregistrement par le projet.&lt;/p&gt;
     &lt;/form&gt;
   &lt;/section&gt;
   &lt;footer&gt;&lt;span&gt;Crée ton assistant IA · Édition locale 2.0&lt;/span&gt;&lt;span&gt;Vérifie toujours les réponses importantes.&lt;/span&gt;&lt;/footer&gt;
@@ -1144,7 +1144,7 @@ verifier();
 
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 80% 0%,#06314466,transparent 55%),var(--fond);color:var(--texte);font:15px/1.6 system-ui,sans-serif}
-.atelier{width:min(100% - 40px,880px);margin:32px auto}
+.projet{width:min(100% - 40px,880px);margin:32px auto}
 .marque{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
 .logo{position:relative;color:var(--cyan);border:1px solid #214357;border-radius:8px;padding:0 7px;font-size:25px;line-height:34px}
 .logo span{position:absolute;width:6px;height:6px;border-radius:2px;background:#ff5a5a;right:4px;bottom:5px}
@@ -1181,7 +1181,7 @@ button:disabled{opacity:.5;cursor:wait}
 .aide{font-size:9px;color:var(--discret);margin:10px 0 0}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--discret);font-size:10px;margin:18px 0}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:500px){.atelier{width:calc(100% - 28px);margin:20px auto}
+@media(max-width:500px){.projet{width:calc(100% - 28px);margin:20px auto}
 .barre{padding:12px}
 .secondaire{display:none}
 #chat{padding:16px;min-height:150px}
@@ -1429,7 +1429,7 @@ jobs:
 </tr>
 <tr>
 <td>Le port 5000 est occupé</td>
-<td>Arrête l’ancien atelier. Sur macOS, vérifie aussi les fonctions système qui utilisent ce port. Ne change pas seulement <code>app.run</code> : les protections d’hôte devraient être adaptées et retestées ensemble.</td>
+<td>Arrête l’ancien projet. Sur macOS, vérifie aussi les fonctions système qui utilisent ce port. Ne change pas seulement <code>app.run</code> : les protections d’hôte devraient être adaptées et retestées ensemble.</td>
 </tr>
 <tr>
 <td>La page ouverte en double-clic ne fonctionne pas</td>
@@ -1437,7 +1437,7 @@ jobs:
 </tr>
 <tr>
 <td>Erreur 403</td>
-<td>Utilise l’URL locale exacte. N’intègre pas l’atelier dans un cadre, une page publique ou un tunnel ; l’origine ou l’hôte est refusé.</td>
+<td>Utilise l’URL locale exacte. N’intègre pas le projet dans un cadre, une page publique ou un tunnel ; l’origine ou l’hôte est refusé.</td>
 </tr>
 <tr>
 <td>Erreur 400 ou 415</td>
@@ -1492,7 +1492,7 @@ jobs:
 <thead>
 <tr>
 <th>Mot</th>
-<th>Définition dans cet atelier</th>
+<th>Définition dans ce projet</th>
 </tr>
 </thead>
 <tbody>
@@ -1538,7 +1538,7 @@ jobs:
 </tr>
 <tr>
 <td>Historique</td>
-<td>Messages récents renvoyés au modèle, sans apprentissage permanent dans cet atelier.</td>
+<td>Messages récents renvoyés au modèle, sans apprentissage permanent dans ce projet.</td>
 </tr>
 <tr>
 <td>Inférence</td>

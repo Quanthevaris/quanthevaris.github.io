@@ -102,7 +102,7 @@ Un LLM (*Large Language Model*) contient des paramètres appris sur de grandes q
 
 Un message de rôle `system` fournit un cadre : langue, ton, objectif et limites. Un message `user` représente une demande ; un message `assistant` représente une réponse antérieure. Le serveur recompose ces messages à chaque appel.
 
-Dans l’atelier, la conversation n’est pas apprise par le modèle. Elle est simplement renvoyée avec la question suivante. Fermer ou recharger l’onglet fait perdre son contexte. Il n’y a pas de mémoire persistante, de compte ou de base de conversations.
+Dans le projet, la conversation n’est pas apprise par le modèle. Elle est simplement renvoyée avec la question suivante. Fermer ou recharger l’onglet fait perdre son contexte. Il n’y a pas de mémoire persistante, de compte ou de base de conversations.
 
 L’interface conserve au plus six paires question/réponse. Elle peut en envoyer moins pour rester sous la limite de taille. La fenêtre de contexte du modèle reste limitée à 4 096 tokens dans notre requête ; de longs échanges peuvent donc perdre des détails, même si six tours sont affichés.
 
@@ -155,7 +155,7 @@ python3 -m venv .venv
 
 Pas besoin d’activer l’environnement virtuel : on appelle directement son Python. Il n’est donc pas nécessaire de désactiver une protection de PowerShell. Si Linux signale que `venv` est absent, installe le paquet `python3-venv` via le gestionnaire de paquets de ta distribution, puis recommence.
 
-Le kit a une seule dépendance directe : `Flask==3.1.3`. Ses dépendances transitives sont installées par pip. Cette version est celle utilisée pour la vérification de l’atelier ; lors d’une mise à jour future, examine les correctifs de sécurité et relance les tests. **Ollama ne s’installe pas avec pip dans ce projet.**
+Le kit a une seule dépendance directe : `Flask==3.1.3`. Ses dépendances transitives sont installées par pip. Cette version est celle utilisée pour la vérification du projet ; lors d’une mise à jour future, examine les correctifs de sécurité et relance les tests. **Ollama ne s’installe pas avec pip dans ce projet.**
 
 ## 3.3 L’éditeur et les fichiers
 
@@ -220,7 +220,7 @@ ollama list
 
 Attends la fin du téléchargement. `ollama list` doit contenir **exactement** `llama3.2:1b`. La fiche consultée indique environ 1,3 Go ; garde une marge pour Ollama, Python, les fichiers temporaires et la mémoire d’exécution. Le tag peut évoluer : le vérificateur enregistre le digest du modèle pour identifier ce qui a été essayé.
 
-La licence des poids est la **Llama 3.2 Community License**, avec une politique d’utilisation acceptable, et non la licence MIT du code de l’atelier. Consulte [la fiche du modèle et ses licences](https://ollama.com/library/llama3.2:1b). Le kit ne redistribue aucun poids et n’accorde aucun droit supplémentaire sur eux.
+La licence des poids est la **Llama 3.2 Community License**, avec une politique d’utilisation acceptable, et non la licence MIT du code du projet. Consulte [la fiche du modèle et ses licences](https://ollama.com/library/llama3.2:1b). Le kit ne redistribue aucun poids et n’accorde aucun droit supplémentaire sur eux.
 
 ## 4.3 Démarrer le service si nécessaire
 
@@ -230,7 +230,7 @@ L’application Windows/macOS démarre généralement le service. Si l’API est
 ollama serve
 ```
 
-Si tu obtiens « address already in use » sur le port 11434, une instance tourne peut-être déjà. Ne lance pas une boucle de redémarrage et ne change pas le port de l’atelier : vérifie d’abord l’instance existante.
+Si tu obtiens « address already in use » sur le port 11434, une instance tourne peut-être déjà. Ne lance pas une boucle de redémarrage et ne change pas le port du projet : vérifie d’abord l’instance existante.
 
 **Sécurité :** conserve l’écoute locale par défaut. Ne configure pas `OLLAMA_HOST=0.0.0.0`, ne crée pas de tunnel public et n’ouvre pas le port 11434 dans ton routeur pour suivre ce guide. L’API locale n’est pas une API publique authentifiée.
 
@@ -373,7 +373,7 @@ Ce script contacte réellement l’API Ollama locale. Il vérifie la présence d
 
 Si le script échoue, consulte le dépannage avant de continuer. Lis aussi la réponse obtenue : une réponse non vide peut être fausse. Un petit modèle peut être imprécis. Le fichier `validation-locale.json` est ignoré par Git ; il ne contient que le test fixe, pas tes conversations personnelles. Tu peux le garder pour identifier la configuration essayée.
 
-## 6.3 Lancer le serveur de l’atelier
+## 6.3 Lancer le serveur du projet
 
 **PowerShell Windows :**
 
@@ -425,12 +425,12 @@ Le premier calcul peut être lent, car les poids sont chargés en mémoire. Le s
 
 ## 6.6 Arrêter et redémarrer
 
-- `Ctrl+C` dans le terminal de Flask arrête l’atelier, pas forcément Ollama.
+- `Ctrl+C` dans le terminal de Flask arrête le projet, pas forcément Ollama.
 - Fermer l’onglet efface l’historique de l’interface ; ne le confonds pas avec la mémoire de ton navigateur ou les journaux d’autres logiciels.
 - `ollama ps` montre les modèles chargés ; `ollama stop llama3.2:1b` décharge celui-ci.
 - `ollama rm llama3.2:1b` supprime son téléchargement si tu veux libérer de l’espace. Tu devras le retélécharger pour le réutiliser.
 
-Le serveur intégré à Flask est ici un outil d’atelier local. Il n’a ni authentification utilisateur ni infrastructure de production. **Ne le rends pas accessible sur Internet.**
+Le serveur intégré à Flask est ici un outil de projet local. Il n’a ni authentification utilisateur ni infrastructure de production. **Ne le rends pas accessible sur Internet.**
 
 <!-- section:ch7 -->
 # 7. Personnaliser Pixel
@@ -503,7 +503,7 @@ La voix n’est pas implémentée non plus. Certaines fonctions vocales de navig
 
 Git enregistre l’histoire d’un dossier ; GitHub héberge des dépôts et des services autour de ce code. Aucun compte n’est nécessaire pour lancer ELIZA ou Pixel sur ton ordinateur. Pour partager le projet, crée un compte GitHub, sécurise-le avec une authentification à deux facteurs et suis la procédure officielle d’authentification de Git ou de GitHub Desktop. Ce guide ne te demande pas de créer un jeton d’inférence.
 
-Si tu as déjà suivi l’ancienne édition, le jeton créé pour GitHub Models n’est plus utile à cet atelier. Tu peux le révoquer dans les paramètres GitHub. Vérifie d’abord qu’aucun autre projet légitime ne l’utilise ; ne copie pas sa valeur dans une capture, un message ou un dépôt.
+Si tu as déjà suivi l’ancienne édition, le jeton créé pour GitHub Models n’est plus utile à ce projet. Tu peux le révoquer dans les paramètres GitHub. Vérifie d’abord qu’aucun autre projet légitime ne l’utilise ; ne copie pas sa valeur dans une capture, un message ou un dépôt.
 
 ## 8.2 Préparer le dépôt
 
@@ -516,7 +516,7 @@ git init
 git status
 # Après vérification qu’aucun secret ni dossier .venv n’apparaît :
 git add .
-git commit -m "Premier atelier ELIZA et Pixel local"
+git commit -m "Premier projet ELIZA et Pixel local"
 ```
 
 Configure ton identité Git si l’outil le demande. Relis les fichiers proposés à l’enregistrement avant de publier. Un secret exposé doit être révoqué ; l’effacer du dernier fichier ne le retire pas de l’historique.
@@ -668,7 +668,7 @@ Le serveur écoute seulement sur `127.0.0.1:5000`, conserve le mode debug désac
 <!-- section:annexe-interface -->
 # Annexe D — L’interface complète
 
-Les trois fichiers ci-dessous sont servis par Flask sur la même origine que `/api/chat`. Les chemins absolus commencent par `/` parce que le serveur local sert l’atelier à sa racine. Ce choix n’est pas une recette d’hébergement GitHub Pages pour Pixel.
+Les trois fichiers ci-dessous sont servis par Flask sur la même origine que `/api/chat`. Les chemins absolus commencent par `/` parce que le serveur local sert le projet à sa racine. Ce choix n’est pas une recette d’hébergement GitHub Pages pour Pixel.
 
 ## assistant.html
 
@@ -716,9 +716,9 @@ Cette recette suppose que le kit constitue la racine de ton dépôt personnel. E
 | `ollama list` ne montre pas `llama3.2:1b` | Termine `ollama pull llama3.2:1b`. Un modèle de nom voisin ne suffit pas. |
 | Le diagnostic dit qu’Ollama est injoignable | Démarre l’application ou son service. Vérifie le port local 11434. Sous Linux, consulte sa documentation de service. |
 | `address already in use`, port 11434 | Ollama est peut-être déjà lancé ; vérifie avant de démarrer une autre instance. |
-| Le port 5000 est occupé | Arrête l’ancien atelier. Sur macOS, vérifie aussi les fonctions système qui utilisent ce port. Ne change pas seulement `app.run` : les protections d’hôte devraient être adaptées et retestées ensemble. |
+| Le port 5000 est occupé | Arrête l’ancien projet. Sur macOS, vérifie aussi les fonctions système qui utilisent ce port. Ne change pas seulement `app.run` : les protections d’hôte devraient être adaptées et retestées ensemble. |
 | La page ouverte en double-clic ne fonctionne pas | Lance `serveur.py`, puis ouvre `http://127.0.0.1:5000`, pas `assistant.html` en fichier local. |
-| Erreur 403 | Utilise l’URL locale exacte. N’intègre pas l’atelier dans un cadre, une page publique ou un tunnel ; l’origine ou l’hôte est refusé. |
+| Erreur 403 | Utilise l’URL locale exacte. N’intègre pas le projet dans un cadre, une page publique ou un tunnel ; l’origine ou l’hôte est refusé. |
 | Erreur 400 ou 415 | Corps JSON ou historique invalide, ou type incorrect. Utilise l’interface fournie ; ne contourne pas les validations. |
 | Erreur 413 | Corps de requête trop gros. Démarre une nouvelle discussion et envoie un message plus court. |
 | Erreur 429 | Une génération est déjà en cours dans le serveur local. Attends sa fin ; ce n’est pas un quota d’API payante. |
@@ -738,7 +738,7 @@ Repars du nouveau kit dans un dossier neuf, sans réutiliser les anciennes dépe
 <!-- section:glossaire -->
 # Glossaire
 
-| Mot | Définition dans cet atelier |
+| Mot | Définition dans ce projet |
 | --- | --- |
 | API | Interface par laquelle un programme communique avec un autre. Celle d’Ollama est ici locale. |
 | Boucle locale | Adresse `127.0.0.1` ou `localhost` : l’ordinateur qui émet la requête, pas un serveur public. |
@@ -750,7 +750,7 @@ Repars du nouveau kit dans un dossier neuf, sans réutiliser les anciennes dépe
 | GitHub Actions | Exécution de workflows, par exemple les tests sans modèle du kit. |
 | GitHub Pages | Hébergement de fichiers statiques, pas d’un serveur Python ou d’un modèle. |
 | Hallucination | Réponse plausible mais erronée ou inventée. |
-| Historique | Messages récents renvoyés au modèle, sans apprentissage permanent dans cet atelier. |
+| Historique | Messages récents renvoyés au modèle, sans apprentissage permanent dans ce projet. |
 | Inférence | Calcul d’une réponse à partir de poids déjà appris et du contexte fourni. |
 | LLM | Modèle de langage qui génère des tokens à partir d’un contexte. |
 | Modèle local | Poids téléchargés et exécutés sur l’ordinateur, distincts des fonctionnalités cloud d’un fournisseur. |

@@ -1,6 +1,6 @@
 # quanthevaris.github.io
 
-Site statique de **Quanthevaris**, atelier indépendant de création numérique. Il présente des
+Site statique de **Quanthevaris**, créateur indépendant de projets numériques. Il présente des
 jeux à télécharger (Windows pour toute la sélection ; MIRRORYN aussi sous Linux), des projets
 logiciels et trois guides pour apprendre à programmer. Les contenus actuellement publiés sont
 gratuits. Le site est publié via GitHub Pages, sans dépendance à l'exécution ni cookie ; une
@@ -9,7 +9,7 @@ mesure d'audience agrégée GoatCounter, sans profil individuel, est configurée
 ## Structure
 
 ```
-├── index.html                  Accueil et présentation de l'atelier
+├── index.html                  Accueil et présentation de l'projet
 ├── jeux.html                   Catalogue des cinq jeux (MIRRORYN, FISSION ARENA et trilogie SLEEP)
 ├── guides.html                 Bibliothèque des trois guides
 ├── mirroryn.html               Fiche MIRRORYN — Cellule 01 (Windows/Linux, commandes, empreintes)
@@ -44,8 +44,8 @@ mesure d'audience agrégée GoatCounter, sans profil individuel, est configurée
 └── .github/workflows/          Vérifications et fabrication des exécutables (GitHub Actions)
 ```
 
-Les rubriques « Carnet » et « Atelier » ne sont pas publiées : aucun contenu correspondant
-n'existe dans ce dépôt. La présentation de l'atelier est sur la page d'accueil.
+La rubrique « Carnet » n’est pas publiée : aucun contenu correspondant
+n'existe dans ce dépôt. La présentation de l'projet est sur la page d'accueil.
 
 ## Publier une version de MIRRORYN
 

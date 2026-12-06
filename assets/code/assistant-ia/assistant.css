@@ -4,7 +4,7 @@
 
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 80% 0%,#06314466,transparent 55%),var(--fond);color:var(--texte);font:15px/1.6 system-ui,sans-serif}
-.atelier{width:min(100% - 40px,880px);margin:32px auto}
+.projet{width:min(100% - 40px,880px);margin:32px auto}
 .marque{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
 .logo{position:relative;color:var(--cyan);border:1px solid #214357;border-radius:8px;padding:0 7px;font-size:25px;line-height:34px}
 .logo span{position:absolute;width:6px;height:6px;border-radius:2px;background:#ff5a5a;right:4px;bottom:5px}
@@ -41,7 +41,7 @@ button:disabled{opacity:.5;cursor:wait}
 .aide{font-size:9px;color:var(--discret);margin:10px 0 0}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--discret);font-size:10px;margin:18px 0}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:500px){.atelier{width:calc(100% - 28px);margin:20px auto}
+@media(max-width:500px){.projet{width:calc(100% - 28px);margin:20px auto}
 .barre{padding:12px}
 .secondaire{display:none}
 #chat{padding:16px;min-height:150px}

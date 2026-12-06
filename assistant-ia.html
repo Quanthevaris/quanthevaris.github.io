@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-N4MXprFHAozT0we87/KIk+hGtIJInUNZQIXF4hyiSR4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; worker-src 'self'; form-action 'none'; frame-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-N4MXprFHAozT0we87/KIk+hGtIJInUNZQIXF4hyiSR4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; worker-src 'self'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crée ton assistant IA local — Python et Ollama | Quanthevaris</title>
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://quanthevaris.github.io/assets/img/og-assistant-ia.png?v=a2993f62703c">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pixel, atelier local Python et Ollama — édition 2.0.">
+<meta property="og:image:alt" content="Pixel, projet local Python et Ollama — édition 2.0.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Crée ton assistant IA local — Python et Ollama | Quanthevaris">
 <meta name="twitter:description" content="Édition locale 2.0 : ELIZA puis Pixel avec Python et Ollama. PDF et kit gratuits, sans clé API. Tests du code inclus ; modèle à valider sur ton ordinateur.">
@@ -108,17 +108,16 @@
           <h1>Crée ton assistant IA personnalisé</h1>
           <p class="hero-subtitle">D’ELIZA à Pixel : comprends les chatbots, programme en Python et fais tourner un modèle sur ton ordinateur. Sans clé API, avec un kit de code complet.</p>
           <div class="btn-row">
-            <a href="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" class="btn btn-download" download>Télécharger le guide (PDF)</a>
+            <a href="/assets/pdf/assistant-ia-guide.pdf?v=fc542fc10f3b" class="btn btn-download" download>Télécharger le guide (PDF)</a>
             <a href="/assets/code/assistant-ia-kit.zip" class="btn btn-secondary" download>Kit de code (ZIP)</a>
           </div>
-          <p><a class="btn btn-secondary" href="#lire-en-ligne">Lire le PDF en ligne</a></p>
-          <p class="hero-note"><span><span data-ia-pages>50</span> pages</span><span>PDF · 0,57 Mo</span><span>Code MIT</span><span>Aucun compte pour le parcours local</span></p>
+          <p class="hero-note"><span><span data-ia-pages>50</span> pages</span><span>Code MIT</span><span>Aucun compte pour le parcours local</span></p>
           <p><a href="/guide-assistant-ia.html">Lire le guide en ligne →</a></p>
         </div>
         <figure class="img-card">
           <picture>
             <source srcset="/assets/img/assistant-ia-preview.webp?v=560b8bf04991" type="image/webp">
-            <img src="/assets/img/assistant-ia-preview.png?v=4e676928e8e9" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" alt="Interface de Pixel, l’atelier local Python et Ollama : panneau de conversation bleu nuit, accents cyan, bouton Nouvelle discussion.">
+            <img src="/assets/img/assistant-ia-preview.png?v=4e676928e8e9" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" alt="Interface de Pixel, le projet local Python et Ollama : panneau de conversation bleu nuit, accents cyan, bouton Nouvelle discussion.">
           </picture>
           <figcaption>Interface de Pixel sans conversation. Le diagnostic affiché est simulé.</figcaption>
         </figure>
@@ -155,7 +154,7 @@
         <thead><tr><th scope="col">Élément</th><th scope="col">Détail</th></tr></thead>
         <tbody>
           <tr><th scope="row">Système</th><td>Windows 10 22H2 ou plus récent, macOS 14 ou plus récent, ou Linux compatible avec Ollama. Vérifie ses exigences actuelles.</td></tr>
-          <tr><th scope="row">Python</th><td>3.11 ou plus récent ; Flask 3.1.3 pour l’atelier.</td></tr>
+          <tr><th scope="row">Python</th><td>3.11 ou plus récent ; Flask 3.1.3 pour le projet.</td></tr>
           <tr><th scope="row">Matériel</th><td>Recommandation de départ : 8 Go de RAM et 10 Go de disque libres. Pas de garantie de vitesse ; ELIZA reste utilisable sans modèle.</td></tr>
           <tr><th scope="row">Téléchargement du modèle</th><td>Environ 1,3 Go pour <code>llama3.2:1b</code> à la date de rédaction, en plus des logiciels. Internet pour l’installation ; inférence locale ensuite.</td></tr>
           <tr><th scope="row">Compte et coût</th><td>Aucun compte requis pour le modèle local choisi. Pas de facturation d’API ; matériel, électricité et accès Internet restent à ta charge. GitHub est facultatif pour partager.</td></tr>
@@ -167,19 +166,7 @@
         <p>Le code des projets est sous <a href="/assets/pdf/LICENCE-MIT.txt" download>licence MIT (TXT)</a>. Le texte et la maquette du guide sont © 2026 Quanthevaris, tous droits réservés ; usage personnel et éducatif autorisé. Ollama, Flask et les poids du modèle gardent leurs propres licences, notamment la <a href="/assets/licences/LLAMA-3.2-LICENCE.txt" download>licence Llama 3.2 et sa politique d’utilisation (TXT)</a>. Aucun modèle n’est inclus dans le kit.</p>
         <p>Projet indépendant, sans affiliation avec les éditeurs des logiciels cités. Les réponses du modèle peuvent être fausses ; ne les utilise pas comme avis professionnel.</p>
       </div>
-      <div class="alert note" id="archive"><h3>Tu viens de l’ancienne édition ?</h3><p>Repars du nouveau kit dans un dossier neuf. Ne conserve pas l’ancienne configuration API et ne crée pas de nouveau jeton pour cet atelier. Si ton ancien jeton n’a plus d’autre usage, révoque-le. <a href="/guide-assistant-ia.html#depannage">Lire la procédure de migration et le dépannage</a>.</p></div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="lire-en-ligne" aria-labelledby="titre-lecteur-pdf">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Lecture dans le navigateur</p>
-        <h2 class="section-title" id="titre-lecteur-pdf">Lire le guide PDF en ligne</h2>
-        <p class="section-lead">Le lecteur PDF intégré au navigateur affiche le document localement ; aucun service de lecture tiers n'est chargé. Le guide HTML complet reste aussi disponible <a href="/guide-assistant-ia.html">sur sa page dédiée</a>.</p>
-      </div>
-      <iframe class="pdf-reader" src="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" title="Lecteur PDF du guide Assistant IA local, 50 pages" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      <p class="pdf-reader-help">Si le lecteur ne s'affiche pas sur ton appareil, <a href="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" target="_blank" rel="noopener noreferrer">ouvre le PDF dans un nouvel onglet</a> ou <a href="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" download>télécharge-le pour le lire avec une application PDF</a>.</p>
+      <div class="alert note" id="archive"><h3>Tu viens de l’ancienne édition ?</h3><p>Repars du nouveau kit dans un dossier neuf. Ne conserve pas l’ancienne configuration API et ne crée pas de nouveau jeton pour ce projet. Si ton ancien jeton n’a plus d’autre usage, révoque-le. <a href="/guide-assistant-ia.html#depannage">Lire la procédure de migration et le dépannage</a>.</p></div>
     </div>
   </section>
 
@@ -187,7 +174,7 @@
     <div class="container"><div class="cta-band">
       <p class="eyebrow">Téléchargements</p><h2>Le PDF et le code source</h2>
       <p>Décompresse le ZIP, installe les logiciels indiqués, puis lance le projet sur ton ordinateur. Le chapitre 6 explique comment tester le modèle et ouvrir l’interface.</p>
-      <div class="btn-row" style="justify-content:center"><a href="/assets/pdf/assistant-ia-guide.pdf?v=963cf962d297" class="btn btn-download" download>Télécharger le guide (PDF)</a><a href="/assets/code/assistant-ia-kit.zip" class="btn btn-secondary" download>Télécharger le code (ZIP)</a></div>
+      <div class="btn-row" style="justify-content:center"><a href="/assets/pdf/assistant-ia-guide.pdf?v=fc542fc10f3b" class="btn btn-download" download>Télécharger le guide (PDF)</a><a href="/assets/code/assistant-ia-kit.zip" class="btn btn-secondary" download>Télécharger le code (ZIP)</a></div>
     </div></div>
   </section>
 </main>
