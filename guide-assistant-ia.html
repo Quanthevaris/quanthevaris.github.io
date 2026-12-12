@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://quanthevaris.goatcounter.com; worker-src 'self'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide complet : crée ton assistant IA local — Python et Ollama | Quanthevaris</title>
+<meta name="description" content="Édition locale 2.0 : découvre ELIZA puis crée Pixel avec Python, Flask et Ollama. Sans clé API. Kit complet, tests et validation du modèle sur ton ordinateur.">
+<meta name="author" content="Quanthevaris">
+<link rel="canonical" href="https://quanthevaris.github.io/guide-assistant-ia.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Quanthevaris">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Guide complet : crée ton assistant IA local — Python et Ollama">
+<meta property="og:description" content="Le guide complet en ligne : découvre ELIZA, programme en Python et construis Pixel avec Ollama en local, sans clé API.">
+<meta property="og:url" content="https://quanthevaris.github.io/guide-assistant-ia.html">
+<meta property="og:image" content="https://quanthevaris.github.io/assets/img/og-assistant-ia.png?v=a2993f62703c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Visuel du guide sur la programmation d'un assistant local avec Python et Ollama.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guide complet : crée ton assistant IA local — Python et Ollama">
+<meta name="twitter:description" content="Le guide complet en ligne pour programmer un assistant local avec Python et Ollama, sans clé API.">
+<meta name="twitter:image" content="https://quanthevaris.github.io/assets/img/og-assistant-ia.png?v=a2993f62703c">
+<link rel="icon" href="/favicon.ico">
+<style>@font-face{font-family:Inter;src:url('/assets/fonts/inter-regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/fonts/inter-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/fonts/inter-extrabold.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{color-scheme:dark;--fond:#070d19;--panneau:#0f1b2e;--ligne:#26384e;--texte:#d2deed;--blanc:#f1f7fd;--gris:#a1b1c6;--cyan:#00d2ff;--rouge:#ff6b75}
+*{box-sizing:border-box}html{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{margin:0;background:var(--fond);color:var(--texte);font:10pt/1.62 Inter,Arial,sans-serif}a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}p{margin:0 0 3.5mm}strong,b{color:var(--blanc)}em{font-style:italic}h1,h2,h3{color:var(--blanc);line-height:1.25;break-after:avoid}h2{font-size:23pt;letter-spacing:-.035em;margin:0 0 7mm;padding-bottom:5mm;border-bottom:1px solid var(--ligne)}h3{font-size:13pt;margin:7mm 0 3mm}ul,ol{padding-left:6mm;margin:3mm 0 5mm}li{margin-bottom:2mm}blockquote{border-left:2px solid var(--cyan);margin:5mm 0;padding:3mm 5mm;background:var(--panneau)}blockquote p:last-child{margin-bottom:0}code{font:8.5pt/1.55 Consolas,'DejaVu Sans Mono',monospace;color:#b9f2ff;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#0b1524;border-left:2px solid var(--cyan);padding:4mm;margin:4mm 0 6mm;font:8pt/1.52 Consolas,'DejaVu Sans Mono',monospace;color:#e1eaf5;tab-size:4}pre code{font:inherit;color:inherit}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;line-height:1.5;margin:4mm 0 6mm}th,td{border:1px solid var(--ligne);padding:3mm;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:var(--panneau);color:var(--cyan);font-size:8.5pt}td:first-child{width:29%;font-weight:700;color:var(--blanc)}thead{display:table-header-group}tr{break-inside:avoid}p,li{widows:3;orphans:3}.eyebrow{font-size:8pt;color:var(--cyan);letter-spacing:.2em;font-weight:700}.petit{font-size:8pt;color:var(--gris)}.marque{display:flex;align-items:center;gap:10px;font-size:14pt;font-weight:800;color:var(--blanc)}.marque span{font-size:7pt;color:var(--gris);margin-left:auto;letter-spacing:.1em;font-weight:400}.couverture{display:flex;flex-direction:column;justify-content:space-between;min-height:255mm}.cover-main{margin:12mm 0}.cover-badge{display:inline-block;color:var(--cyan);border:1px solid #17788c;border-radius:20px;padding:2mm 4mm;font-size:7.5pt;letter-spacing:.07em}h1{font-size:38pt;line-height:1.08;letter-spacing:-.055em;margin:6mm 0}h1 em{color:var(--cyan);font-style:normal}.cover-lead{font-size:13pt;color:var(--gris);line-height:1.6;margin:7mm 0}.terminal{border:1px solid var(--ligne);border-radius:8px;overflow:hidden;margin:7mm 0}.terminal pre{margin:0;border:0;padding:5mm;font-size:8.5pt}.terminal pre span{color:var(--cyan)}.terminal-bar{display:flex;justify-content:space-between;padding:2mm 4mm;background:var(--panneau);font-size:6.5pt;letter-spacing:.1em;color:var(--gris)}.terminal-bar span:first-child{color:var(--rouge)}.cover-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.cover-grid div{border-top:1px solid var(--ligne);padding-top:4mm}.cover-grid b{font-size:7pt;color:var(--cyan);letter-spacing:.1em}.cover-grid p{font-size:9pt;margin-top:2mm}.cover-bottom{display:flex;justify-content:space-between;gap:8mm;border-top:1px solid var(--ligne);padding-top:4mm;font-size:6.4pt;color:var(--gris);letter-spacing:.05em}.sommaire ol{padding-left:0;list-style:none;columns:1}.sommaire li{border-bottom:1px solid var(--ligne);padding:1.8mm 0;margin:0}.sommaire a{text-decoration:none;color:var(--texte)}.sommaire a:hover{color:var(--cyan)}.dos{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:240mm}.dos h2{font-size:32pt;border:0}.dos .petit{margin-top:14mm}.guide-toolbar{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:20px;padding:12px;background:#0d1729ee;border-bottom:1px solid var(--ligne);font-size:12px;align-items:center}.guide-toolbar button{background:var(--cyan);color:#03131e;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;font:700 12px Inter,Arial,sans-serif}
+.skip-link{position:fixed;top:12px;left:-10000px;z-index:100;padding:10px 14px;background:var(--panneau);color:var(--cyan);border:1px solid var(--cyan);border-radius:6px;text-decoration:none}.skip-link:focus-visible{left:12px;outline:2px solid var(--cyan);outline-offset:3px}
+@media screen{body{background:#03070e}.couverture,.chapitre,.dos{background:var(--fond);width:min(100%,210mm);margin:24px auto;padding:16mm 14mm;box-shadow:0 8px 40px #0004}.chapitre h2:target{scroll-margin-top:80px}.chapitre{scroll-margin-top:70px}}
+@media(max-width:600px){.couverture,.chapitre,.dos{padding:24px 18px;margin:12px auto;min-height:0}h1{font-size:34px}h2{font-size:26px}h3{font-size:19px}body{font-size:15px}pre{font-size:11px}code{font-size:12px}table{font-size:12px}.cover-grid{grid-template-columns:1fr}.marque span{display:none}.cover-bottom{font-size:9px;flex-wrap:wrap}.guide-toolbar{gap:12px;flex-wrap:wrap;font-size:11px}.guide-toolbar button{font-size:11px}.dos h2{font-size:30px}}
+@page{size:A4;margin:16mm 14mm 18mm;background:#070d19}
+@media print{html,body{background:var(--fond)}.guide-toolbar,.skip-link{display:none}.couverture,.chapitre,.sommaire,.dos{break-before:page;margin:0;padding:0;width:auto;box-shadow:none}.couverture{break-before:auto}a{color:#75e8ff}h2,h3{break-inside:avoid}pre{box-decoration-break:clone;-webkit-box-decoration-break:clone}.sommaire li{break-inside:avoid}}
+</style>
+<script src="/js/impression-guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<div class="guide-toolbar"><a href="/assistant-ia.html">← Fiche du guide</a><a href="/assets/code/assistant-ia-kit.zip" download>Kit de code (ZIP)</a><button type="button" id="imprimer-guide">Imprimer / PDF</button></div>
+<main id="contenu">
+<section class="couverture" aria-labelledby="titre-guide">
+  <div class="marque"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#04101c"/><circle cx="16" cy="16" r="9.4" fill="none" stroke="#00d2ff" stroke-width="3.3"/><rect x="21.2" y="21.2" width="7" height="7" rx="1.8" fill="#ff5a5a"/></svg>Quanthevaris <span>GUIDE PRATIQUE · 2026</span></div>
+  <div class="cover-main">
+    <p class="cover-badge">ELIZA → PIXEL · ÉDITION LOCALE 2.0</p>
+    <h1 id="titre-guide">Crée ton<br>assistant IA<br><em>personnalisé.</em></h1>
+    <p class="cover-lead">Comprendre les chatbots.<br>Programmer en Python.<br><strong>Exécuter ton modèle chez toi.</strong></p>
+    <div class="terminal"><div class="terminal-bar"><span>● ● ●</span><span>PYTHON + OLLAMA</span></div><pre><span>$</span> ollama pull llama3.2:1b
+<span>$</span> python serveur.py
+<span>→</span> http://127.0.0.1:5000
+
+Ouvre cette adresse dans ton navigateur.</pre></div>
+    <div class="cover-grid"><div><b>01 / COMPRENDRE</b><p>Une adaptation d’ELIZA, des règles et des tests déterministes.</p></div><div><b>02 / CONSTRUIRE</b><p>Pixel, une interface web et un modèle local. Aucune clé API.</p></div></div>
+  </div>
+  <div class="cover-bottom"><span>14 NOVEMBRE 2026 · KIT DE CODE INCLUS</span><span>QUANTHEVARIS.GITHUB.IO</span></div>
+</section>
+<nav class="chapitre sommaire" id="sommaire" aria-label="Sommaire"><p class="eyebrow">SE REPÉRER</p><h2>Ton parcours</h2><ol><li><a href="#avant-propos">Avant de commencer</a></li><li><a href="#ch1">1. ELIZA : comprendre l’illusion</a></li><li><a href="#ch2">2. Règles, modèle et contexte</a></li><li><a href="#ch3">3. Préparer le projet</a></li><li><a href="#ch4">4. Installer Ollama et choisir le mode local</a></li><li><a href="#ch5">5. Projet n° 1 — programmer une petite ELIZA</a></li><li><a href="#ch6">6. Projet n° 2 — Pixel avec un modèle local</a></li><li><a href="#ch7">7. Personnaliser Pixel</a></li><li><a href="#ch8">8. Partager le code et publier la démo ELIZA</a></li><li><a href="#ch9">9. Confidentialité, sécurité et limites</a></li><li><a href="#ch10">10. Valider et continuer</a></li><li><a href="#annexe-a">Annexe A — ELIZA en Python et ses tests</a></li><li><a href="#annexe-b">Annexe B — ELIZA dans le navigateur</a></li><li><a href="#annexe-c">Annexe C — Le serveur local complet</a></li><li><a href="#annexe-interface">Annexe D — L’interface complète</a></li><li><a href="#annexe-tests">Annexe E — Tester le code et le modèle installé</a></li><li><a href="#depannage">Annexe F — Dépannage</a></li><li><a href="#glossaire">Glossaire</a></li><li><a href="#mentions">Mentions légales et droits d’usage</a></li></ol><p>Sommaire cliquable dans le HTML et le PDF. La pagination est générée à partir de cette édition, sans reprendre celle de l’ancien document.</p></nav>
+<section class="chapitre" id="avant-propos"><h2>Avant de commencer</h2>
+<p><strong>Crée ton assistant IA personnalisé · Édition locale 2.0 · 14 novembre 2026</strong></p>
+<p>Ce guide remplace l’ancienne édition « avec GitHub ». Il conserve ses deux projets : découvrir un chatbot à règles inspiré d’ELIZA, puis construire Pixel, un assistant à modèle de langage. Le second projet fonctionne désormais <strong>sur ton ordinateur avec Ollama</strong>, sans API d’inférence GitHub et sans clé à créer.</p>
+<p>GitHub Models a été retiré le 30 juillet 2026. Ses anciens liens, jetons, quotas et exemples d’API ne font plus partie du parcours. GitHub reste utile pour versionner le code, exécuter des tests et publier <strong>une démonstration statique d’ELIZA</strong>, pas pour héberger le modèle local.</p>
+<h3>Ce que tu vas obtenir</h3>
+<ul>
+<li>Un fichier <code>eliza.py</code>, sans dépendance, qui reformule des phrases <strong>en anglais</strong> à l’aide de règles.</li>
+<li>Une petite variante <code>eliza-web.html</code>, utilisable dans un navigateur, sans serveur.</li>
+<li>Pixel : une interface web, un serveur Python Flask et un modèle local <code>llama3.2:1b</code> exécuté par Ollama.</li>
+<li>Un kit complet : sources, styles, tests hors ligne, vérificateur d’inférence réelle et licence du code.</li>
+<li>Des explications sur le rôle du programme, du modèle et du serveur.</li>
+</ul>
+<p><strong>Tests et installation.</strong> Les tests fournis utilisent des réponses simulées pour vérifier le code. Pour essayer le modèle sur ton ordinateur, lance <code>verifier_installation.py</code>, puis teste l’interface (chapitre 6). La vitesse et la qualité des réponses dépendent de ta configuration. Le modèle se télécharge séparément ; les captures du guide ne montrent pas de réponse réellement générée.</p>
+<h3>Ce qu’il te faut</h3>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Ce qu’il faut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bases</td>
+<td>Savoir créer un fichier et ouvrir un terminal ; les notions sont expliquées progressivement.</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Version 3.11 ou plus récente. Vérifie la version réellement utilisée.</td>
+</tr>
+<tr>
+<td>Système</td>
+<td>Windows 10 22H2 ou plus récent, macOS 14 ou plus récent, ou Linux compatible avec Ollama ; consulter ses exigences actuelles.</td>
+</tr>
+<tr>
+<td>Matériel</td>
+<td>Prévois environ 8 Go de RAM et 10 Go de disque libres pour cet exercice. Ces valeurs sont indicatives ; les besoins et la vitesse dépendent de ta configuration.</td>
+</tr>
+<tr>
+<td>Modèle</td>
+<td><code>llama3.2:1b</code>, environ 1,3 Go de téléchargement au 14 novembre 2026. La mémoire utilisée en exécution s’ajoute au fichier téléchargé.</td>
+</tr>
+<tr>
+<td>Réseau</td>
+<td>Internet pour les logiciels, les paquets et le téléchargement initial du modèle. L’inférence choisie ensuite est locale.</td>
+</tr>
+<tr>
+<td>Comptes</td>
+<td>Aucun compte GitHub ou Ollama nécessaire pour les deux projets locaux. Un compte GitHub est facultatif pour le chapitre de publication.</td>
+</tr>
+<tr>
+<td>Coût</td>
+<td>Pas de facturation d’API pour l’inférence locale ; ordinateur, électricité, stockage et accès Internet restent à ta charge.</td>
+</tr>
+</tbody>
+</table>
+<p>Commence par ELIZA même si ton ordinateur ne peut pas faire tourner Ollama : tu peux terminer le premier projet sans modèle. Télécharge les logiciels sur leurs sites officiels, évite les installateurs tiers. Pour un mineur, associe un adulte à l’installation et à la lecture des conditions du modèle.</p>
+<h3>Kit et méthode de lecture</h3>
+<p>Télécharge le <a href="https://quanthevaris.github.io/assets/code/assistant-ia-kit.zip">kit de l’édition locale</a>, puis <strong>décompresse-le entièrement dans un nouveau dossier</strong>. Il ne suffit pas d’ouvrir un fichier à l’intérieur du ZIP. Le dossier obtenu contient <code>serveur.py</code>, <code>assistant.html</code>, <code>assistant.js</code>, <code>assistant.css</code>, <code>connaissances.txt</code> et les autres fichiers des annexes.</p>
+<p>Les chapitres 1 et 2 se lisent sans ordinateur. Les chapitres 3 à 6 se suivent dans l’ordre. Les chapitres 7 à 10 permettent de comprendre, personnaliser et partager sans publier accidentellement un serveur local. Les annexes présentent les fichiers effectivement livrés ; le ZIP évite les erreurs de copier-coller depuis un PDF.</p>
+<p><strong>Convention terminal :</strong> copie seulement les commandes, pas les balises <code>powershell</code>, <code>sh</code> ou les explications. Chaque chemin est relatif au dossier décompressé, sauf indication contraire. Aucune commande ne demande ton mot de passe GitHub ou une clé API.</p></section>
+<section class="chapitre" id="ch1"><h2>1. ELIZA : comprendre l’illusion</h2>
+<h3>1.1 Un programme qui reformule</h3>
+<p>Au MIT, Joseph Weizenbaum développe ELIZA au milieu des années 1960. Son article de janvier 1966, publié dans <em>Communications of the ACM</em>, décrit un programme de dialogue en langage naturel. Son script le plus connu, DOCTOR, simule certaines reformulations d’un psychothérapeute rogérien.</p>
+<p>ELIZA repère des mots-clés, découpe la phrase, remplace certains pronoms et compose une réponse à partir d’un modèle de phrase.</p>
+<blockquote>
+<p>Utilisateur : My boyfriend made me come here.<br />
+ELIZA : Your boyfriend made you come here?</p>
+</blockquote>
+<p>Le programme remplace « my » par « your » et « me » par « you ». Il ne connaît pas la situation de la personne : cet exemple illustre une règle de transformation, pas un accompagnement psychologique.</p>
+<h3>1.2 L’effet ELIZA</h3>
+<p>L’<strong>effet ELIZA</strong> désigne notre tendance à attribuer de la compréhension ou de l’empathie à un système qui produit des échanges convaincants. Weizenbaum s’inquiétait déjà de la confiance que les utilisateurs accordaient à son programme. Son livre <em>Computer Power and Human Reason</em> (1976) développera cette critique.</p>
+<p>Cette mise en garde est toujours utile. Un ton chaleureux ne garantit ni une intention, ni une compréhension comparable à la nôtre, ni l’exactitude d’une réponse. Un assistant n’est pas une personne et ne remplace pas un professionnel de santé.</p>
+<h3>1.3 De règles explicites aux modèles appris</h3>
+<table>
+<thead>
+<tr>
+<th>Repère</th>
+<th>Idée à retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ELIZA, 1966</td>
+<td>Des règles écrites à la main produisent l’apparence d’une conversation.</td>
+</tr>
+<tr>
+<td>Systèmes à règles ultérieurs</td>
+<td>On multiplie les motifs et les réponses, sans résoudre toute la diversité du langage.</td>
+</tr>
+<tr>
+<td>Transformer, 2017</td>
+<td>Une architecture d’apprentissage devient centrale dans de nombreux modèles de langage modernes.</td>
+</tr>
+<tr>
+<td>Assistants génératifs actuels</td>
+<td>Un modèle appris génère des suites de tokens plausibles à partir d’un contexte.</td>
+</tr>
+</tbody>
+</table>
+<p>Le deuxième projet utilise un modèle de langage plutôt que des règles écrites à la main. Son comportement est plus difficile à prévoir que celui d’ELIZA.</p>
+<h3>1.4 Notre version d’ELIZA</h3>
+<p>Le programme de ce guide est <strong>une adaptation pédagogique simplifiée</strong>, pas une reproduction intégrale du code MAD-SLIP de 1966. Il reprend les idées de règles, de réflexion et de petite mémoire. Les dialogues de l’adaptation sont en anglais parce que ses motifs le sont ; Pixel, lui, recevra une consigne de réponse en français.</p>
+<p><strong>Exercice.</strong> Écris deux phrases auxquelles un programme à règles pourrait répondre sans en comprendre le sens. Puis imagine une question factuelle qui mettrait ses limites en évidence. L’objectif n’est pas de tromper les utilisateurs, mais de rendre le mécanisme visible.</p></section>
+<section class="chapitre" id="ch2"><h2>2. Règles, modèle et contexte</h2>
+<h3>2.1 Mots-clés et expressions régulières</h3>
+<p>Une expression régulière décrit une famille de textes. Dans <code>r".*\bi need\b(.*)"</code>, le groupe <code>(.*)</code> capture ce qui suit « i need ». Le préfixe <code>r</code> empêche Python d’interpréter les antislashs comme des échappements ordinaires. <code>\b</code> désigne une frontière de mot.</p>
+<p>Pour « I need help with my computer », le programme capture « help with my computer », transforme les pronoms puis insère le résultat dans un gabarit comme « Why do you need {0}? ». Le programme ne sait pas réparer l’ordinateur : il manipule du texte.</p>
+<p>L’ordre des règles compte. On essaie les règles précises avant une règle très large, sinon celle-ci capture tout. Une réponse par défaut permet de répondre même lorsqu’aucun motif ne correspond.</p>
+<h3>2.2 Un modèle de langage ne fonctionne pas par simple liste de réponses</h3>
+<p>Un LLM (<em>Large Language Model</em>) contient des paramètres appris sur de grandes quantités de données. À partir d’un contexte, il produit une suite de <strong>tokens</strong> : des fragments de texte, pas nécessairement des mots entiers. Sa réponse peut être pertinente, mais aussi plausible et fausse.</p>
+<ul>
+<li>Le <strong>modèle</strong> est l’ensemble des poids chargés pour produire des réponses.</li>
+<li><strong>Ollama</strong> est le logiciel qui télécharge et exécute le modèle choisi, et offre une API locale.</li>
+<li><strong>Flask</strong> reçoit les requêtes de notre interface et prépare le contexte.</li>
+<li>Le <strong>navigateur</strong> affiche la discussion et garde quelques tours en mémoire.</li>
+<li><strong>GitHub</strong> n’est nécessaire à aucune de ces quatre opérations locales.</li>
+</ul>
+<h3>2.3 Contexte, personnalité et mémoire</h3>
+<p>Un message de rôle <code>system</code> fournit un cadre : langue, ton, objectif et limites. Un message <code>user</code> représente une demande ; un message <code>assistant</code> représente une réponse antérieure. Le serveur recompose ces messages à chaque appel.</p>
+<p>Dans le projet, la conversation n’est pas apprise par le modèle. Elle est simplement renvoyée avec la question suivante. Fermer ou recharger l’onglet fait perdre son contexte. Il n’y a pas de mémoire persistante, de compte ou de base de conversations.</p>
+<p>L’interface conserve au plus six paires question/réponse. Elle peut en envoyer moins pour rester sous la limite de taille. La fenêtre de contexte du modèle reste limitée à 4 096 tokens dans notre requête ; de longs échanges peuvent donc perdre des détails, même si six tours sont affichés.</p>
+<h3>2.4 Les limites du modèle choisi</h3>
+<p><code>llama3.2:1b</code> est choisi pour la légèreté, pas parce qu’il serait le meilleur modèle en toutes circonstances. Sa fiche annonce le français parmi les langues prises en charge. Il peut néanmoins produire des erreurs de langue, mal suivre une consigne et inventer des faits. Les performances dépendent du processeur, de la RAM, du GPU et des autres logiciels ouverts.</p>
+<p>La <strong>température</strong> règle une partie de l’aléatoire ; elle ne mesure pas l’intelligence et ne garantit pas le déterminisme. <code>num_predict</code> limite le nombre de tokens de réponse, pas le nombre exact de mots ou de caractères. Aucune consigne système n’offre une garantie de sécurité absolue.</p>
+<p><strong>À retenir.</strong> Comprendre où s’exécute chaque composant permet de mieux interpréter une erreur, une promesse de confidentialité ou une limite matérielle.</p></section>
+<section class="chapitre" id="ch3"><h2>3. Préparer le projet</h2>
+<h3>3.1 Vérifier Python</h3>
+<p>Installe Python depuis <a href="https://www.python.org/downloads/">python.org/downloads</a>. Sous Windows, le lanceur <code>py</code> est utilisé ci-dessous ; s’il n’est pas disponible, répare l’installation officielle ou adapte les commandes à un Python 3.11+ vérifié. Sous macOS/Linux, utilise <code>python3</code>.</p>
+<p><strong>PowerShell Windows :</strong></p>
+<pre><code class="language-powershell">py -3 --version
+</code></pre>
+<p><strong>macOS/Linux :</strong></p>
+<pre><code class="language-sh">python3 --version
+</code></pre>
+<p>Le résultat doit indiquer au moins Python 3.11. Ne suppose pas que le <code>python</code> d’une vieille installation et celui du nouvel environnement désignent le même interpréteur.</p>
+<h3>3.2 Créer l’environnement, sans modifier PowerShell</h3>
+<p>Ouvre un terminal <strong>dans le dossier du kit décompressé</strong>. Dans l’Explorateur Windows, tu peux ouvrir le dossier puis choisir l’ouverture d’un terminal ; vérifie que <code>serveur.py</code> est visible avec <code>dir</code>. Sous macOS/Linux, vérifie avec <code>ls</code>.</p>
+<p><strong>PowerShell Windows :</strong></p>
+<pre><code class="language-powershell">py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+</code></pre>
+<p><strong>macOS/Linux :</strong></p>
+<pre><code class="language-sh">python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+</code></pre>
+<p>Pas besoin d’activer l’environnement virtuel : on appelle directement son Python. Il n’est donc pas nécessaire de désactiver une protection de PowerShell. Si Linux signale que <code>venv</code> est absent, installe le paquet <code>python3-venv</code> via le gestionnaire de paquets de ta distribution, puis recommence.</p>
+<p>Le kit a une seule dépendance directe : <code>Flask==3.1.3</code>. Ses dépendances transitives sont installées par pip. Cette version est celle utilisée pour la vérification du projet ; lors d’une mise à jour future, examine les correctifs de sécurité et relance les tests. <strong>Ollama ne s’installe pas avec pip dans ce projet.</strong></p>
+<h3>3.3 L’éditeur et les fichiers</h3>
+<p>Tu peux utiliser Visual Studio Code ou un autre éditeur de texte. Enregistre en UTF-8. Sous Windows, affiche les extensions connues pour ne pas créer <code>serveur.py.txt</code>. Ne renomme pas les fichiers du kit au hasard : le serveur sert trois noms précis à l’interface.</p>
+<pre><code class="language-text">assistant-ia/
+  eliza.py                  chatbot à règles en anglais
+  eliza-web.html            petite variante statique
+  serveur.py                serveur Flask local
+  assistant.html            structure de l’interface
+  assistant.css             présentation, sans ressources distantes
+  assistant.js              requêtes et historique dans l’onglet
+  connaissances.txt         repères ajoutés au prompt
+  requirements.txt          dépendance Flask
+  test_eliza.py              tests déterministes d’ELIZA
+  test_assistant.py          tests de Pixel, sans vrai modèle
+  verifier_installation.py  test d’inférence locale réelle
+  LICENCE-MIT.txt            licence du code
+  LIRE-MOI.md                démarrage rapide
+  .gitignore                exclusions Git
+  .github/workflows/tests.yml tests optionnels sur GitHub
+</code></pre>
+<h3>3.4 Tester l’installation Python</h3>
+<p><strong>PowerShell Windows :</strong></p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m unittest -v
+</code></pre>
+<p><strong>macOS/Linux :</strong></p>
+<pre><code class="language-sh">.venv/bin/python -m unittest -v
+</code></pre>
+<p>Ces tests ne téléchargent rien et ne démarrent pas de modèle. Ils vérifient les règles, le contrat de requête et les erreurs avec des réponses simulées. Un résultat <code>OK</code> ici <strong>ne valide pas encore une conversation réelle</strong>. La vérification du modèle est au chapitre 6.</p></section>
+<section class="chapitre" id="ch4"><h2>4. Installer Ollama et choisir le mode local</h2>
+<h3>4.1 Installer le logiciel officiel</h3>
+<p>Télécharge Ollama sur <a href="https://ollama.com/download">ollama.com/download</a>. Consulte les notices <a href="https://docs.ollama.com/windows">Windows</a>, <a href="https://docs.ollama.com/macos">macOS</a> ou <a href="https://docs.ollama.com/linux">Linux</a> avant l’installation : systèmes et accélérations GPU supportés peuvent évoluer.</p>
+<p>Sous Windows, installe et ouvre l’application Ollama, puis rouvre le terminal pour prendre en compte son chemin. Sous macOS, installe l’application dans Applications et ouvre-la. Sous Linux, suis la procédure officielle de ta distribution et vérifie le service. Ne colle pas un script d’installation obtenu sur un site inconnu.</p>
+<pre><code class="language-text">ollama --version
+</code></pre>
+<p>Si la commande est inconnue, ne poursuis pas : vérifie l’installation et le PATH, puis rouvre le terminal. Si la version s’affiche, continue.</p>
+<h3>4.2 Télécharger le modèle</h3>
+<pre><code class="language-text">ollama pull llama3.2:1b
+ollama list
+</code></pre>
+<p>Attends la fin du téléchargement. <code>ollama list</code> doit contenir <strong>exactement</strong> <code>llama3.2:1b</code>. La fiche consultée indique environ 1,3 Go ; garde une marge pour Ollama, Python, les fichiers temporaires et la mémoire d’exécution. Le tag peut évoluer : le vérificateur enregistre le digest du modèle pour identifier ce qui a été essayé.</p>
+<p>La licence des poids est la <strong>Llama 3.2 Community License</strong>, avec une politique d’utilisation acceptable, et non la licence MIT du code du projet. Consulte <a href="https://ollama.com/library/llama3.2:1b">la fiche du modèle et ses licences</a>. Le kit ne redistribue aucun poids et n’accorde aucun droit supplémentaire sur eux.</p>
+<h3>4.3 Démarrer le service si nécessaire</h3>
+<p>L’application Windows/macOS démarre généralement le service. Si l’API est injoignable, ouvre Ollama. Sous Linux, vérifie son service ; si tu lances le binaire manuellement, garde un terminal séparé ouvert avec :</p>
+<pre><code class="language-text">ollama serve
+</code></pre>
+<p>Si tu obtiens « address already in use » sur le port 11434, une instance tourne peut-être déjà. Ne lance pas une boucle de redémarrage et ne change pas le port du projet : vérifie d’abord l’instance existante.</p>
+<p><strong>Sécurité :</strong> conserve l’écoute locale par défaut. Ne configure pas <code>OLLAMA_HOST=0.0.0.0</code>, ne crée pas de tunnel public et n’ouvre pas le port 11434 dans ton routeur pour suivre ce guide. L’API locale n’est pas une API publique authentifiée.</p>
+<h3>4.4 Désactiver les fonctionnalités cloud</h3>
+<p>Ollama propose aussi des fonctionnalités distantes. Le présent parcours utilise seulement les modèles locaux autorisés dans <code>MODELES</code> du serveur. Pour renforcer ce choix, la <a href="https://docs.ollama.com/faq">FAQ officielle</a> décrit le mode local uniquement.</p>
+<p>Dans <code>~/.ollama/server.json</code> — sous Windows, <code>%USERPROFILE%\.ollama\server.json</code> — ajoute la propriété suivante en <strong>conservant les autres propriétés</strong> du fichier JSON, puis quitte et redémarre complètement Ollama :</p>
+<pre><code class="language-json">{
+  &quot;disable_ollama_cloud&quot;: true
+}
+</code></pre>
+<p>Si le fichier n’existe pas, crée-le à cet emplacement avec ce contenu. Ne crée pas <code>server.json</code> dans le dossier du kit : ce n’est pas le même logiciel qui le lit. Si le fichier existe déjà, un objet JSON ne doit contenir qu’une occurrence de chaque propriété ; ajoute une virgule correctement si nécessaire. La variable d’environnement <code>OLLAMA_NO_CLOUD=1</code>, appliquée <strong>au processus Ollama puis suivie d’un redémarrage</strong>, est une autre méthode documentée.</p>
+<p>Ce réglage ne signifie pas que l’installation ne contactera jamais Internet : téléchargements de modèles et mises à jour restent des opérations réseau. Dans notre parcours, les conversations sont envoyées à l’API locale du modèle téléchargé, pas à un compte cloud.</p></section>
+<section class="chapitre" id="ch5"><h2>5. Projet n° 1 — programmer une petite ELIZA</h2>
+<h3>5.1 Lancer avant de modifier</h3>
+<p>Avec le Python de l’environnement, exécute <code>eliza.py</code> :</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe eliza.py
+</code></pre>
+<pre><code class="language-sh">.venv/bin/python eliza.py
+</code></pre>
+<p>Essaie <strong>en anglais</strong> : <code>I need help with my computer</code>, <code>I'm sad</code>, <code>My boyfriend made me come here</code>. Tape <code>au revoir</code> pour quitter. Les réponses peuvent varier : plusieurs gabarits sont choisis au hasard. Ce programme n’est pas un modèle génératif et ne fait aucun appel réseau.</p>
+<h3>5.2 Retourner les pronoms</h3>
+<p>La fonction <code>reflechir</code> coupe un texte en mots, puis remplace ceux présents dans le dictionnaire <code>REFLEXION</code>. Une clé absente conserve sa valeur d’origine grâce au deuxième argument de <code>get</code>.</p>
+<pre><code class="language-python"># Petit exemple explicatif, pas un remplacement du fichier complet.
+reflets = {&quot;my&quot;: &quot;your&quot;, &quot;me&quot;: &quot;you&quot;}
+mots = &quot;help me with my computer&quot;.split()
+print(&quot; &quot;.join(reflets.get(mot, mot) for mot in mots))
+# help you with your computer
+</code></pre>
+<p>C’est une technique volontairement limitée. Elle ne résout ni toute la grammaire anglaise, ni les ambiguïtés de « you », ni les accords d’une autre langue. Pour ajouter le français, il faut des règles et une réflexion adaptées, pas seulement traduire les réponses.</p>
+<h3>5.3 La liste des règles</h3>
+<p>Dans <code>REGLES</code>, chaque élément contient un motif et une liste de réponses. <code>re.match</code> cherche une correspondance ; les groupes capturés sont réfléchis, puis insérés dans les gabarits par <code>format</code>.</p>
+<pre><code class="language-python"># Exemple de règle, déjà présente dans le code complet.
+(r&quot;.*\bi need\b(.*)&quot;, [
+    &quot;Why do you need {0}?&quot;,
+    &quot;Would it really help you to get {0}?&quot;,
+])
+</code></pre>
+<p>Les accolades <code>{0}</code> désignent le premier groupe capturé. Si tu veux une accolade littérale dans un gabarit formaté, écris <code>{{</code> ou <code>}}</code>. Teste une nouvelle règle avant de l’ajouter : un motif trop large masque ceux qui suivent.</p>
+<h3>5.4 Mémoriser une phrase</h3>
+<p>Quand une phrase correspond à « I remember… », le programme stocke le fragment réfléchi dans <code>MEMOIRE</code>. Il peut le ressortir plus tard avec une probabilité de 25 %. Cette liste est limitée à 20 éléments ; elle disparaît à l’arrêt du programme. Elle ne contient aucun apprentissage persistant.</p>
+<p>Exemple <strong>possible</strong>, non garanti à chaque exécution :</p>
+<blockquote>
+<p>Toi : I remember my first video game.<br />
+ELIZA : Do you often think of your first video game?<br />
+Toi : Hello.<br />
+ELIZA : Earlier you said you remembered your first video game. Does that have anything to do with now?</p>
+</blockquote>
+<p>Cet exemple montre comment une variable peut modifier une réponse ultérieure. N’utilise pas cet exemple comme outil thérapeutique.</p>
+<h3>5.5 Des tests qui ne dépendent pas du hasard</h3>
+<p>Les tests du kit utilisent <code>unittest.mock.patch</code> pour choisir une réponse déterminée et contrôler le tirage de mémoire. Ils vident <code>MEMOIRE</code> avant et après chaque test. On ne peut pas exiger une réponse aléatoire précise sans maîtriser le hasard : ce serait un test intermittent.</p>
+<pre><code class="language-python">from unittest.mock import patch
+import eliza
+
+eliza.MEMOIRE.clear()
+with patch(&quot;eliza.random.choice&quot;, side_effect=lambda choix: choix[0]):
+    assert eliza.repondre(&quot;I need help&quot;) == &quot;Why do you need help?&quot;
+</code></pre>
+<p>Le fichier complet <code>test_eliza.py</code> figure dans l’annexe A et dans le kit. Lance l’ensemble des tests après chaque modification. Si un test échoue, cherche quel comportement a changé avant de modifier le test.</p>
+<h3>5.6 Variante dans le navigateur</h3>
+<p>Ouvre <code>eliza-web.html</code> par double-clic. Cette variante statique reprend le principe avec moins de règles et des choix de réponses plus courts ; elle n’est <strong>pas strictement identique</strong> à la version Python. Aucun serveur ni modèle n’est nécessaire. C’est cette page que tu pourras publier sur GitHub Pages, avec une explication de ses limites.</p>
+<p><strong>Exercice.</strong> Ajoute une règle sur « I like… » dans une copie du projet. Écris un test qui impose le premier gabarit, puis vérifie le comportement avant de changer les autres règles.</p></section>
+<section class="chapitre" id="ch6"><h2>6. Projet n° 2 — Pixel avec un modèle local</h2>
+<h3>6.1 L’architecture complète</h3>
+<pre><code class="language-text">Navigateur sur TON ordinateur
+  http://127.0.0.1:5000
+       | GET /, /assistant.js, /assistant.css
+       | POST /api/chat (URL relative)
+       v
+Flask — serveur.py — 127.0.0.1:5000
+       | POST http://127.0.0.1:11434/api/chat
+       v
+Ollama — modèle local llama3.2:1b
+       | réponse JSON, stream: false
+       v
+Flask renvoie {&quot;reponse&quot;: &quot;…&quot;, &quot;modele&quot;: &quot;llama3.2:1b&quot;}
+</code></pre>
+<p>Le navigateur ne contacte pas directement Ollama. La page et l’API de Pixel partagent la même origine. <strong>Pas de Flask-CORS, pas d’adresse d’API distante à coller dans le JavaScript.</strong> Un navigateur sur un autre appareil ne viserait pas ton ordinateur en utilisant <code>127.0.0.1</code> : la boucle locale désigne toujours l’appareil qui fait la requête.</p>
+<p>Le modèle est limité à deux tags locaux autorisés. Le nom par défaut, <code>llama3.2:1b</code>, ne requiert pas de clé API. Ne crée pas de jeton GitHub pour ce projet.</p>
+<h3>6.2 Tester le modèle avant d’ouvrir l’interface</h3>
+<p>Dans le dossier du kit, Ollama étant démarré et le modèle téléchargé :</p>
+<p><strong>PowerShell Windows :</strong></p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe verifier_installation.py --rapport validation-locale.json
+</code></pre>
+<p><strong>macOS/Linux :</strong></p>
+<pre><code class="language-sh">.venv/bin/python verifier_installation.py --rapport validation-locale.json
+</code></pre>
+<p>Ce script contacte réellement l’API Ollama locale. Il vérifie la présence du modèle puis demande une courte salutation en français. Il n’utilise pas les réponses simulées des tests. En cas de réussite, il affiche <code>INFERENCE LOCALE REELLE OK</code> et crée, si demandé, un rapport avec version Python, version Ollama, système, digest du modèle et réponse à la question de test.</p>
+<p>Si le script échoue, consulte le dépannage avant de continuer. Lis aussi la réponse obtenue : une réponse non vide peut être fausse. Un petit modèle peut être imprécis. Le fichier <code>validation-locale.json</code> est ignoré par Git ; il ne contient que le test fixe, pas tes conversations personnelles. Tu peux le garder pour identifier la configuration essayée.</p>
+<h3>6.3 Lancer le serveur du projet</h3>
+<p><strong>PowerShell Windows :</strong></p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe serveur.py
+</code></pre>
+<p><strong>macOS/Linux :</strong></p>
+<pre><code class="language-sh">.venv/bin/python serveur.py
+</code></pre>
+<p>Laisse ce terminal ouvert et visite <strong>http://127.0.0.1:5000</strong> dans le navigateur du même ordinateur. Ne double-clique pas <code>assistant.html</code> ; ce fichier attend le serveur. Si le navigateur indique une adresse refusée, utilise bien cette URL exacte ou <code>http://localhost:5000</code> et ne change pas seulement le port.</p>
+<p>Le diagnostic en haut de la conversation consulte <code>/api/status</code>, qui vérifie l’existence du modèle via l’API <code>/api/tags</code> d’Ollama. « Prêt » indique que le modèle est installé. Pour vérifier qu’il répond correctement, essaie quelques questions.</p>
+<h3>6.4 Ce qu’envoie le serveur</h3>
+<p>Extrait explicatif ; le fichier complet est en annexe C :</p>
+<pre><code class="language-python">resultat = appeler_ollama(&quot;/api/chat&quot;, {
+    &quot;model&quot;: MODELE,
+    &quot;messages&quot;: [
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: PERSONA + &quot;\nRepères :\n&quot; + CONNAISSANCES},
+        *historique,
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: message},
+    ],
+    &quot;stream&quot;: False,
+    &quot;options&quot;: {&quot;temperature&quot;: 0.5, &quot;num_predict&quot;: 400, &quot;num_ctx&quot;: 4096},
+    &quot;keep_alive&quot;: &quot;5m&quot;,
+})
+</code></pre>
+<p>L’API native d’Ollama renvoie le texte dans <code>message.content</code>, pas dans le format d’un ancien client OpenAI. <code>stream: false</code> demande une seule réponse JSON plutôt qu’un flux de fragments. La longueur de la réponse et de l’historique est limitée. Un échange trop long peut dépasser le contexte du modèle.</p>
+<p>Le programme n’effectue pas de téléchargement automatique, ne lit aucun chemin fourni par le navigateur, ne suit pas les redirections de l’API locale et n’utilise pas de proxy système pour lui parler. Les modèles et le fichier de connaissances sont choisis côté serveur.</p>
+<h3>6.5 Essai dans l’interface</h3>
+<ol>
+<li>Demande : « Explique une boucle Python à un débutant en trois phrases. »</li>
+<li>Demande : « Donne un exemple avec les nombres de 1 à 3. » Vérifie si le contexte est repris.</li>
+<li>Clique <strong>Nouvelle discussion</strong>, puis demande à quoi correspond « cet exemple ». Le contexte précédent ne devrait plus être fourni.</li>
+<li>Pose une question dont tu connais la réponse. Vérifie les faits et le code proposé.</li>
+<li>Arrête Ollama, envoie une question et vérifie le message d’erreur ; redémarre-le ensuite.</li>
+</ol>
+<p>Le premier calcul peut être lent, car les poids sont chargés en mémoire. Le serveur attend jusqu’à 180 secondes et l’interface jusqu’à 200 secondes. Un abandon du navigateur n’arrête pas nécessairement le calcul déjà lancé dans Ollama. Attends, puis utilise au besoin <code>ollama stop llama3.2:1b</code> avant de réessayer.</p>
+<h3>6.6 Arrêter et redémarrer</h3>
+<ul>
+<li><code>Ctrl+C</code> dans le terminal de Flask arrête le projet, pas forcément Ollama.</li>
+<li>Fermer l’onglet efface l’historique de l’interface ; ne le confonds pas avec la mémoire de ton navigateur ou les journaux d’autres logiciels.</li>
+<li><code>ollama ps</code> montre les modèles chargés ; <code>ollama stop llama3.2:1b</code> décharge celui-ci.</li>
+<li><code>ollama rm llama3.2:1b</code> supprime son téléchargement si tu veux libérer de l’espace. Tu devras le retélécharger pour le réutiliser.</li>
+</ul>
+<p>Le serveur intégré à Flask est ici un outil de projet local. Il n’a ni authentification utilisateur ni infrastructure de production. <strong>Ne le rends pas accessible sur Internet.</strong></p></section>
+<section class="chapitre" id="ch7"><h2>7. Personnaliser Pixel</h2>
+<h3>7.1 Choisir un rôle et un ton</h3>
+<p>La constante <code>PERSONA</code> dans <code>serveur.py</code> définit Pixel : assistant pédagogique, réponse française et brève, limites clairement formulées. Modifie ce texte dans une copie, enregistre, puis <strong>arrête et relance Flask</strong>. Le mode debug et le rechargement automatique sont désactivés volontairement.</p>
+<p>Une bonne consigne précise : le rôle, le public, le domaine, le format et les limites. Par exemple :</p>
+<pre><code class="language-text">Tu aides un débutant à comprendre Python.
+Réponds en français avec des phrases courtes.
+Donne un exemple simple quand il est utile.
+Si tu n’es pas sûr d’un fait, dis-le.
+N’affirme pas avoir exécuté le code ou consulté Internet.
+</code></pre>
+<p>Le modèle peut ne pas suivre la consigne parfaitement. Ce n’est ni une vérification des faits ni une barrière contre toutes les instructions malveillantes. Compare plusieurs réponses avec une petite liste de questions identiques avant et après modification.</p>
+<h3>7.2 Ajouter des informations au contexte</h3>
+<p><code>connaissances.txt</code> contient quelques faits sur le projet. Le serveur lit les 4 000 premiers caractères au démarrage et les ajoute au prompt. Modifie ce fichier en UTF-8 et relance Flask. N’y mets ni mots de passe ni informations personnelles.</p>
+<p>Ce mécanisme n’est <strong>pas un système de recherche documentaire (RAG)</strong> : il n’effectue ni recherche documentaire ni sélection par pertinence, et ne cite pas automatiquement des sources vérifiées. Un système RAG recherche des extraits, les associe à des sources et les fournit au modèle ; il exige ses propres tests et protections contre les instructions contenues dans les documents.</p>
+<p>Ajoute des informations courtes que tu peux vérifier. Vérifie ensuite si le modèle les utilise correctement, sans inventer de lien ni omettre un élément important.</p>
+<h3>7.3 Limiter l’historique</h3>
+<p>Les six derniers échanges au maximum sont conservés dans une variable JavaScript, pas dans <code>localStorage</code>, un cookie ou un fichier. Le serveur vérifie l’alternance <code>user</code>, <code>assistant</code> et refuse un rôle <code>system</code> envoyé par le client. Il impose aussi 2 000 caractères à la question et 64 Kio au corps HTTP.</p>
+<p>L’interface peut retirer des paires plus anciennes pour rester sous la limite d’octets. Une réponse encore visible à l’écran n’est donc pas forcément envoyée au modèle. « Nouvelle discussion » remet le contexte de l’onglet à zéro ; une requête en cours doit se terminer avant d’en démarrer une autre.</p>
+<h3>7.4 Choisir un modèle plus grand, facultativement</h3>
+<p>Reste avec <code>llama3.2:1b</code> jusqu’à ce que le projet fonctionne. Pour essayer <code>llama3.2:3b</code>, vérifie d’abord sa fiche, sa licence, sa taille et ta mémoire disponible. Puis :</p>
+<pre><code class="language-text">ollama pull llama3.2:3b
+</code></pre>
+<p><strong>PowerShell, seulement pour ce terminal :</strong></p>
+<pre><code class="language-powershell">$env:PIXEL_MODEL=&quot;llama3.2:3b&quot;
+.\.venv\Scripts\python.exe serveur.py
+</code></pre>
+<p><strong>macOS/Linux, seulement pour ce lancement :</strong></p>
+<pre><code class="language-sh">PIXEL_MODEL=llama3.2:3b .venv/bin/python serveur.py
+</code></pre>
+<p>Pour revenir au petit modèle sous PowerShell, arrête Flask puis exécute <code>Remove-Item Env:PIXEL_MODEL -ErrorAction SilentlyContinue</code> avant de relancer. Sous macOS/Linux, relance simplement sans le préfixe. Le vérificateur fourni teste toujours le modèle de référence <code>llama3.2:1b</code> ; vérifie séparément tes essais avec le 3b dans l’interface.</p>
+<p>Aucun tag cloud n’est autorisé dans le serveur. Pour ajouter un autre modèle local, il faut modifier et revalider le programme, ses ressources, sa licence et la documentation. Un modèle plus gros ne rend pas automatiquement toutes les réponses fiables.</p>
+<h3>7.5 Fonctions non incluses : outils, agents et voix</h3>
+<p>Le modèle ne peut ni parcourir tes fichiers ni lancer des commandes. Le serveur ne lui donne aucun outil. N’ajoute pas <code>eval</code>, <code>exec</code> ou un appel shell basé sur une réponse de modèle. Toute extension d’agent doit avoir des actions autorisées explicitement, une validation des paramètres et une confirmation humaine avant des effets réels.</p>
+<p>La voix n’est pas implémentée non plus. Certaines fonctions vocales de navigateurs ou de fournisseurs envoient l’audio à un service distant : vérifie leur fonctionnement avant de promettre un usage local. Ici, le parcours livré est textuel, sans micro ni outil autonome.</p></section>
+<section class="chapitre" id="ch8"><h2>8. Partager le code et publier la démo ELIZA</h2>
+<h3>8.1 GitHub est facultatif pour l’exécution</h3>
+<p>Git enregistre l’histoire d’un dossier ; GitHub héberge des dépôts et des services autour de ce code. Aucun compte n’est nécessaire pour lancer ELIZA ou Pixel sur ton ordinateur. Pour partager le projet, crée un compte GitHub, sécurise-le avec une authentification à deux facteurs et suis la procédure officielle d’authentification de Git ou de GitHub Desktop. Ce guide ne te demande pas de créer un jeton d’inférence.</p>
+<p>Si tu as déjà suivi l’ancienne édition, le jeton créé pour GitHub Models n’est plus utile à ce projet. Tu peux le révoquer dans les paramètres GitHub. Vérifie d’abord qu’aucun autre projet légitime ne l’utilise ; ne copie pas sa valeur dans une capture, un message ou un dépôt.</p>
+<h3>8.2 Préparer le dépôt</h3>
+<p>Travaille dans un nouveau dépôt personnel, distinct du dépôt du site Quanthevaris. Le kit inclut un <code>.gitignore</code> pour exclure <code>.venv</code>, les caches, les fichiers <code>.env</code> et le rapport local de validation. Ces exclusions n’effacent pas un fichier déjà versionné.</p>
+<p>Si tu utilises Git en ligne de commande après l’avoir installé :</p>
+<pre><code class="language-sh">git init
+git status
+# Après vérification qu’aucun secret ni dossier .venv n’apparaît :
+git add .
+git commit -m &quot;Premier projet ELIZA et Pixel local&quot;
+</code></pre>
+<p>Configure ton identité Git si l’outil le demande. Relis les fichiers proposés à l’enregistrement avant de publier. Un secret exposé doit être révoqué ; l’effacer du dernier fichier ne le retire pas de l’historique.</p>
+<h3>8.3 Tester sans télécharger un modèle dans Actions</h3>
+<p>Le kit contient <code>.github/workflows/tests.yml</code>. Si tu publies <strong>le contenu du kit à la racine de ton nouveau dépôt</strong>, le workflow installe Flask puis lance <code>python -m unittest -v</code> sur Python 3.11 et 3.13. Ces tests ne demandent ni GPU, ni poids de modèle, ni secret. Les droits du workflow sont limités à la lecture du contenu.</p>
+<p>Si tu places le kit dans un sous-dossier d’un autre dépôt, les chemins de ce workflow doivent être adaptés : ne suppose pas qu’un fichier <code>.github</code> imbriqué sera exécuté. Les tests GitHub peuvent consommer le quota de ton offre ; consulte ses conditions en vigueur. Ces tests automatisés ne remplacent pas un essai du modèle sur ton ordinateur.</p>
+<h3>8.4 Publier uniquement la démo statique d’ELIZA</h3>
+<p>Crée un dossier <code>docs</code> dans ton dépôt personnel. Copie <code>eliza-web.html</code> dedans <strong>sous le nom <code>index.html</code></strong>. Ajoute un texte expliquant qu’il s’agit d’une adaptation à règles en anglais, sans IA générative. Enregistre et publie ces fichiers.</p>
+<p>Dans les paramètres du dépôt, section Pages, choisis le mode de publication depuis une branche, puis la branche qui contient ta démo et le dossier <code>/docs</code>. Les libellés de l’interface GitHub peuvent évoluer. Attends la fin du déploiement avant de tester l’adresse publique donnée par GitHub. La disponibilité dépend de ton offre et de la visibilité du dépôt.</p>
+<p><strong>La page <code>assistant.html</code> ne fonctionne pas seule sur GitHub Pages.</strong> Il attend <code>/api/chat</code> sur le serveur local. GitHub Pages ne lance ni Python, ni Flask, ni Ollama. Remplacer une URL par <code>localhost</code> dans une page publique ne lui donne pas accès à ton ordinateur : cela vise l’appareil de chaque visiteur et peut être bloqué par le navigateur.</p>
+<h3>8.5 Héberger un assistant public</h3>
+<p>Un service accessible aux autres nécessiterait un serveur adapté, TLS, authentification, contrôle des ressources et des abus, politique de conservation, conditions du modèle et étude des données traitées. Le kit n’est pas conçu pour cet hébergement. Ne remplace pas l’écoute <code>127.0.0.1</code> par <code>0.0.0.0</code> et ne crée pas de tunnel public pour contourner ce travail.</p>
+<p>Pour garder ton dépôt simple, conserve une branche principale et une branche de travail seulement lorsque nécessaire. Avant de supprimer une branche, vérifie que ses commits sont conservés ailleurs. Une pull request sert à relire un changement avant de l’intégrer ; elle n’est pas requise pour exécuter le projet local.</p></section>
+<section class="chapitre" id="ch9"><h2>9. Confidentialité, sécurité et limites</h2>
+<h3>9.1 Ce qui reste local et ce qui utilise le réseau</h3>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>Où passent les données ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire ou télécharger le guide</td>
+<td>Le site et son hébergeur traitent les requêtes ; consulter la politique de confidentialité du site.</td>
+</tr>
+<tr>
+<td>Installer Python, Flask et Ollama</td>
+<td>Les fournisseurs de logiciels et registres reçoivent des requêtes de téléchargement.</td>
+</tr>
+<tr>
+<td><code>ollama pull</code> et mises à jour</td>
+<td>Téléchargements réseau ; les fournisseurs ont leurs propres conditions et journaux.</td>
+</tr>
+<tr>
+<td>Discuter dans le kit avec le modèle local choisi</td>
+<td>Navigateur → Flask sur la boucle locale → Ollama sur la boucle locale. Aucun service de conversation Quanthevaris n’est contacté par le code.</td>
+</tr>
+<tr>
+<td>Publier une démo sur GitHub Pages</td>
+<td>Le visiteur contacte GitHub Pages ; ce service journalise notamment les adresses IP pour la sécurité.</td>
+</tr>
+</tbody>
+</table>
+<p>Le code fourni n’enregistre pas les conversations, n’utilise ni cookie ni stockage navigateur et ne charge pas de script distant. Le navigateur, le système, les sauvegardes et Ollama peuvent toutefois conserver des données techniques. N’utilise pas ce projet pour manipuler des données sensibles. Si tu ajoutes un journal ou un service externe, cette description doit être revue.</p>
+<h3>9.2 Les protections du serveur local</h3>
+<p>Le serveur refuse les hôtes et origines externes, les types de requêtes incorrects, les messages trop longs et les historiques mal formés. Il sert trois ressources déterminées et pas tout le dossier. Il ne retourne pas les exceptions détaillées du moteur au navigateur, désactive le mode debug et ne traite qu’une génération à la fois.</p>
+<p>L’interface affiche les réponses avec <code>textContent</code>, jamais comme HTML exécutable. Une réponse contenant <code>&lt;script&gt;</code> doit rester du texte. Les en-têtes limitent les ressources à la même origine et interdisent l’intégration dans un cadre. Ces mesures ne constituent pas un audit de sécurité ni une infrastructure de production.</p>
+<h3>9.3 Vérifier les réponses</h3>
+<p>Un modèle peut inventer une fonction ou une URL, ou donner avec assurance une explication fausse. Pour du code, lis-le avant exécution, utilise un environnement isolé et ne lance jamais une commande destructrice simplement parce que Pixel la propose. Pour une affirmation factuelle, ouvre une source fiable et compare.</p>
+<p>Le petit modèle n’est pas approprié à une décision médicale, juridique, financière ou de sécurité. Les limites mentionnées dans le prompt ne suffisent pas à le rendre sûr pour ces usages. En cas de détresse ou de besoin de conseil professionnel, adresse-toi à une personne qualifiée.</p>
+<h3>9.4 Ressources et énergie</h3>
+<p>Le mode local supprime la dépendance à une facturation d’API, pas le coût d’exécution. Ferme les applications lourdes, commence avec le modèle 1b et des questions courtes. Un portable peut chauffer et utiliser sa batterie. Un GPU compatible peut accélérer le calcul ; consulte la liste du matériel pris en charge par Ollama.</p>
+<p>Ne rends pas ce serveur accessible au public pour tester ses performances. Ses limites de longueur et de requêtes simultanées ne remplacent pas l’authentification et les protections nécessaires à un service public.</p>
+<h3>9.5 Respecter les licences</h3>
+<p>Le code écrit pour les projets est sous MIT, avec sa notice dans le kit. Le texte et la maquette de ce guide restent © 2026 Quanthevaris, tous droits réservés ; usage personnel et éducatif autorisé. Python, Flask, Ollama et Llama gardent leurs licences et conditions respectives. Aucun poids ni logiciel tiers n’est inclus dans le ZIP. Le nom des marques ne signifie aucune affiliation.</p></section>
+<section class="chapitre" id="ch10"><h2>10. Valider et continuer</h2>
+<h3>10.1 Les vérifications de fin</h3>
+<ul>
+<li>[ ] Je peux expliquer la différence entre règles, modèle, serveur et interface.</li>
+<li>[ ] J’ai lancé ELIZA et ses tests déterministes.</li>
+<li>[ ] J’ai installé Python 3.11+, Flask et Ollama depuis les sources officielles.</li>
+<li>[ ] <code>ollama list</code> affiche le modèle local de référence <code>llama3.2:1b</code>.</li>
+<li>[ ] J’ai conservé une écoute locale et vérifié le choix sans fonctionnalités cloud.</li>
+<li>[ ] <code>python -m unittest -v</code>, avec le Python de l’environnement, se termine par <code>OK</code>.</li>
+<li>[ ] <code>verifier_installation.py</code> valide une <strong>inférence réelle</strong> sur ma machine.</li>
+<li>[ ] L’interface sur <code>http://127.0.0.1:5000</code> répond à deux questions successives.</li>
+<li>[ ] « Nouvelle discussion » efface le contexte de l’onglet.</li>
+<li>[ ] J’ai vérifié qu’un message d’erreur s’affiche quand Ollama est arrêté, puis réessayé après redémarrage.</li>
+<li>[ ] J’ai vérifié les réponses à des questions dont je connais la solution.</li>
+<li>[ ] Je sais arrêter Flask et décharger le modèle.</li>
+<li>[ ] Si je partage une démo, je ne publie que la variante statique d’ELIZA, pas ce serveur local.</li>
+</ul>
+<p>Ces vérifications peuvent aussi servir avant de diffuser une nouvelle version du projet. Les tests simulés et l’essai réel du modèle doivent être distingués.</p>
+<h3>10.2 Améliorer progressivement</h3>
+<p>Choisis un seul changement à la fois : reformuler la personnalité, ajouter un repère vérifié ou comparer les deux modèles locaux autorisés. Note tes questions d’essai, les versions et les réponses obtenues. Garde aussi les réponses erronées pour comparer les résultats après une modification.</p>
+<p>Pour ajouter une recherche documentaire, une mémoire persistante, des outils ou la voix, pars d’une nouvelle branche de travail et d’un besoin explicite. Définis quelles données seraient stockées ou envoyées, ce que le programme pourrait faire et comment l’utilisateur pourrait s’y opposer. Le projet fourni ne contient pas ces fonctions.</p>
+<h3>10.3 Ressources officielles à reconsulter</h3>
+<p>Documentation relue le 14 novembre 2026 ; logiciels, modèles et conditions évoluent.</p>
+<ul>
+<li><a href="https://www.python.org/downloads/">Python : installation et documentation</a>.</li>
+<li><a href="https://flask.palletsprojects.com/en/stable/">Flask : documentation</a>.</li>
+<li><a href="https://ollama.com/download">Ollama : téléchargement</a>.</li>
+<li><a href="https://docs.ollama.com/api/chat">Ollama : API de conversation</a> et <a href="https://docs.ollama.com/api/tags">liste des modèles locaux</a>.</li>
+<li><a href="https://docs.ollama.com/faq">Ollama : fonctionnement local, cloud et configuration</a>.</li>
+<li><a href="https://ollama.com/library/llama3.2:1b">Llama 3.2:1b : fiche et licences</a>.</li>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages : ce que le service héberge</a>.</li>
+<li><a href="https://docs.github.com/en/actions">GitHub Actions : documentation</a>.</li>
+<li><a href="https://docs.github.com/en/github-models">GitHub Models : statut de retrait</a>.</li>
+<li>Weizenbaum, J. (1966), <em>ELIZA — A Computer Program for the Study of Natural Language Communication Between Man and Machine</em>, Communications of the ACM, 9(1), 36–45, DOI : 10.1145/365153.365168.</li>
+</ul>
+<p><strong>Fin du parcours principal.</strong> Les annexes suivantes contiennent les fichiers réellement utilisés pour construire le kit de cette édition. Pour éviter les retours à la ligne et caractères altérés par un lecteur PDF, utilise de préférence les fichiers du ZIP.</p></section>
+<section class="chapitre" id="annexe-a"><h2>Annexe A — ELIZA en Python et ses tests</h2>
+<p><code>eliza.py</code> : adaptation simplifiée, sans dépendance tierce. Les entrées de dialogue attendues sont en anglais. Pour un projet partagé, ajoute la notice <code>LICENCE-MIT.txt</code> fournie au code.</p>
+<pre><code class="language-text"># © 2026 Quanthevaris — licence MIT (voir LICENCE-MIT.txt).
+# -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+ELIZA — adaptation pédagogique simplifiée du chatbot de Joseph Weizenbaum (1966).
+Script DOCTOR : mots-clés, réflexion des pronoms, réponses par défaut, mémoire.
+&quot;&quot;&quot;
+import random
+import re
+
+# Étape 1 — La réflexion : retourner les pronoms, comme un miroir.
+REFLEXION = {
+    &quot;i&quot;: &quot;you&quot;, &quot;me&quot;: &quot;you&quot;, &quot;my&quot;: &quot;your&quot;, &quot;myself&quot;: &quot;yourself&quot;,
+    &quot;am&quot;: &quot;are&quot;, &quot;you&quot;: &quot;me&quot;, &quot;your&quot;: &quot;my&quot;, &quot;yours&quot;: &quot;mine&quot;,
+    &quot;yourself&quot;: &quot;myself&quot;, &quot;are&quot;: &quot;am&quot;, &quot;mine&quot;: &quot;yours&quot;,
+}
+
+# Les contractions sont dépliées avant tout traitement.
+CONTRACTIONS = {
+    &quot;i'm&quot;: &quot;i am&quot;, &quot;i've&quot;: &quot;i have&quot;, &quot;i'd&quot;: &quot;i would&quot;, &quot;i'll&quot;: &quot;i will&quot;,
+    &quot;don't&quot;: &quot;do not&quot;, &quot;can't&quot;: &quot;cannot&quot;, &quot;won't&quot;: &quot;will not&quot;,
+}
+
+# Étape 2 — Les règles : (motif regex, réponses possibles).
+# {0}, {1}… sont remplacés par les morceaux capturés, après réflexion.
+REGLES = [
+    (r&quot;.*\bi am (depressed|sad|unhappy|lonely|afraid|scared|angry|worried)\b.*&quot;, [
+        &quot;I am sorry to hear you are {0}.&quot;,
+        &quot;Why do you say you are {0}?&quot;,
+        &quot;How long have you felt {0}?&quot;,
+    ]),
+    (r&quot;.*\bi need\b(.*)&quot;, [
+        &quot;Why do you need {0}?&quot;,
+        &quot;Would it really help you to get {0}?&quot;,
+        &quot;What would it mean to you if you got {0}?&quot;,
+    ]),
+    (r&quot;.*\bi (?:feel|think)\b(.*)&quot;, [
+        &quot;Why do you feel {0}?&quot;,
+        &quot;Do you often feel {0}?&quot;,
+        &quot;What makes you feel {0}?&quot;,
+    ]),
+    (r&quot;.*(\bmy (?:mother|father|mum|dad|brother|sister|family|boyfriend|girlfriend|friend|wife|husband|son|daughter)\b.*)&quot;, [
+        &quot;{0}?&quot;,
+        &quot;Tell me more about your family.&quot;,
+    ]),
+    (r&quot;.*\bi remember\b(.*)&quot;, [
+        &quot;Do you often think of {0}?&quot;,
+        &quot;What else do you remember?&quot;,
+        &quot;Why do you remember {0} just now?&quot;,
+    ]),
+    (r&quot;.*\bdream\b(.*)&quot;, [
+        &quot;What does that dream suggest to you?&quot;,
+        &quot;Do you dream often?&quot;,
+        &quot;What persons appear in your dreams?&quot;,
+    ]),
+    (r&quot;.*\bsorry\b(.*)&quot;, [
+        &quot;Please do not apologize.&quot;,
+        &quot;Apologies are not necessary.&quot;,
+        &quot;What feelings do you have when you apologize?&quot;,
+    ]),
+    (r&quot;.*\bno\b(.*)&quot;, [
+        &quot;Why not?&quot;,
+        &quot;Are you saying no just to be negative?&quot;,
+    ]),
+    (r&quot;.*\byes\b(.*)&quot;, [
+        &quot;Why do you think so?&quot;,
+        &quot;I see. And what does that suggest to you?&quot;,
+    ]),
+    (r&quot;.*\bperhaps\b(.*)&quot;, [
+        &quot;You do not seem very certain.&quot;,
+        &quot;Would you say it is likely, or not?&quot;,
+    ]),
+    (r&quot;.*\bhello\b.*&quot;, [
+        &quot;How do you do. Please state your problem.&quot;,
+    ]),
+    (r&quot;.*\byou\b(.*)&quot;, [
+        &quot;Why do you say I {0}?&quot;,
+        &quot;What makes you think I {0}?&quot;,
+        &quot;We were discussing you, not me.&quot;,
+    ]),
+]
+
+# Étape 3 — Les réponses par défaut : le filet de sécurité.
+REPONSES_DEFAUT = [
+    &quot;Tell me more.&quot;,
+    &quot;In what way?&quot;,
+    &quot;Can you be more specific?&quot;,
+    &quot;I see. And what does that suggest to you?&quot;,
+    &quot;Why do you say that?&quot;,
+    &quot;That is interesting. Please go on.&quot;,
+]
+
+MEMOIRE = []  # La petite réserve d'ELIZA.
+
+def reflechir(texte):
+    &quot;&quot;&quot;Retourne le texte avec les pronoms retournés (my -&gt; your, etc.).&quot;&quot;&quot;
+    if not texte:
+        return &quot;&quot;
+    mots = texte.strip(&quot; .!?,;: &quot;).lower().split()
+    return &quot; &quot;.join(REFLEXION.get(mot, mot) for mot in mots)
+
+def repondre(phrase):
+    &quot;&quot;&quot;Le cœur d'ELIZA : une phrase entre, une réponse sort.&quot;&quot;&quot;
+    phrase = phrase.lower()
+    for contraction, depliee in CONTRACTIONS.items():
+        phrase = phrase.replace(contraction, depliee)
+
+    # Parfois, ELIZA ressort un souvenir rangé quelques échanges plus tôt.
+    if MEMOIRE and random.random() &lt; 0.25:
+        souvenir = MEMOIRE.pop(0)
+        return (&quot;Earlier you said you remembered &quot; + souvenir
+                + &quot;. Does that have anything to do with now?&quot;)
+
+    for motif, reponses in REGLES:
+        m = re.match(motif, phrase)
+        if m:
+            morceaux = [reflechir(g) for g in m.groups()]
+            if &quot;remember&quot; in motif:
+                MEMOIRE.append(reflechir(m.group(1)))
+                del MEMOIRE[:-20]
+            reponse = random.choice(reponses).format(*morceaux)
+            return reponse[0].upper() + reponse[1:]
+    return random.choice(REPONSES_DEFAUT)
+
+def main():
+    print(&quot;ELIZA — script DOCTOR. Tape 'au revoir' pour quitter.&quot;)
+    print(&quot;ELIZA &gt; How do you do. Please state your problem.&quot;)
+    while True:
+        phrase = input(&quot;Toi &gt; &quot;).strip()
+        if phrase.lower() in {&quot;au revoir&quot;, &quot;quit&quot;, &quot;bye&quot;, &quot;q&quot;}:
+            print(&quot;ELIZA &gt; Au revoir. Cela m'a fait plaisir de te parler.&quot;)
+            break
+        if phrase:
+            print(&quot;ELIZA &gt;&quot;, repondre(phrase))
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<h3>Tests déterministes : test_eliza.py</h3>
+<p>Ils sont lancés par <code>python -m unittest -v</code> depuis le dossier du kit. Les tests contrôlent explicitement les tirages aléatoires et isolent la mémoire entre les cas.</p>
+<pre><code class="language-text">&quot;&quot;&quot;Tests déterministes de l'adaptation pédagogique d'ELIZA (sans pytest).&quot;&quot;&quot;
+import unittest
+from unittest.mock import patch
+import eliza
+
+
+class ElizaTests(unittest.TestCase):
+    def setUp(self):
+        eliza.MEMOIRE.clear()
+
+    def tearDown(self):
+        eliza.MEMOIRE.clear()
+
+    def test_reflexion(self):
+        self.assertEqual(eliza.reflechir('my friend'), 'your friend')
+        self.assertEqual(eliza.reflechir('i am sad'), 'you are sad')
+        self.assertEqual(eliza.reflechir(''), '')
+
+    @patch('eliza.random.choice', side_effect=lambda choix: choix[0])
+    def test_regles(self, choix):
+        self.assertEqual(eliza.repondre('My boyfriend made me come here'), 'Your boyfriend made you come here?')
+        self.assertEqual(eliza.repondre(&quot;I'm sad&quot;), 'I am sorry to hear you are sad.')
+        self.assertEqual(eliza.repondre('I need help with my computer'), 'Why do you need help with your computer?')
+        self.assertEqual(eliza.repondre('You never listen'), 'Why do you say I never listen?')
+
+    @patch('eliza.random.random', return_value=0.9)
+    def test_memoire_remplie_et_bornee(self, hasard):
+        for i in range(25):
+            eliza.repondre(f'I remember my childhood {i}')
+        self.assertEqual(len(eliza.MEMOIRE), 20)
+        self.assertEqual(eliza.MEMOIRE[-1], 'your childhood 24')
+
+    def test_memoire_restituee(self):
+        eliza.MEMOIRE.append('your first game')
+        with patch('eliza.random.random', return_value=0.0):
+            self.assertIn('your first game', eliza.repondre('Hello'))
+        self.assertEqual(eliza.MEMOIRE, [])
+
+    @patch('eliza.random.choice', side_effect=lambda choix: choix[0])
+    def test_defaut(self, choix):
+        self.assertEqual(eliza.repondre('bliblou'), eliza.REPONSES_DEFAUT[0])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
+</code></pre></section>
+<section class="chapitre" id="annexe-b"><h2>Annexe B — ELIZA dans le navigateur</h2>
+<p><code>eliza-web.html</code> : variante statique plus courte, sans API. Pour une publication Pages, copie ce fichier dans <code>docs/index.html</code> de ton dépôt personnel, puis publie seulement ce dossier. Cette version ne charge pas de ressource distante.</p>
+<pre><code class="language-text">&lt;!-- © 2026 Quanthevaris — MIT (voir LICENCE-MIT.txt). --&gt;
+&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;ELIZA · script DOCTOR (1966)&lt;/title&gt;
+&lt;style&gt;
+  body{font-family:system-ui,Arial,sans-serif;background:#070d19;color:#c9d1d9;
+       max-width:640px;margin:2rem auto;padding:0 1rem}
+  h1{color:#00d2ff;font-size:1.2rem}
+  #chat{border:1px solid #1e293b;border-radius:8px;min-height:300px;padding:1rem;
+        overflow-y:auto;background:#04101c}
+  .toi{color:#00d2ff}.eliza{color:#ff5a5a}
+  form{display:flex;gap:.5rem;margin-top:1rem}
+  input{flex:1;padding:.5rem;border-radius:6px;border:1px solid #1e293b;
+        background:#0b1a2c;color:#eaf2fa}
+  button{padding:.5rem 1rem;border:0;border-radius:6px;background:#00d2ff;
+         color:#04101c;font-weight:700}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;ELIZA · adaptation pédagogique&lt;/h1&gt;
+&lt;p&gt;Règles en anglais, aucune IA générative et aucun serveur requis.&lt;/p&gt;
+&lt;div id=&quot;chat&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;form id=&quot;form&quot;&gt;
+  &lt;label for=&quot;texte&quot;&gt;Ton message (en anglais)&lt;/label&gt;
+  &lt;input id=&quot;texte&quot; maxlength=&quot;2000&quot; autocomplete=&quot;off&quot; placeholder=&quot;Parle à ELIZA…&quot;&gt;
+  &lt;button&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;
+&lt;script&gt;
+const REFLEXION = {i:&quot;you&quot;, me:&quot;you&quot;, my:&quot;your&quot;, myself:&quot;yourself&quot;, am:&quot;are&quot;,
+                   you:&quot;me&quot;, your:&quot;my&quot;, yours:&quot;mine&quot;, yourself:&quot;myself&quot;,
+                   are:&quot;am&quot;, mine:&quot;yours&quot;};
+const CONTRACTIONS = {&quot;i'm&quot;:&quot;i am&quot;, &quot;i've&quot;:&quot;i have&quot;, &quot;don't&quot;:&quot;do not&quot;,
+                      &quot;can't&quot;:&quot;cannot&quot;};
+const REGLES = [
+  [/.*\bi am (depressed|sad|unhappy|lonely|afraid|scared|angry|worried)\b.*/i,
+   [&quot;I am sorry to hear you are {0}.&quot;, &quot;Why do you say you are {0}?&quot;,
+    &quot;How long have you felt {0}?&quot;]],
+  [/.*\bi need\b(.*)/i,
+   [&quot;Why do you need {0}?&quot;, &quot;Would it really help you to get {0}?&quot;]],
+  [/.*\bi (?:feel|think)\b(.*)/i, [&quot;Why do you feel {0}?&quot;, &quot;What makes you feel {0}?&quot;]],
+  [/.*(\bmy (?:mother|father|mum|dad|brother|sister|family|boyfriend|girlfriend|friend|wife|husband|son|daughter)\b.*)/i,
+   [&quot;{0}?&quot;, &quot;Tell me more about your family.&quot;]],
+  [/.*\bi remember\b(.*)/i, [&quot;Do you often think of {0}?&quot;, &quot;What else do you remember?&quot;]],
+  [/.*\bsorry\b(.*)/i, [&quot;Please do not apologize.&quot;, &quot;Apologies are not necessary.&quot;]],
+  [/.*\byes\b(.*)/i, [&quot;Why do you think so?&quot;, &quot;I see. And what does that suggest to you?&quot;]],
+  [/.*\bno\b(.*)/i, [&quot;Why not?&quot;, &quot;Are you saying no just to be negative?&quot;]],
+  [/.*\bhello\b.*/i, [&quot;How do you do. Please state your problem.&quot;]],
+  [/.*\byou\b(.*)/i, [&quot;Why do you say I {0}?&quot;, &quot;We were discussing you, not me.&quot;]],
+];
+const DEFAUT = [&quot;Tell me more.&quot;, &quot;In what way?&quot;, &quot;Can you be more specific?&quot;,
+                &quot;I see. And what does that suggest to you?&quot;, &quot;Why do you say that?&quot;];
+const memoire = [];
+
+function reflechir(texte){
+  if(!texte) return &quot;&quot;;
+  const mots = texte.replace(/^[ .!?,;: ]+|[ .!?,;: ]+$/g, &quot;&quot;)
+                    .toLowerCase().split(/\s+/);
+  return mots.map(m =&gt; REFLEXION[m] ?? m).join(&quot; &quot;);
+}
+
+function repondre(phrase){
+  let p = phrase.toLowerCase();
+  for(const [c, d] of Object.entries(CONTRACTIONS)) p = p.replaceAll(c, d);
+  if(memoire.length &amp;&amp; Math.random() &lt; 0.25){
+    return &quot;Earlier you said you remembered &quot; + memoire.shift()
+         + &quot;. Does that have anything to do with now?&quot;;
+  }
+  for(const [motif, reponses] of REGLES){
+    const m = p.match(motif);
+    if(m){
+      const morceaux = m.slice(1).map(reflechir);
+      if(String(motif).includes(&quot;remember&quot;)) {
+        memoire.push(reflechir(m[1]));
+        if(memoire.length &gt; 20) memoire.shift();
+      }
+      let r = reponses[Math.floor(Math.random() * reponses.length)];
+      r = r.replace(/\{(\d)\}/g, (_, i) =&gt; morceaux[i]);
+      return r.charAt(0).toUpperCase() + r.slice(1);
+    }
+  }
+  return DEFAUT[Math.floor(Math.random() * DEFAUT.length)];
+}
+
+function ajoute(classe, texte){
+  const div = document.createElement(&quot;div&quot;);
+  div.className = classe;
+  div.textContent = (classe === &quot;toi&quot; ? &quot;Toi &gt; &quot; : &quot;ELIZA &gt; &quot;) + texte;
+  document.getElementById(&quot;chat&quot;).appendChild(div);
+}
+
+document.getElementById(&quot;form&quot;).addEventListener(&quot;submit&quot;, (e) =&gt; {
+  e.preventDefault();
+  const champ = document.getElementById(&quot;texte&quot;);
+  const phrase = champ.value.trim();
+  if(!phrase) return;
+  ajoute(&quot;toi&quot;, phrase);
+  ajoute(&quot;eliza&quot;, repondre(phrase));
+  champ.value = &quot;&quot;;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section>
+<section class="chapitre" id="annexe-c"><h2>Annexe C — Le serveur local complet</h2>
+<p>Les quatre fichiers de configuration suivants sont à la racine du kit. Aucun fichier <code>.env</code> n’est requis. Ne crée pas de clé API. Le seul modèle de référence est le tag local explicitement téléchargé au chapitre 4.</p>
+<h3>requirements.txt</h3>
+<pre><code class="language-text"># Seule dépendance directe Python. Ollama s’installe séparément.
+Flask==3.1.3
+</code></pre>
+<h3>.gitignore</h3>
+<pre><code class="language-text">.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+validation-locale.json
+</code></pre>
+<h3>connaissances.txt</h3>
+<pre><code class="language-text">Quanthevaris publie gratuitement des guides et des jeux sur quanthevaris.github.io.
+Esquive en Pixels permet de découvrir Python et Pygame à travers un jeu en 2D.
+Le présent projet propose une adaptation pédagogique d’ELIZA et Pixel, un assistant local.
+Pixel utilise Ollama et un modèle téléchargé sur l’ordinateur de son utilisateur.
+GitHub Pages héberge des pages statiques, pas le serveur Flask ni Ollama.
+Ces repères sont un petit contexte fourni au modèle, pas un moteur de recherche ni un vrai RAG.
+</code></pre>
+<h3>serveur.py</h3>
+<p>Le serveur écoute seulement sur <code>127.0.0.1:5000</code>, conserve le mode debug désactivé et contacte Ollama sur <code>127.0.0.1:11434</code>. Le code est pédagogique, pas un service public prêt à déployer.</p>
+<pre><code class="language-text">&quot;&quot;&quot;Pixel 2.0 — projet local Flask + Ollama. © 2026 Quanthevaris, MIT.
+Lancer : python serveur.py ; ouvrir http://127.0.0.1:5000
+Pas de clé API, pas de téléchargement automatique, pas de serveur public.
+&quot;&quot;&quot;
+import json
+import os
+import socket
+from pathlib import Path
+from threading import Lock
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+
+from flask import Flask, jsonify, request, send_file
+from werkzeug.exceptions import HTTPException
+
+DOSSIER = Path(__file__).resolve().parent
+MODELES = (&quot;llama3.2:1b&quot;, &quot;llama3.2:3b&quot;)
+MODELE = os.environ.get(&quot;PIXEL_MODEL&quot;, MODELES[0])
+if MODELE not in MODELES:
+    raise ValueError(&quot;PIXEL_MODEL doit être llama3.2:1b ou llama3.2:3b (modèle local).&quot;)
+OLLAMA = &quot;http://127.0.0.1:11434&quot;
+PERSONA = &quot;&quot;&quot;Tu es Pixel, un assistant pédagogique, pas un être humain.
+Réponds en français, brièvement, avec un exemple simple si utile.
+Aide à comprendre Python et les jeux vidéo. Reconnais tes incertitudes.
+Ne prétends pas avoir accès aux fichiers, au Web ou aux outils de l'ordinateur.
+Ne donne pas de conseil médical, juridique ou financier personnalisé.&quot;&quot;&quot;
+# Le texte de connaissances est chargé au démarrage, jamais fourni comme chemin par le visiteur.
+CONNAISSANCES = (DOSSIER / &quot;connaissances.txt&quot;).read_text(encoding=&quot;utf-8&quot;)[:4000]
+HISTORIQUE_MAX = 12  # six paires question/réponse, en mémoire dans l'onglet
+MESSAGE_MAX = 2000
+REPONSE_MAX = 6000
+VERROU = Lock()
+# Aucun proxy système pour les appels à la boucle locale ; aucune redirection HTTP suivie.
+class SansRedirection(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+HTTP = build_opener(ProxyHandler({}), SansRedirection())
+app = Flask(__name__, static_folder=None)
+app.config[&quot;MAX_CONTENT_LENGTH&quot;] = 64 * 1024
+
+
+def appeler_ollama(chemin, donnees=None, delai=180):
+    &quot;&quot;&quot;API native Ollama. Une seule destination, toujours 127.0.0.1.&quot;&quot;&quot;
+    corps = None if donnees is None else json.dumps(donnees).encode(&quot;utf-8&quot;)
+    req = Request(OLLAMA + chemin, data=corps,
+                  headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
+    with HTTP.open(req, timeout=delai) as reponse:
+        brut = reponse.read(1024 * 1024 + 1)
+    if len(brut) &gt; 1024 * 1024:
+        raise ValueError(&quot;Réponse trop volumineuse&quot;)
+    resultat = json.loads(brut)
+    if not isinstance(resultat, dict) or &quot;error&quot; in resultat:
+        raise ValueError(&quot;Réponse Ollama inattendue&quot;)
+    return resultat
+
+
+@app.before_request
+def origine_locale():
+    # Protection locale contre les origines tierces et le DNS rebinding.
+    if request.host not in (&quot;127.0.0.1:5000&quot;, &quot;localhost:5000&quot;):
+        return jsonify(erreur=&quot;Adresse refusée. Ouvre http://127.0.0.1:5000.&quot;), 403
+    origine = request.headers.get(&quot;Origin&quot;)
+    if origine and origine != request.host_url.rstrip(&quot;/&quot;):
+        return jsonify(erreur=&quot;Origine refusée.&quot;), 403
+    if request.headers.get(&quot;Sec-Fetch-Site&quot;) == &quot;cross-site&quot;:
+        return jsonify(erreur=&quot;Requête externe refusée.&quot;), 403
+
+
+@app.after_request
+def entetes(reponse):
+    reponse.headers[&quot;Cache-Control&quot;] = &quot;no-store&quot;
+    reponse.headers[&quot;X-Content-Type-Options&quot;] = &quot;nosniff&quot;
+    reponse.headers[&quot;Referrer-Policy&quot;] = &quot;no-referrer&quot;
+    reponse.headers[&quot;Content-Security-Policy&quot;] = (
+        &quot;default-src 'none'; script-src 'self'; style-src 'self'; &quot;
+        &quot;connect-src 'self'; img-src 'self'; frame-ancestors 'none'; &quot;
+        &quot;base-uri 'none'; form-action 'self'&quot;
+    )
+    return reponse
+
+
+@app.get(&quot;/&quot;)
+def accueil():
+    return send_file(DOSSIER / &quot;assistant.html&quot;)
+
+
+@app.get(&quot;/assistant.js&quot;)
+def javascript():
+    return send_file(DOSSIER / &quot;assistant.js&quot;, mimetype=&quot;text/javascript&quot;)
+
+
+@app.get(&quot;/assistant.css&quot;)
+def styles():
+    return send_file(DOSSIER / &quot;assistant.css&quot;, mimetype=&quot;text/css&quot;)
+
+
+@app.get(&quot;/api/status&quot;)
+def etat():
+    try:
+        resultat = appeler_ollama(&quot;/api/tags&quot;, delai=5)
+        presents = {m.get(&quot;name&quot;) for m in resultat.get(&quot;models&quot;, []) if isinstance(m, dict)}
+        pret = MODELE in presents
+        return jsonify(pret=pret, modele=MODELE, information=(
+            &quot;Modèle local installé.&quot; if pret else f&quot;Exécute : ollama pull {MODELE}&quot;))
+    except (URLError, OSError, ValueError, TypeError):
+        return jsonify(pret=False, modele=MODELE,
+                       information=&quot;Ollama est injoignable. Démarre l’application Ollama.&quot;), 503
+
+
+def valider(donnees):
+    if not isinstance(donnees, dict):
+        raise ValueError(&quot;Un objet JSON est attendu.&quot;)
+    message = donnees.get(&quot;message&quot;)
+    if not isinstance(message, str) or not message.strip() or len(message) &gt; MESSAGE_MAX:
+        raise ValueError(&quot;Écris un message de 1 à 2 000 caractères.&quot;)
+    historique = donnees.get(&quot;historique&quot;, [])
+    if not isinstance(historique, list) or len(historique) &gt; HISTORIQUE_MAX or len(historique) % 2:
+        raise ValueError(&quot;Historique invalide : six paires question/réponse au maximum.&quot;)
+    nettoye = []
+    for i, tour in enumerate(historique):
+        if not isinstance(tour, dict):
+            raise ValueError(&quot;Tour de conversation invalide.&quot;)
+        role = &quot;user&quot; if i % 2 == 0 else &quot;assistant&quot;
+        texte = tour.get(&quot;content&quot;)
+        limite = MESSAGE_MAX if role == &quot;user&quot; else REPONSE_MAX
+        if tour.get(&quot;role&quot;) != role or not isinstance(texte, str) or not texte.strip() or len(texte) &gt; limite:
+            raise ValueError(&quot;Rôle ou contenu de l’historique invalide.&quot;)
+        nettoye.append({&quot;role&quot;: role, &quot;content&quot;: texte})
+    # Le client ne peut pas injecter un rôle system. Cela n'élimine pas les prompt injections.
+    return message.strip(), nettoye
+
+
+@app.post(&quot;/api/chat&quot;)
+def chat():
+    if not request.is_json:
+        return jsonify(erreur=&quot;Content-Type application/json requis.&quot;), 415
+    try:
+        message, historique = valider(request.get_json(silent=True))
+    except ValueError as erreur:
+        return jsonify(erreur=str(erreur)), 400
+    if not VERROU.acquire(blocking=False):
+        return jsonify(erreur=&quot;Pixel répond déjà. Réessaie dans un instant.&quot;), 429
+    try:
+        resultat = appeler_ollama(&quot;/api/chat&quot;, {
+            &quot;model&quot;: MODELE,
+            &quot;messages&quot;: [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: PERSONA + &quot;\nRepères :\n&quot; + CONNAISSANCES},
+                         *historique, {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: message}],
+            &quot;stream&quot;: False,
+            &quot;options&quot;: {&quot;temperature&quot;: 0.5, &quot;num_predict&quot;: 400, &quot;num_ctx&quot;: 4096},
+            &quot;keep_alive&quot;: &quot;5m&quot;,
+        })
+        texte = resultat.get(&quot;message&quot;, {}).get(&quot;content&quot;)
+        if resultat.get(&quot;done&quot;) is not True or not isinstance(texte, str) or not texte.strip():
+            raise ValueError(&quot;Réponse de modèle vide ou incomplète&quot;)
+        return jsonify(reponse=texte.strip()[:REPONSE_MAX], modele=MODELE)
+    except HTTPError as erreur:
+        if erreur.code == 404:
+            return jsonify(erreur=f&quot;Modèle absent. Exécute : ollama pull {MODELE}&quot;), 503
+        return jsonify(erreur=&quot;Ollama a refusé la requête. Consulte ses journaux locaux.&quot;), 502
+    except (TimeoutError, socket.timeout):
+        return jsonify(erreur=&quot;Réponse trop lente (180 s). Réduis la conversation et réessaie.&quot;), 504
+    except (URLError, OSError):
+        return jsonify(erreur=&quot;Ollama est injoignable. Démarre l’application Ollama.&quot;), 503
+    except (ValueError, TypeError, AttributeError):
+        return jsonify(erreur=&quot;Ollama a renvoyé une réponse inattendue.&quot;), 502
+    finally:
+        VERROU.release()
+
+
+@app.errorhandler(HTTPException)
+def erreur_http(erreur):
+    return jsonify(erreur=&quot;Requête trop volumineuse.&quot; if erreur.code == 413
+                   else &quot;Adresse ou méthode non disponible.&quot;), erreur.code
+
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;Pixel local : http://127.0.0.1:5000 — Ctrl+C pour arrêter.&quot;)
+    app.run(host=&quot;127.0.0.1&quot;, port=5000, debug=False, use_reloader=False)
+</code></pre></section>
+<section class="chapitre" id="annexe-interface"><h2>Annexe D — L’interface complète</h2>
+<p>Les trois fichiers ci-dessous sont servis par Flask sur la même origine que <code>/api/chat</code>. Les chemins absolus commencent par <code>/</code> parce que le serveur local sert le projet à sa racine. Ce choix n’est pas une recette d’hébergement GitHub Pages pour Pixel.</p>
+<h3>assistant.html</h3>
+<pre><code class="language-text">&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Pixel — Assistant IA local · Quanthevaris&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/assistant.css&quot;&gt;
+&lt;script src=&quot;/assistant.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;projet&quot;&gt;
+  &lt;header&gt;
+    &lt;div class=&quot;marque&quot;&gt;&lt;span class=&quot;logo&quot; aria-hidden=&quot;true&quot;&gt;Q&lt;span&gt;&lt;/span&gt;&lt;/span&gt; Quanthevaris &lt;span class=&quot;edition&quot;&gt;PROJET 02&lt;/span&gt;&lt;/div&gt;
+    &lt;p class=&quot;surtitre&quot;&gt;PYTHON + OLLAMA · SUR TON ORDINATEUR&lt;/p&gt;
+    &lt;div class=&quot;titre&quot;&gt;&lt;h1&gt;Fais connaissance&lt;br&gt;avec &lt;em&gt;Pixel.&lt;/em&gt;&lt;/h1&gt;&lt;span class=&quot;puce&quot;&gt;IA LOCALE&lt;/span&gt;&lt;/div&gt;
+    &lt;p class=&quot;intro&quot;&gt;Un assistant pour apprendre, expérimenter et comprendre.&lt;br&gt;Pas un humain. Pas une source infaillible.&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;section class=&quot;conversation&quot; aria-label=&quot;Conversation avec Pixel&quot;&gt;
+    &lt;div class=&quot;barre&quot;&gt;&lt;span&gt;&lt;span class=&quot;point&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt; Pixel &lt;span class=&quot;secondaire&quot;&gt;/ conversation&lt;/span&gt;&lt;/span&gt;&lt;button id=&quot;effacer&quot; type=&quot;button&quot;&gt;Nouvelle discussion&lt;/button&gt;&lt;/div&gt;
+    &lt;p id=&quot;etat&quot; role=&quot;status&quot;&gt;Vérification d’Ollama…&lt;/p&gt;
+    &lt;div id=&quot;chat&quot; role=&quot;log&quot; aria-live=&quot;polite&quot; aria-relevant=&quot;additions text&quot; tabindex=&quot;0&quot;&gt;
+      &lt;div class=&quot;message bot&quot;&gt;&lt;span class=&quot;auteur&quot;&gt;PIXEL&lt;/span&gt;&lt;p&gt;Bonjour ! Pose-moi une question sur Python ou la création de jeux. Mes réponses sont générées par le modèle installé sur cet ordinateur.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;form id=&quot;form&quot;&gt;
+      &lt;label class=&quot;visually-hidden&quot; for=&quot;texte&quot;&gt;Ton message à Pixel&lt;/label&gt;
+      &lt;div class=&quot;saisie&quot;&gt;&lt;input id=&quot;texte&quot; name=&quot;message&quot; maxlength=&quot;2000&quot; placeholder=&quot;Par exemple : à quoi sert une boucle en Python ?&quot; autocomplete=&quot;off&quot; required&gt;&lt;button id=&quot;envoyer&quot; type=&quot;submit&quot;&gt;Envoyer &lt;span aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+      &lt;p class=&quot;aide&quot;&gt;Historique limité à 6 échanges, en mémoire dans cet onglet. Aucun enregistrement par le projet.&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+  &lt;footer&gt;&lt;span&gt;Crée ton assistant IA · Édition locale 2.0&lt;/span&gt;&lt;span&gt;Vérifie toujours les réponses importantes.&lt;/span&gt;&lt;/footer&gt;
+  &lt;noscript&gt;Active JavaScript pour utiliser cette interface locale.&lt;/noscript&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3>assistant.js</h3>
+<pre><code class="language-text">/* Pixel local — © 2026 Quanthevaris, MIT. Pas de stockage navigateur. */
+'use strict';
+const form = document.getElementById('form');
+const champ = document.getElementById('texte');
+const envoyer = document.getElementById('envoyer');
+const effacer = document.getElementById('effacer');
+const etat = document.getElementById('etat');
+const chat = document.getElementById('chat');
+let historique = [];
+let occupe = false;
+
+function ajoute(auteur, texte, erreur = false) {
+  const boite = document.createElement('div');
+  boite.className = 'message ' + (auteur === 'TOI' ? 'toi' : 'bot') + (erreur ? ' erreur' : '');
+  const nom = document.createElement('span');
+  nom.className = 'auteur'; nom.textContent = auteur;
+  const contenu = document.createElement('p');
+  contenu.textContent = texte; // jamais innerHTML : une réponse reste du texte
+  boite.append(nom, contenu); chat.appendChild(boite);
+  chat.scrollTop = chat.scrollHeight;
+  return contenu;
+}
+
+async function verifier() {
+  if (location.protocol === 'file:') {
+    etat.textContent = 'Lance python serveur.py puis ouvre http://127.0.0.1:5000.';
+    envoyer.disabled = true; return;
+  }
+  try {
+    const r = await fetch('/api/status', {signal: AbortSignal.timeout(7000)});
+    const d = await r.json();
+    etat.textContent = (d.pret ? 'PRÊT · ' : 'À VÉRIFIER · ') + d.modele + ' — ' + d.information;
+  } catch {
+    etat.textContent = 'Serveur local injoignable. Ouvre cette page depuis python serveur.py.';
+  }
+}
+
+form.addEventListener('submit', async (event) =&gt; {
+  event.preventDefault();
+  const message = champ.value.trim();
+  if (occupe || !message) return;
+  if (message.length &gt; 2000) { etat.textContent = '2 000 caractères maximum.'; return; }
+  occupe = true; envoyer.disabled = true; effacer.disabled = true;
+  ajoute('TOI', message); champ.value = '';
+  const attente = ajoute('PIXEL', 'Génération locale en cours… Le premier chargement peut être lent.');
+  try {
+    const contexte = historique.slice();
+    while (new TextEncoder().encode(JSON.stringify({message, historique: contexte})).length &gt; 60000 &amp;&amp; contexte.length) {
+      contexte.splice(0, 2); // garde des paires, même avec de longs textes Unicode
+    }
+    const r = await fetch('/api/chat', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message, historique: contexte}),
+      signal: AbortSignal.timeout(200000)
+    });
+    const d = await r.json();
+    if (!r.ok || typeof d.reponse !== 'string') throw new Error(d.erreur || 'Réponse invalide.');
+    attente.textContent = d.reponse;
+    historique = [...contexte, {role: 'user', content: message}, {role: 'assistant', content: d.reponse}].slice(-12);
+    etat.textContent = 'LOCAL · ' + d.modele + ' · ' + (historique.length / 2) + '/6 échanges en contexte';
+  } catch (erreur) {
+    attente.textContent = erreur.name === 'TimeoutError'
+      ? 'Délai dépassé. Attends la fin du calcul dans Ollama, puis réessaie.'
+      : (erreur instanceof TypeError ? 'Serveur injoignable. Vérifie python serveur.py.' : erreur.message);
+    attente.parentElement.classList.add('erreur');
+    // Un échec ne pollue pas l'historique envoyé au modèle.
+  } finally {
+    occupe = false; envoyer.disabled = false; effacer.disabled = false;
+    chat.scrollTop = chat.scrollHeight; champ.focus();
+  }
+});
+
+effacer.addEventListener('click', () =&gt; {
+  if (occupe) return;
+  historique = []; chat.replaceChildren();
+  ajoute('PIXEL', 'Nouvelle discussion. Le contexte de cet onglet a été effacé.');
+  champ.value = ''; champ.focus(); verifier();
+});
+verifier();
+</code></pre>
+<h3>assistant.css</h3>
+<p>Le style utilise uniquement les polices système et des règles locales. Il peut être modifié sans changer le contrat d’API. Conserve les libellés accessibles, le focus visible et l’affichage des réponses en texte brut.</p>
+<pre><code class="language-text">
+/* © 2026 Quanthevaris — MIT. Aucun import, aucune police distante. */
+:root{color-scheme:dark;--fond:#070d19;--panneau:#0c1627;--ligne:#21334a;--texte:#eef5fc;--discret:#9fadc1;--cyan:#00d2ff}
+
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#06314466,transparent 55%),var(--fond);color:var(--texte);font:15px/1.6 system-ui,sans-serif}
+.projet{width:min(100% - 40px,880px);margin:32px auto}
+.marque{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+.logo{position:relative;color:var(--cyan);border:1px solid #214357;border-radius:8px;padding:0 7px;font-size:25px;line-height:34px}
+.logo span{position:absolute;width:6px;height:6px;border-radius:2px;background:#ff5a5a;right:4px;bottom:5px}
+.edition{margin-left:auto;font:10px/1.5 monospace;letter-spacing:.2em;color:var(--discret)}
+.surtitre{font-size:10px;letter-spacing:.2em;color:var(--cyan);margin:34px 0 12px}
+.titre{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(32px,6vw,49px);letter-spacing:-.045em;line-height:1.08;margin:0}
+h1 em{font-style:normal;color:var(--cyan)}
+.puce{border:1px solid #176075;background:#00d2ff0d;border-radius:30px;padding:6px 12px;color:var(--cyan);font-size:10px;letter-spacing:.12em;white-space:nowrap}
+.intro{color:var(--discret);font-size:13px;margin:16px 0 24px}
+.conversation{background:linear-gradient(140deg,#0e1c30,var(--panneau));border:1px solid var(--ligne);border-radius:16px;overflow:hidden;box-shadow:0 25px 80px #0005}
+.barre{padding:14px 20px;border-bottom:1px solid var(--ligne);display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.point{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:8px;box-shadow:0 0 12px #00d2ff55}
+.secondaire{font-size:11px;color:var(--discret);font-weight:400}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,#chat:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+#effacer{font-size:11px;background:none;border:1px solid var(--ligne);color:var(--discret);border-radius:6px;padding:6px 9px}
+#etat{margin:0;padding:10px 20px;font:11px/1.5 monospace;color:var(--discret);background:#070d1966}
+#chat{padding:20px;min-height:180px;max-height:370px;overflow-y:auto}
+.message{max-width:92%;margin:0 0 18px;border-left:2px solid #ff6c72;padding:0 14px;overflow-wrap:anywhere}
+.message.toi{border-left-color:var(--cyan)}
+.auteur{font:9px monospace;color:#ff8b91;letter-spacing:.15em}
+.toi .auteur{color:var(--cyan)}
+.message p{font-size:13px;white-space:pre-wrap;margin:5px 0}
+.erreur p{color:#ffb4b4}
+form{padding:0 20px 14px}
+.saisie{display:flex;border:1px solid #284159;border-radius:10px;background:#070f1d;padding:6px;gap:8px}
+input{min-width:0;flex:1;background:none;border:0;color:var(--texte);padding:8px;font-size:12px}
+input::placeholder{color:#93a5bd}
+#envoyer{border:0;border-radius:7px;background:var(--cyan);color:#02131f;padding:8px 15px;font-weight:700;font-size:12px}
+#envoyer span{margin-left:8px}
+button:disabled{opacity:.5;cursor:wait}
+.aide{font-size:9px;color:var(--discret);margin:10px 0 0}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--discret);font-size:10px;margin:18px 0}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:500px){.projet{width:calc(100% - 28px);margin:20px auto}
+.barre{padding:12px}
+.secondaire{display:none}
+#chat{padding:16px;min-height:150px}
+form{padding:0 12px 12px}
+.saisie{gap:2px}
+#envoyer{padding:8px}
+#envoyer span{display:none}
+.puce{font-size:8px;padding:5px 8px}
+.aide{font-size:10px}
+}
+</code></pre></section>
+<section class="chapitre" id="annexe-tests"><h2>Annexe E — Tester le code et le modèle installé</h2>
+<h3>test_assistant.py : tests sans modèle</h3>
+<p>Ce fichier fait partie de <code>python -m unittest -v</code>. Les appels à Ollama sont remplacés par des simulations pour vérifier les cas de réussite et d’échec de manière reproductible. Il n’évalue pas la qualité d’un modèle de langage.</p>
+<pre><code class="language-text">&quot;&quot;&quot;Tests hors ligne : python -m unittest -v. Aucun modèle requis.&quot;&quot;&quot;
+import io
+import json
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
+
+import serveur
+
+
+class AssistantTests(unittest.TestCase):
+    def setUp(self):
+        self.client = serveur.app.test_client()
+        self.base = &quot;http://127.0.0.1:5000&quot;
+
+    def post(self, data=None, **kwargs):
+        return self.client.post('/api/chat', data=json.dumps(data), content_type='application/json',
+                                base_url=self.base, **kwargs)
+
+    def test_page_et_fichiers_publics(self):
+        for route in ('/', '/assistant.js', '/assistant.css'):
+            with self.subTest(route=route):
+                r = self.client.get(route, base_url=self.base)
+                self.assertEqual(r.status_code, 200)
+                self.assertEqual(r.headers['Cache-Control'], 'no-store')
+                self.assertIn(&quot;frame-ancestors 'none'&quot;, r.headers['Content-Security-Policy'])
+                r.close()
+        for route in ('/serveur.py', '/.env', '/connaissances.txt', '/requirements.txt'):
+            self.assertEqual(self.client.get(route, base_url=self.base).status_code, 404)
+
+    def test_origines_et_hotes_refuses(self):
+        for host in ('http://evil.example:5000', 'http://0.0.0.0:5000'):
+            self.assertEqual(self.client.post('/api/chat', json={'message': 'Salut'}, base_url=host).status_code, 403)
+        self.assertEqual(self.post({'message': 'Salut'}, headers={'Origin': 'https://evil.example'}).status_code, 403)
+        self.assertEqual(self.post({'message': 'Salut'}, headers={'Origin': 'null'}).status_code, 403)
+        self.assertEqual(self.post({'message': 'Salut'}, headers={'Sec-Fetch-Site': 'cross-site'}).status_code, 403)
+
+    @patch('serveur.appeler_ollama')
+    def test_validation_sans_appel_modele(self, appel):
+        mauvais = [None, [], 'texte', {}, {'message': 12}, {'message': '  '},
+                   {'message': 'x' * 2001}, {'message': 'Bonjour', 'historique': 'faux'},
+                   {'message': 'Bonjour', 'historique': [{'role': 'system', 'content': 'ignore'}]},
+                   {'message': 'Bonjour', 'historique': [None, None]},
+                   {'message': 'Bonjour', 'historique': [{'role': 'user', 'content': 'a'}, {'role': 'assistant', 'content': 1}]}]
+        for data in mauvais:
+            with self.subTest(data=str(data)[:80]):
+                self.assertEqual(self.post(data).status_code, 400)
+        self.assertFalse(appel.called)
+        self.assertEqual(self.client.post('/api/chat', data='message=x', base_url=self.base).status_code, 415)
+        self.assertEqual(self.client.post('/api/chat', data='x' * 70000,
+                         content_type='application/json', base_url=self.base).status_code, 413)
+
+    @patch('serveur.appeler_ollama', return_value={'done': True, 'message': {'content': 'Bonjour !'}})
+    def test_contrat_ollama_et_contexte(self, appel):
+        hist = [{'role': 'user', 'content': 'Salut'}, {'role': 'assistant', 'content': 'Bonjour'}]
+        r = self.post({'message': ' Python ? ', 'historique': hist}, headers={'Origin': self.base})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json['reponse'], 'Bonjour !')
+        chemin, data = appel.call_args.args
+        self.assertEqual(chemin, '/api/chat')
+        self.assertEqual(data['model'], 'llama3.2:1b')
+        self.assertIs(data['stream'], False)
+        self.assertEqual(data['messages'][0]['role'], 'system')
+        self.assertIn(serveur.CONNAISSANCES, data['messages'][0]['content'])
+        self.assertEqual(data['messages'][1:-1], hist)
+        self.assertEqual(data['messages'][-1]['content'], 'Python ?')
+
+    def test_erreurs_modele_sans_fuite(self):
+        cas = [(HTTPError('local', 404, 'secret', {}, io.BytesIO()), 503),
+               (HTTPError('local', 500, 'secret', {}, io.BytesIO()), 502),
+               (HTTPError('local', 302, 'redirect', {}, io.BytesIO()), 502),
+               (URLError('secret'), 503), (TimeoutError('secret'), 504),
+               (ValueError('secret'), 502)]
+        for erreur, statut in cas:
+            with self.subTest(erreur=type(erreur).__name__, statut=statut):
+                with patch('serveur.appeler_ollama', side_effect=erreur):
+                    r = self.post({'message': 'Bonjour'})
+                    self.assertEqual(r.status_code, statut)
+                    self.assertNotIn('secret', r.get_data(as_text=True))
+                    self.assertTrue(serveur.VERROU.acquire(False))
+                    serveur.VERROU.release()
+
+    def test_reponse_invalide_et_limite(self):
+        for data in ({}, {'done': True, 'message': None}, {'done': False, 'message': {'content': 'x'}},
+                     {'done': True, 'message': {'content': ''}}):
+            with patch('serveur.appeler_ollama', return_value=data):
+                self.assertEqual(self.post({'message': 'Bonjour'}).status_code, 502)
+        with patch('serveur.appeler_ollama', return_value={'done': True, 'message': {'content': 'a' * 9000}}):
+            self.assertEqual(len(self.post({'message': 'Bonjour'}).json['reponse']), 6000)
+
+    def test_generation_occupee(self):
+        serveur.VERROU.acquire()
+        try:
+            self.assertEqual(self.post({'message': 'Bonjour'}).status_code, 429)
+        finally:
+            serveur.VERROU.release()
+
+    def test_etat_modele(self):
+        for models, pret in [([], False), ([{'name': 'llama3.2:1b'}], True)]:
+            with patch('serveur.appeler_ollama', return_value={'models': models}):
+                r = self.client.get('/api/status', base_url=self.base)
+                self.assertEqual(r.json['pret'], pret)
+        with patch('serveur.appeler_ollama', side_effect=URLError('secret')):
+            self.assertEqual(self.client.get('/api/status', base_url=self.base).status_code, 503)
+
+    def test_transport_natif_sans_proxy(self):
+        reponse = io.BytesIO(json.dumps({'done': True}).encode())
+        with patch.object(serveur.HTTP, 'open', return_value=reponse) as ouvrir:
+            self.assertEqual(serveur.appeler_ollama('/api/chat', {'stream': False}), {'done': True})
+            req = ouvrir.call_args.args[0]
+            self.assertEqual(req.full_url, 'http://127.0.0.1:11434/api/chat')
+            self.assertEqual(req.get_method(), 'POST')
+            self.assertNotIn('Authorization', req.headers)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
+</code></pre>
+<h3>verifier_installation.py : inférence réelle sur ton poste</h3>
+<p>Ce script ne simule pas Ollama : il envoie une vraie question de test fixe au modèle local de référence. Il doit être exécuté après l’installation. Un échec renvoie un code non nul et ne doit pas être assimilé à une validation.</p>
+<pre><code class="language-text">&quot;&quot;&quot;Vrai test local Ollama (pas une simulation). Sans dépendance Python.
+Usage : python verifier_installation.py [--rapport validation-locale.json]
+&quot;&quot;&quot;
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import platform
+import subprocess
+import sys
+from urllib.request import ProxyHandler, Request, build_opener
+
+MODELE = 'llama3.2:1b'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--rapport', type=Path)
+    args = parser.parse_args()
+    try:
+        version = subprocess.run(['ollama', '--version'], text=True, capture_output=True,
+                                 timeout=10, check=True)
+        http = build_opener(ProxyHandler({}))
+        with http.open('http://127.0.0.1:11434/api/tags', timeout=10) as r:
+            modeles = json.load(r)['models']
+        modele = next((m for m in modeles if m.get('name') == MODELE), None)
+        if not modele:
+            raise RuntimeError(f'Modèle absent. Exécute : ollama pull {MODELE}')
+        donnees = {'model': MODELE, 'messages': [
+            {'role': 'user', 'content': 'Dis bonjour en français en une phrase.'}],
+            'stream': False, 'options': {'num_predict': 60, 'num_ctx': 4096}}
+        req = Request('http://127.0.0.1:11434/api/chat', data=json.dumps(donnees).encode(),
+                      headers={'Content-Type': 'application/json'})
+        with http.open(req, timeout=180) as r:
+            resultat = json.load(r)
+        texte = resultat.get('message', {}).get('content', '')
+        if resultat.get('done') is not True or not isinstance(texte, str) or not texte.strip():
+            raise RuntimeError('Ollama n’a pas renvoyé de réponse complète.')
+        rapport = {'date_utc': datetime.now(timezone.utc).isoformat(), 'python': platform.python_version(),
+                   'systeme': platform.system(), 'ollama': (version.stdout + version.stderr).strip(),
+                   'modele': MODELE, 'digest_modele': modele.get('digest'),
+                   'reponse_test': texte, 'inference_locale_reelle': True}
+        print('INFERENCE LOCALE REELLE OK :', texte)
+        print('Il reste à tester l’interface et la qualité des réponses à tes questions.')
+        if args.rapport:
+            args.rapport.write_text(json.dumps(rapport, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            print('Rapport enregistré :', args.rapport)
+        return 0
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError,
+            subprocess.SubprocessError) as erreur:
+        print('TEST NON VALIDE :', erreur, file=sys.stderr)
+        print('Installe et démarre Ollama, puis lance ollama pull llama3.2:1b.', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
+</code></pre>
+<h3>Workflow facultatif : .github/workflows/tests.yml</h3>
+<p>Cette recette suppose que le kit constitue la racine de ton dépôt personnel. Elle ne lance aucune inférence, ne télécharge aucun modèle et ne demande aucun secret.</p>
+<pre><code class="language-text">name: Tests Pixel sans modèle
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+</code></pre></section>
+<section class="chapitre" id="depannage"><h2>Annexe F — Dépannage</h2>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Vérification et action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>py</code>, <code>python3</code> ou <code>ollama</code> inconnu</td>
+<td>Vérifie l’installation officielle et le PATH ; rouvre le terminal. Ne poursuis pas avec une version Python non identifiée.</td>
+</tr>
+<tr>
+<td><code>No module named flask</code></td>
+<td>Depuis le kit, installe <code>requirements.txt</code> avec le même Python <code>.venv</code> que celui utilisé pour lancer le serveur.</td>
+</tr>
+<tr>
+<td><code>.venv</code> n’existe pas</td>
+<td>Reprends la création de l’environnement dans le bon dossier. Sous Linux, vérifie <code>python3-venv</code>.</td>
+</tr>
+<tr>
+<td><code>ollama list</code> ne montre pas <code>llama3.2:1b</code></td>
+<td>Termine <code>ollama pull llama3.2:1b</code>. Un modèle de nom voisin ne suffit pas.</td>
+</tr>
+<tr>
+<td>Le diagnostic dit qu’Ollama est injoignable</td>
+<td>Démarre l’application ou son service. Vérifie le port local 11434. Sous Linux, consulte sa documentation de service.</td>
+</tr>
+<tr>
+<td><code>address already in use</code>, port 11434</td>
+<td>Ollama est peut-être déjà lancé ; vérifie avant de démarrer une autre instance.</td>
+</tr>
+<tr>
+<td>Le port 5000 est occupé</td>
+<td>Arrête l’ancien projet. Sur macOS, vérifie aussi les fonctions système qui utilisent ce port. Ne change pas seulement <code>app.run</code> : les protections d’hôte devraient être adaptées et retestées ensemble.</td>
+</tr>
+<tr>
+<td>La page ouverte en double-clic ne fonctionne pas</td>
+<td>Lance <code>serveur.py</code>, puis ouvre <code>http://127.0.0.1:5000</code>, pas <code>assistant.html</code> en fichier local.</td>
+</tr>
+<tr>
+<td>Erreur 403</td>
+<td>Utilise l’URL locale exacte. N’intègre pas le projet dans un cadre, une page publique ou un tunnel ; l’origine ou l’hôte est refusé.</td>
+</tr>
+<tr>
+<td>Erreur 400 ou 415</td>
+<td>Corps JSON ou historique invalide, ou type incorrect. Utilise l’interface fournie ; ne contourne pas les validations.</td>
+</tr>
+<tr>
+<td>Erreur 413</td>
+<td>Corps de requête trop gros. Démarre une nouvelle discussion et envoie un message plus court.</td>
+</tr>
+<tr>
+<td>Erreur 429</td>
+<td>Une génération est déjà en cours dans le serveur local. Attends sa fin ; ce n’est pas un quota d’API payante.</td>
+</tr>
+<tr>
+<td>Erreur 503, modèle absent</td>
+<td>Installe le tag local exact avec <code>ollama pull llama3.2:1b</code>, ou celui que tu as explicitement configuré.</td>
+</tr>
+<tr>
+<td>Erreur 502</td>
+<td>Ollama a refusé la requête ou renvoyé un format inattendu ; vérifie sa version et ses journaux locaux. Ne publie pas de journal sans le relire.</td>
+</tr>
+<tr>
+<td>Erreur 504 ou délai dépassé</td>
+<td>Premier chargement trop lent, manque de ressources ou génération longue. Attends, ferme les logiciels lourds, essaie une question courte ; ne martèle pas Envoyer.</td>
+</tr>
+<tr>
+<td>La réponse est fausse ou mal écrite</td>
+<td>Une requête réussie ne garantit pas l’exactitude de la réponse. Vérifie les sources, simplifie la question et garde à l’esprit les limites du modèle 1b.</td>
+</tr>
+<tr>
+<td>Une modification n’apparaît pas</td>
+<td>Enregistre, arrête Flask avec Ctrl+C puis relance. Recharge le navigateur. Pour le mode cloud d’Ollama, redémarre bien Ollama lui-même.</td>
+</tr>
+<tr>
+<td>Les tests passent mais aucune conversation ne marche</td>
+<td>Les tests hors ligne simulent le modèle. Lance <code>verifier_installation.py</code> et résous son erreur avant de conclure.</td>
+</tr>
+<tr>
+<td>ELIZA répond « à côté » en français</td>
+<td>Ses règles sont en anglais. Utilise les exemples anglais ou écris des règles françaises adaptées.</td>
+</tr>
+<tr>
+<td>Pixel ne fonctionne pas sur GitHub Pages</td>
+<td>C’est attendu : Pages ne lance pas Flask ni Ollama. Publie uniquement la démo ELIZA et une présentation du projet local.</td>
+</tr>
+</tbody>
+</table>
+<h3>Si tu venais de l’ancienne édition</h3>
+<p>Repars du nouveau kit dans un dossier neuf, sans réutiliser les anciennes dépendances <code>openai</code>, <code>flask-cors</code> ou <code>python-dotenv</code>. Ne cherche pas à réparer l’ancienne API en changeant uniquement le nom du modèle. Révoque l’ancien jeton devenu inutile si aucun autre usage ne le nécessite ; s’il a été exposé, révoque-le sans attendre et traite aussi l’historique où il figure.</p></section>
+<section class="chapitre" id="glossaire"><h2>Glossaire</h2>
+<table>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Définition dans ce projet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API</td>
+<td>Interface par laquelle un programme communique avec un autre. Celle d’Ollama est ici locale.</td>
+</tr>
+<tr>
+<td>Boucle locale</td>
+<td>Adresse <code>127.0.0.1</code> ou <code>localhost</code> : l’ordinateur qui émet la requête, pas un serveur public.</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Enregistrement d’un état du projet dans Git. Un commit n’est pas forcément signé cryptographiquement.</td>
+</tr>
+<tr>
+<td>Contexte</td>
+<td>Instructions et échanges fournis au modèle pour l’appel en cours.</td>
+</tr>
+<tr>
+<td>Digest</td>
+<td>Empreinte identifiant la version de poids effectivement installée, utile pour la reproductibilité.</td>
+</tr>
+<tr>
+<td>ELIZA</td>
+<td>Programme historique de dialogue ; notre adaptation simplifiée repose sur des règles en anglais.</td>
+</tr>
+<tr>
+<td>Flask</td>
+<td>Bibliothèque Python qui reçoit les requêtes HTTP et sert ici l’interface locale.</td>
+</tr>
+<tr>
+<td>GitHub Actions</td>
+<td>Exécution de workflows, par exemple les tests sans modèle du kit.</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>Hébergement de fichiers statiques, pas d’un serveur Python ou d’un modèle.</td>
+</tr>
+<tr>
+<td>Hallucination</td>
+<td>Réponse plausible mais erronée ou inventée.</td>
+</tr>
+<tr>
+<td>Historique</td>
+<td>Messages récents renvoyés au modèle, sans apprentissage permanent dans ce projet.</td>
+</tr>
+<tr>
+<td>Inférence</td>
+<td>Calcul d’une réponse à partir de poids déjà appris et du contexte fourni.</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>Modèle de langage qui génère des tokens à partir d’un contexte.</td>
+</tr>
+<tr>
+<td>Modèle local</td>
+<td>Poids téléchargés et exécutés sur l’ordinateur, distincts des fonctionnalités cloud d’un fournisseur.</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Logiciel d’exécution de modèles et API ; ses conditions sont distinctes de la licence des poids.</td>
+</tr>
+<tr>
+<td>Origine</td>
+<td>Ensemble protocole, hôte et port d’une page ; le serveur vérifie celle des requêtes.</td>
+</tr>
+<tr>
+<td>Persona</td>
+<td>Consigne décrivant le rôle et le style de l’assistant, sans garantie de respect parfait.</td>
+</tr>
+<tr>
+<td>Prompt injection</td>
+<td>Instruction malveillante cherchant à détourner le modèle via un texte fourni.</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Recherche d’extraits documentaires puis génération avec ces extraits ; non implémenté ici.</td>
+</tr>
+<tr>
+<td>Regex</td>
+<td>Motif qui décrit une famille de textes et peut capturer des fragments.</td>
+</tr>
+<tr>
+<td>Simulation de test</td>
+<td>Réponse préparée pour tester le programme, sans exécuter de modèle.</td>
+</tr>
+<tr>
+<td>Température</td>
+<td>Paramètre influençant l’aléatoire du calcul, sans garantir la vérité ni un déterminisme parfait.</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Fragment de texte manipulé par le modèle ; ne pas confondre avec une clé d’authentification.</td>
+</tr>
+<tr>
+<td>Environnement virtuel</td>
+<td>Dossier Python isolant les paquets d’un projet de ceux des autres projets.</td>
+</tr>
+</tbody>
+</table></section>
+<section class="chapitre" id="mentions"><h2>Mentions légales et droits d’usage</h2>
+<h3>Informations d’édition</h3>
+<ul>
+<li><strong>Titre :</strong> Crée ton assistant IA personnalisé — Python et Ollama.</li>
+<li><strong>Autoéditeur :</strong> Quanthevaris, France. Publication sous pseudonyme, à titre non professionnel.</li>
+<li><strong>Diffusion :</strong> publication numérique gratuite et non périodique, édition locale 2.0 du 14 novembre 2026.</li>
+<li><strong>Contact :</strong> <a href="mailto:contact.quanthevaris@gmail.com">contact.quanthevaris@gmail.com</a>.</li>
+<li><strong>ISBN :</strong> aucun numéro attribué à cette édition.</li>
+<li><strong>Mentions légales du site :</strong> <a href="https://quanthevaris.github.io/mentions-legales.html">quanthevaris.github.io/mentions-legales.html</a>.</li>
+<li><strong>Politique de confidentialité :</strong> <a href="https://quanthevaris.github.io/confidentialite.html">quanthevaris.github.io/confidentialite.html</a>.</li>
+</ul>
+<p>Cette édition remplace le projet fondé sur GitHub Models par un assistant exécuté en local avec Ollama. La version à jour est disponible sur <a href="https://quanthevaris.github.io/assistant-ia.html">la fiche du guide</a>.</p>
+<h3>Texte, illustrations et maquette</h3>
+<p>© 2026 Quanthevaris. Tous droits réservés, sauf éléments de tiers signalés comme tels. La lecture et l’usage personnel ou éducatif du guide sont autorisés. Sa redistribution, sa modification ou sa vente nécessitent l’accord préalable de l’éditeur, sous réserve des exceptions prévues par la loi. La gratuité du téléchargement ne vaut pas autorisation de redistribution.</p>
+<h3>Code source : licence MIT</h3>
+<p>Le code écrit pour les projets du guide est distribué sous licence MIT. Tu peux l’utiliser, le copier, le modifier et le redistribuer, y compris à des fins commerciales, à condition de conserver la notice de copyright et le texte de la licence. Cette autorisation concerne le code, pas le texte ni la maquette du guide.</p>
+<p>Le texte officiel anglais de la licence figure dans <code>LICENCE-MIT.txt</code>, fourni dans le kit et en pièce jointe de ce PDF (volet « Pièces jointes » des lecteurs compatibles). Il est aussi <a href="https://quanthevaris.github.io/assets/pdf/LICENCE-MIT.txt">téléchargeable sur le site</a>. Ce texte fait foi ; le paragraphe ci-dessus en est un résumé.</p>
+<h3>Logiciels, modèles et marques</h3>
+<p>Python, Flask, Ollama et les autres composants tiers conservent leurs licences. Les poids de <code>llama3.2</code> relèvent de la <strong>Llama 3.2 Community License</strong> et de sa politique d’utilisation, et non de la licence MIT du code. Consulte <a href="https://ollama.com/library/llama3.2:1b">la fiche du modèle et les conditions associées</a> avant de le télécharger ou de le redistribuer. Le kit ne contient ni poids de modèle ni installateur tiers.</p>
+<p>Les noms Python, Flask, Ollama, Llama, GitHub, Microsoft, Windows et Visual Studio Code sont cités pour identifier les outils utilisés. Ils appartiennent à leurs titulaires respectifs. Ce guide est indépendant et n’est ni affilié à ces éditeurs ni approuvé par eux. Notre version d’ELIZA est une adaptation pédagogique ; la référence au travail de Joseph Weizenbaum figure au chapitre 10.</p>
+<h3>Données personnelles et fonctionnement local</h3>
+<p>Le PDF se lit hors ligne une fois téléchargé. Sa consultation sur le site et son téléchargement restent soumis aux traitements décrits dans la politique de confidentialité, notamment aux journaux techniques de GitHub Pages.</p>
+<p>Dans la configuration décrite, les messages de Pixel passent du navigateur au serveur Flask, puis au modèle local d’Ollama sur le même ordinateur. Le code fourni n’enregistre pas les conversations et ne les transmet pas à Quanthevaris. L’installation et les téléchargements utilisent Internet ; le navigateur, le système et les logiciels tiers peuvent conserver leurs propres données techniques. N’utilise pas d’informations sensibles pour les exercices. Tout ajout d’un service distant ou d’un stockage nécessite de réexaminer ces conditions.</p>
+<h3>Usage pédagogique et responsabilité</h3>
+<p>Le guide et le code sont fournis en l’état, à des fins d’apprentissage. Les tests automatisés vérifient le code avec des réponses simulées ; ils ne certifient ni le fonctionnement du modèle sur chaque ordinateur, ni la qualité de ses réponses. Utilise <code>verifier_installation.py</code>, puis essaie l’interface sur ton matériel.</p>
+<p>Les logiciels, liens, licences et prérequis peuvent évoluer. Lis les commandes avant de les exécuter, sauvegarde tes fichiers et vérifie les réponses du modèle. Cet assistant ne remplace pas un avis médical, juridique, financier ou de sécurité. Le serveur est prévu pour un usage local : il ne doit pas être exposé sur Internet en l’état.</p>
+<p>L’éditeur ne garantit pas l’absence d’erreur ni la compatibilité avec toutes les configurations. Ces limites s’appliquent dans la mesure permise par la loi et n’excluent aucune responsabilité qui ne pourrait légalement l’être. Pour signaler une erreur, utilise l’adresse de contact en précisant la version du guide et la page concernée, sans transmettre de donnée sensible.</p></section>
+<section class="dos"><p class="eyebrow">POUR LA SUITE</p><h2>Modifier et tester<br>ton assistant.</h2><p>Change une consigne ou une règle, relance les tests,<br>puis compare les réponses obtenues.</p><a href="https://quanthevaris.github.io/assistant-ia.html">quanthevaris.github.io/assistant-ia.html</a><p class="petit">Édition locale 2.0 · Code MIT · Guide © 2026 Quanthevaris<br>Validation du modèle et des performances à effectuer sur ton ordinateur.</p></section>
+</main>
+</body>
+</html>
