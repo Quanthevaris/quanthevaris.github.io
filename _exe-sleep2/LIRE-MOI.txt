@@ -1,0 +1,31 @@
+SLEEP, MY LITTLE ONE 2 — kit Windows
+==================================
+
+Télécharge SLEEP_MY_LITTLE_ONE_2.py depuis la page du jeu et place-le dans ce dossier :
+https://quanthevaris.github.io/sleep-my-little-one-2.html
+
+Installe Python 3.11 ou plus récent, puis double-clique sur construire_exe.bat.
+Le jeu n'a besoin d'aucune bibliothèque supplémentaire : le lanceur utilise la
+bibliothèque standard de Python et ouvre le jeu dans ton navigateur par défaut.
+Pour utiliser ta propre version de Python ou de PyInstaller, lance :
+python fabriquer_exe.py --help
+
+Le code du jeu reste soumis aux conditions du jeu, jointes à ce kit dans le fichier
+LICENCE-JEU.txt et publiées à cette adresse :
+https://quanthevaris.github.io/assets/jeux/LICENCE-SLEEP-MY-LITTLE-ONE-2.txt
+Ce kit ne place pas le jeu sous licence MIT.
+
+Les bibliothèques installées pendant la fabrication conservent leurs licences.
+Celles du .exe publié (Python, PyInstaller, fichiers d'exécution Microsoft), ainsi
+que l'offre de fourniture des sources, sont décrites dans :
+https://quanthevaris.github.io/assets/jeux/LICENCES-TIERS-SLEEP-2.txt
+
+Pour reproduire au plus près les outils de la version publiée, utilise les versions
+indiquées dans la fiche du fichier (SLEEP_MY_LITTLE_ONE_2-fiche.txt). Une autre version
+peut être utilisée pour tes modifications, mais les notices devront être adaptées avant
+toute nouvelle distribution. Les tests du kit ne constituent pas une analyse antivirus
+ni une garantie d'absence d'erreur.
+
+SLEEP, MY LITTLE ONE 2 est un jeu d'horreur : la page du jeu et le premier lancement
+portent un avertissement de contenu et la notice de santé. Lis-les avant de jouer ou
+de laisser un enfant jouer.

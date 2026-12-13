@@ -1,0 +1,8 @@
+# robots.txt — quanthevaris.github.io
+# Exploration des pages publiques autorisée. L’indexation dépend des moteurs.
+
+User-agent: *
+Allow: /
+
+# Liste des pages publiques à explorer
+Sitemap: https://quanthevaris.github.io/sitemap.xml
